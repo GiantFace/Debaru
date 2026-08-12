@@ -2033,12 +2033,12 @@
     "acceptAll": "Összes elfogadása"
   },
   "siteGuide": {
-    "eyebrow": "Futárok · szállítás",
-    "title": "Bejutás futároknak",
-    "lede": "Szállítás és csomagátvétel a Prielle Kornélia u. 12. felőli behajtón át. Így jut el a futár a telephelyen belül az átvételi pontig.",
+    "eyebrow": "Megközelítés",
+    "title": "Bejutás a telephelyre",
+    "lede": "A Prielle Kornélia u. 12. felőli behajtón át juthat be a telephelyre, akár látogatóként, akár szállítóként. Így ér el a Debaru épületéig.",
     "play": "Útvonal lejátszása",
     "replay": "Újra",
-    "aria": "Interaktív telephelyi térkép futároknak: útvonal a Prielle Kornélia u. 12. behajtótól az átvételi pontig",
+    "aria": "Interaktív telephelyi térkép: útvonal a Prielle Kornélia u. 12. behajtótól a Debaru épületéig",
     "stepAria": "{n}. lépés",
     "labels": {
       "street": "Prielle Kornélia u.",
@@ -2048,9 +2048,9 @@
       "debaru": "Debaru"
     },
     "steps": [
-      "Behajtás a Prielle Kornélia u. 12. felőli sorompónál (fent).",
-      "~112 m egyenesen a Kodolányi Egyetem két épülete mellett, majd balra ~20 m és ~76 m lefelé.",
-      "Lent jobbra ~55 m a PM-International mellett — az átvétel a Debaru telephelyén, „Debaru” csengő."
+      "Hajtson be a Prielle Kornélia u. 12. felőli sorompónál (fent).",
+      "Kb. 112 m egyenesen a Kodolányi Egyetem két épülete mellett, majd balra kb. 20 m és kb. 76 m lefelé.",
+      "Lent jobbra kb. 55 m, a PM-International mellett. A cél a Debaru épülete, csengő: „Debaru”."
     ]
   }
 }

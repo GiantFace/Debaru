@@ -2033,12 +2033,12 @@
     "acceptAll": "Alle akzeptieren"
   },
   "siteGuide": {
-    "eyebrow": "Kuriere · Lieferung",
-    "title": "Zufahrt für Kuriere",
-    "lede": "Lieferungen und Paketannahme über die Einfahrt Prielle Kornélia u. 12. So erreichen Kuriere die Warenannahme auf dem Gelände.",
+    "eyebrow": "Anfahrt",
+    "title": "Zufahrt zum Gelände",
+    "lede": "Über die Einfahrt Prielle Kornélia u. 12 gelangen Sie auf das Gelände, ob als Besucher oder für eine Lieferung. So erreichen Sie das Debaru-Gebäude.",
     "play": "Route abspielen",
     "replay": "Erneut",
-    "aria": "Interaktive Geländekarte für Kuriere: Route von der Einfahrt Prielle Kornélia u. 12 zur Warenannahme",
+    "aria": "Interaktive Geländekarte: Route von der Einfahrt Prielle Kornélia u. 12 zum Debaru-Gebäude",
     "stepAria": "Schritt {n}",
     "labels": {
       "street": "Prielle Kornélia u.",
@@ -2049,8 +2049,8 @@
     },
     "steps": [
       "Einfahrt an der Schranke von Prielle Kornélia u. 12 (oben).",
-      "~112 m geradeaus an den zwei Kodolányi-Universitätsgebäuden vorbei, dann ~20 m links und ~76 m hinunter.",
-      "Unten ~55 m nach rechts an PM-International vorbei — Warenannahme bei Debaru, „Debaru“-Klingel."
+      "Ca. 112 m geradeaus an den zwei Kodolányi-Universitätsgebäuden vorbei, dann ca. 20 m links und 76 m hinunter.",
+      "Unten ca. 55 m nach rechts, an PM-International vorbei. Ziel ist das Debaru-Gebäude, Klingel: „Debaru“."
     ]
   }
 }

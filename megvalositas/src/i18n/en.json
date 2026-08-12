@@ -25,7 +25,7 @@
   "home": {
     "meta": {
       "title": "Industrial automation and electrical systems",
-      "desc": "Industrial automation, electrical power engineering and control engineering from a single source — design, control-cabinet manufacturing, SCADA and installation, from concept to continuous operation."
+      "desc": "Industrial automation, electrical power engineering and control engineering from a single source, design, control-cabinet manufacturing, SCADA and installation, from concept to continuous operation."
     },
     "video": {
       "eyebrow": "Featured project",
@@ -52,7 +52,7 @@
   "bento": {
     "eyebrow": "What we do",
     "title": "The complete electrical lifecycle, with one partner",
-    "text": "From concept through design and manufacturing to operation — no need to coordinate separate suppliers.",
+    "text": "From concept through design and manufacturing to operation, no need to coordinate separate suppliers.",
     "allServices": "All services",
     "stats": {
       "years": "years of industry experience",
@@ -363,7 +363,7 @@
         "References that",
         "are running."
       ],
-      "lede": "More than 100 documented projects since 2010 — railway and urban transport, automotive and semiconductor-plant automation, power supply and equipment manufacturing, in Hungary and across Europe."
+      "lede": "More than 100 documented projects since 2010, railway and urban transport, automotive and semiconductor-plant automation, power supply and equipment manufacturing, in Hungary and across Europe."
     },
     "filters": {
       "all": "All",
@@ -969,10 +969,10 @@
     },
     "intro": {
       "eyebrow": "Why Debaru",
-      "title": "We don't develop office software — we build real systems.",
+      "title": "We don't develop office software, we build real systems.",
       "paragraphs": [
         "Here the result of your work is tangible: a refurbished tram terminus, a production line that starts up flawlessly, a data centre running without interruption. From the drawing board to commissioning, you follow projects all the way through and watch them come to life.",
-        "We're a small-to-medium but strong engineering team where no one gets lost in the hierarchy. There's someone to learn from, there's responsibility, and there's room to grow — from junior fitter to senior project manager."
+        "We're a small-to-medium but strong engineering team where no one gets lost in the hierarchy. There's someone to learn from, there's responsibility, and there's room to grow, from junior fitter to senior project manager."
       ]
     },
     "cultureStats": [
@@ -992,7 +992,7 @@
     "benefits": [
       {
         "title": "Real professional growth",
-        "desc": "From low voltage to SCADA, from design to on-site commissioning — here you get to know the full spectrum, not just one narrow niche task."
+        "desc": "From low voltage to SCADA, from design to on-site commissioning, here you get to know the full spectrum, not just one narrow niche task."
       },
       {
         "title": "Tangible projects",
@@ -1008,7 +1008,7 @@
       },
       {
         "title": "A solid foundation",
-        "desc": "15+ years, domestic and international references, predictable operations. No startup rollercoaster — a company built on solid ground."
+        "desc": "15+ years, domestic and international references, predictable operations. No startup rollercoaster, a company built on solid ground."
       },
       {
         "title": "Flexibility & fairness",
@@ -1018,7 +1018,7 @@
     "values": [
       {
         "title": "Safety first",
-        "desc": "In the electrical trade, safety is not a slogan. Standards-compliant work, training and discipline — for ourselves and for the client."
+        "desc": "In the electrical trade, safety is not a slogan. Standards-compliant work, training and discipline, for ourselves and for the client."
       },
       {
         "title": "Precision",
@@ -1036,7 +1036,7 @@
     "hiringSteps": [
       {
         "title": "Apply",
-        "desc": "Send us your CV (and any reference work you have) — a few sentences about what interests you is enough."
+        "desc": "Send us your CV (and any reference work you have), a few sentences about what interests you is enough."
       },
       {
         "title": "Professional interview",
@@ -1077,7 +1077,7 @@
     "processHeading": "Four steps, no fuss",
     "ctaTitle": "Didn't find your role?",
     "ctaText": "Send us your CV, and if a role that fits you comes up, we'll get in touch!",
-    "applySubject": "Application — Debaru careers",
+    "applySubject": "Application, Debaru careers",
     "ctaButton": "Send my CV",
     "detail": {
       "docTitleSuffix": "Careers",
@@ -1093,7 +1093,7 @@
       "offerEyebrow": "What we offer",
       "offerHeading": "Why join us?",
       "ctaTitle": "Interested in the role?",
-      "ctaText": "Send us your CV — a few sentences about what motivates you is enough.",
+      "ctaText": "Send us your CV, a few sentences about what motivates you is enough.",
       "ctaButton": "Apply for this position",
       "moreEyebrow": "More positions",
       "allBtn": "All positions"
@@ -1103,7 +1103,7 @@
       "trailLabel": "Careers",
       "trailApply": "Application",
       "title": "Application",
-      "lede": "{title} — fill in the form and apply in just a few minutes.",
+      "lede": "{title}, fill in the form and apply in just a few minutes.",
       "forLabel": "Applying for this position",
       "nameLabel": "Name *",
       "emailLabel": "Email *",
@@ -1956,7 +1956,7 @@
       "Looks like this wire",
       "leads nowhere."
     ],
-    "lede": "The page you're looking for has been moved, removed, or never existed. Don't worry — the rest of the system is running flawlessly. From here you can find your way back to the main circuit.",
+    "lede": "The page you're looking for has been moved, removed, or never existed. Don't worry, the rest of the system is running flawlessly. From here you can find your way back to the main circuit.",
     "home": "Back to home",
     "popular": "Popular pages"
   },
@@ -1999,7 +1999,7 @@
     "title": "Debaru reference video"
   },
   "footer": {
-    "tagline": "Industrial automation, electrical power engineering, and control engineering — from design to continuous operation.",
+    "tagline": "Industrial automation, electrical power engineering, and control engineering, from design to continuous operation.",
     "rights": "All rights reserved.",
     "address": "1117 Budapest,\nBudafoki út 97.",
     "brandAlt": "Debaru",
@@ -2033,12 +2033,12 @@
     "acceptAll": "Accept all"
   },
   "siteGuide": {
-    "eyebrow": "Couriers · delivery",
-    "title": "Access for couriers",
-    "lede": "Deliveries and parcel drop-off via the Prielle Kornélia u. 12 entrance. Here's how couriers reach the goods-reception point inside the premises.",
+    "eyebrow": "Getting here",
+    "title": "Access to the site",
+    "lede": "Enter the premises via the Prielle Kornélia u. 12 gate, whether you're a visitor or making a delivery. Here's how to reach the Debaru building.",
     "play": "Play route",
     "replay": "Replay",
-    "aria": "Interactive site map for couriers: route from the Prielle Kornélia u. 12 entrance to the goods reception",
+    "aria": "Interactive site map: route from the Prielle Kornélia u. 12 gate to the Debaru building",
     "stepAria": "Step {n}",
     "labels": {
       "street": "Prielle Kornélia u.",
@@ -2049,8 +2049,8 @@
     },
     "steps": [
       "Enter at the barrier from Prielle Kornélia u. 12 (top).",
-      "~112 m straight past the two Kodolányi University buildings, then ~20 m left and ~76 m down.",
-      "At the bottom, ~55 m right past PM-International — goods reception at Debaru, “Debaru” bell."
+      "Approx. 112 m straight past the two Kodolányi University buildings, then approx. 20 m left and 76 m down.",
+      "At the bottom, approx. 55 m right, past PM-International. The destination is the Debaru building, bell: “Debaru”."
     ]
   }
 }
