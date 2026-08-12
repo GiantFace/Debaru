@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { isValidPhoneNumber } from 'react-phone-number-input'
 import { PageHead } from '../components/sections/PageHead.jsx'
+import { SiteGuide } from '../components/sections/SiteGuide.jsx'
 import { Reveal } from '../components/ui/Reveal.jsx'
 import { Button } from '../components/ui/Button.jsx'
 import { Field } from '../components/ui/Field.jsx'
@@ -268,6 +269,9 @@ export default function Contact() {
           </Reveal>
         </div>
       </section>
+
+      {/* telephelyi útmutató — interaktív SVG: sorompótól a bejárati ajtóig */}
+      <SiteGuide />
     </>
   )
 }

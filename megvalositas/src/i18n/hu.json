@@ -2031,5 +2031,27 @@
     "link": "Adatkezelési tájékoztatóban",
     "necessary": "Csak a szükségesek",
     "acceptAll": "Összes elfogadása"
+  },
+  "siteGuide": {
+    "eyebrow": "Érkezési útmutató",
+    "title": "A sorompótól a bejáratig",
+    "lede": "Ha a Budafoki út felől érkezik, így jut el a telephelyen belül a bejárati ajtóig.",
+    "play": "Útvonal lejátszása",
+    "replay": "Újra",
+    "aria": "Interaktív telephelyi térkép: útvonal a sorompótól a bejárati ajtóig",
+    "stepAria": "{n}. lépés",
+    "labels": {
+      "street": "Budafoki út",
+      "gate": "Sorompó",
+      "parking": "Parkolás",
+      "entrance": "Bejárat",
+      "building": "Főépület",
+      "workshop": "Műhely"
+    },
+    "steps": [
+      "Hajtson be a sorompónál — beléptetés a kaputelefonon.",
+      "Parkoljon a bal oldali parkolóban.",
+      "A bejárati ajtó a főépületen, jobbra."
+    ]
   }
 }

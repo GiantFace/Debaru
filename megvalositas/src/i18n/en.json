@@ -2031,5 +2031,27 @@
     "link": "Privacy Policy",
     "necessary": "Only essential",
     "acceptAll": "Accept all"
+  },
+  "siteGuide": {
+    "eyebrow": "Getting here",
+    "title": "From the barrier to the entrance",
+    "lede": "Arriving from Budafoki út? Here's how to reach the entrance door inside the premises.",
+    "play": "Play route",
+    "replay": "Replay",
+    "aria": "Interactive site map: route from the barrier to the entrance door",
+    "stepAria": "Step {n}",
+    "labels": {
+      "street": "Budafoki út",
+      "gate": "Barrier",
+      "parking": "Parking",
+      "entrance": "Entrance",
+      "building": "Main building",
+      "workshop": "Workshop"
+    },
+    "steps": [
+      "Drive in at the barrier — access via the intercom.",
+      "Park in the car park on the left.",
+      "The entrance door is on the main building, to the right."
+    ]
   }
 }
