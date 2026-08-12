@@ -9,7 +9,7 @@ import { Turnstile } from '../components/ui/Turnstile.jsx'
 import { Check, Close, Upload, Warn, Arrow } from '../components/ui/Icons.jsx'
 import { useToast } from '../hooks/useToast.jsx'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
-import { useT } from '../i18n/index.jsx'
+import { useT, useLang } from '../i18n/index.jsx'
 import { useContent } from '../i18n/content.js'
 import '../styles/careers.css'
 
@@ -76,6 +76,7 @@ function validate(f, phone, cv, cover, t) {
 }
 
 const EMPTY = { nev: '', email: '', linkedin: '', gdpr: false }
+const TS_LANG = { HU: 'hu', EN: 'en', DE: 'de' } // oldal-nyelv -> Turnstile nyelvkód
 
 // Piszkozat gyorsítótár — POZÍCIÓNKÉNT külön kulcson (a slug alapján). A fájlokat
 // nem tudjuk tárolni (a File nem szerializálható), csak a szöveges mezőket.
@@ -87,6 +88,7 @@ const loadDraft = (slug) => { try { return JSON.parse(localStorage.getItem(draft
 // motivációs levél (fájlként). Védelem: Turnstile CAPTCHA + honeypot + piszkozat-mentés.
 export default function JobApply() {
   const t = useT()
+  const { lang } = useLang()
   const { careers } = useContent()
   const { jobBySlug } = careers
   const { slug } = useParams()
@@ -111,6 +113,9 @@ export default function JobApply() {
       else localStorage.removeItem(draftKey(slug))
     } catch { /* pl. privát mód vagy tele a tár */ }
   }, [form, phone, slug])
+
+  // Nyelvváltáskor a Turnstile új nyelven renderel újra -> a korábbi token érvénytelen.
+  useEffect(() => { setCaptcha('') }, [lang])
 
   if (!job) return <Navigate to="/karrier" replace />
 
@@ -230,7 +235,7 @@ export default function JobApply() {
 
                 {/* Cloudflare Turnstile CAPTCHA — ugyanaz a védelem, mint a kapcsolati űrlapon */}
                 <div className={`field group${touched.captcha && !captcha ? ' error' : ''}`} style={{ marginBottom: 18 }}>
-                  <Turnstile key={captchaKey} onVerify={(t) => { setCaptcha(t); setTouched((s) => ({ ...s, captcha: true })) }} onExpire={() => setCaptcha('')} />
+                  <Turnstile key={captchaKey} language={TS_LANG[lang] || 'auto'} onVerify={(tok) => { setCaptcha(tok); setTouched((s) => ({ ...s, captcha: true })) }} onExpire={() => setCaptcha('')} />
                   {touched.captcha && !captcha && <span className="err" role="alert"><Warn />{t('forms.captcha')}</span>}
                 </div>
 

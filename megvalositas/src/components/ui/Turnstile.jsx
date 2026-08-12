@@ -24,7 +24,7 @@ function loadTurnstile() {
   return scriptPromise
 }
 
-export function Turnstile({ siteKey = TURNSTILE_SITE_KEY, onVerify, onExpire, theme = 'light', size = 'flexible' }) {
+export function Turnstile({ siteKey = TURNSTILE_SITE_KEY, onVerify, onExpire, theme = 'light', size = 'flexible', language = 'auto' }) {
   const ref = useRef(null)
   const widgetId = useRef(null)
 
@@ -39,6 +39,7 @@ export function Turnstile({ siteKey = TURNSTILE_SITE_KEY, onVerify, onExpire, th
         sitekey: siteKey,
         theme,
         size, // 'flexible' = a konténer teljes szélességét kitölti
+        language, // a widget nyelve az oldal aktív nyelvét követi ('auto' = böngésző)
         callback: (token) => onVerify?.(token),
         'expired-callback': () => onExpire?.(),
         'error-callback': () => onExpire?.(),
@@ -52,7 +53,7 @@ export function Turnstile({ siteKey = TURNSTILE_SITE_KEY, onVerify, onExpire, th
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [siteKey])
+  }, [siteKey, language])
 
   return <div ref={ref} className="turnstile" />
 }

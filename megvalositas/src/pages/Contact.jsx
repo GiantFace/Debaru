@@ -40,7 +40,10 @@ function validate(f, phone, t) {
   return e
 }
 
-const EMPTY = { nev: '', ceg: '', email: '', terulet: '', teruletEgyeb: '', hatarido: '', uzenet: '', gdpr: false }
+// A "terület"/"határidő" választást INDEXKÉNT tároljuk (nem a lefordított feliratként),
+// hogy nyelvváltáskor a kijelzett szöveg mindig az aktuális szótárból jöjjön.
+const EMPTY = { nev: '', ceg: '', email: '', teruletIdx: '', teruletEgyeb: '', hataridoIdx: '', uzenet: '', gdpr: false }
+const TS_LANG = { HU: 'hu', EN: 'en', DE: 'de' } // oldal-nyelv -> Turnstile nyelvkód
 
 // Piszkozat gyorsítótár: gépelés közben ment, frissítés után visszatölt, küldés után törlődik.
 // (Fájlokat nem tárolunk — a File objektum nem szerializálható.)
@@ -52,7 +55,7 @@ export default function Contact() {
   const { lang } = useLang()
   const { contact } = useContent()
   const { head, areas, timelines, cards } = contact
-  const OTHER_AREA = areas[areas.length - 1]
+  const OTHER_IDX = areas.length - 1 // az "Egyéb" opció a lista utolsó eleme
   useDocumentTitle(head.crumb, head.lede)
   const toast = useToast()
   const [form, setForm] = useState(() => { const d = loadDraft(); return d?.form ? { ...EMPTY, ...d.form } : EMPTY })
@@ -67,12 +70,15 @@ export default function Contact() {
 
   // piszkozat mentése/törlése a beírt adatok alapján (küldéskor a form üresre áll -> törlődik)
   useEffect(() => {
-    const has = form.nev || form.ceg || form.email || form.terulet || form.teruletEgyeb || form.hatarido || form.uzenet || form.gdpr || phone
+    const has = form.nev || form.ceg || form.email || form.teruletIdx !== '' || form.teruletEgyeb || form.hataridoIdx !== '' || form.uzenet || form.gdpr || phone
     try {
       if (has) localStorage.setItem(DRAFT_KEY, JSON.stringify({ form, phone }))
       else localStorage.removeItem(DRAFT_KEY)
     } catch { /* pl. privát mód vagy tele a tár */ }
   }, [form, phone])
+
+  // Nyelvváltáskor a Turnstile új nyelven renderel újra -> a korábbi token érvénytelen.
+  useEffect(() => { setCaptcha('') }, [lang])
 
   const errors = validate(form, phone, t)
   const showErr = (k) => (touched[k] && errors[k]) || undefined
@@ -89,8 +95,11 @@ export default function Contact() {
   }
   const onDrop = (e) => { e.preventDefault(); setDrag(false); if (e.dataTransfer.files?.length) addFiles(e.dataTransfer.files) }
 
-  // terület váltása: ha nem "Egyéb", a pontosító mezőt is ürítjük
-  const setTerulet = (v) => setForm((f) => ({ ...f, terulet: v, teruletEgyeb: v === OTHER_AREA ? f.teruletEgyeb : '' }))
+  // terület váltása: a feliratot indexre képezzük; ha nem "Egyéb", a pontosítót ürítjük
+  const setTerulet = (label) => setForm((f) => {
+    const idx = label === '' ? '' : areas.indexOf(label)
+    return { ...f, teruletIdx: idx, teruletEgyeb: idx === OTHER_IDX ? f.teruletEgyeb : '' }
+  })
 
   const resetForm = () => { setForm(EMPTY); setPhone(undefined); setFiles([]); setTouched({}); setHp(''); setCaptcha(''); setCaptchaKey((k) => k + 1) }
 
@@ -154,12 +163,12 @@ export default function Contact() {
                 </div>
 
                 <div className="grid g-2" style={{ gap: 18 }}>
-                  <Select label={t('contact.areaLabel')} optional options={areas} value={form.terulet} placeholder={t('contact.areaPlaceholder')} onChange={setTerulet} />
-                  <Select label={t('contact.timelineLabel')} optional options={timelines} value={form.hatarido} placeholder={t('contact.timelinePlaceholder')} onChange={(v) => setField('hatarido', v)} />
+                  <Select label={t('contact.areaLabel')} optional options={areas} value={form.teruletIdx === '' ? '' : areas[form.teruletIdx]} placeholder={t('contact.areaPlaceholder')} onChange={setTerulet} />
+                  <Select label={t('contact.timelineLabel')} optional options={timelines} value={form.hataridoIdx === '' ? '' : timelines[form.hataridoIdx]} placeholder={t('contact.timelinePlaceholder')} onChange={(label) => setField('hataridoIdx', label === '' ? '' : timelines.indexOf(label))} />
                 </div>
 
                 {/* "Egyéb" választásakor opcionális, rövid pontosító mező */}
-                {form.terulet === OTHER_AREA && (
+                {form.teruletIdx === OTHER_IDX && (
                   <Field
                     id="teruletEgyeb" label={t('contact.otherLabel')} filled={!!form.teruletEgyeb}
                     footer={<span className={`char-count${form.teruletEgyeb.length > OTHER_MAX - 20 ? ' warn' : ''}`}>{form.teruletEgyeb.length} / {OTHER_MAX}</span>}
@@ -212,7 +221,7 @@ export default function Contact() {
 
                 {/* Cloudflare Turnstile CAPTCHA — a beküldés csak sikeres ellenőrzés után enged */}
                 <div className={`field group${touched.captcha && !captcha ? ' error' : ''}`} style={{ marginBottom: 18 }}>
-                  <Turnstile key={captchaKey} onVerify={(tok) => { setCaptcha(tok); setTouched((s) => ({ ...s, captcha: true })) }} onExpire={() => setCaptcha('')} />
+                  <Turnstile key={captchaKey} language={TS_LANG[lang] || 'auto'} onVerify={(tok) => { setCaptcha(tok); setTouched((s) => ({ ...s, captcha: true })) }} onExpire={() => setCaptcha('')} />
                   {touched.captcha && !captcha && <span className="err" role="alert"><Warn />{t('forms.captcha')}</span>}
                 </div>
 
