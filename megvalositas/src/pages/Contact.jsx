@@ -44,6 +44,9 @@ function validate(f, phone, t) {
 // hogy nyelvváltáskor a kijelzett szöveg mindig az aktuális szótárból jöjjön.
 const EMPTY = { nev: '', ceg: '', email: '', teruletIdx: '', teruletEgyeb: '', hataridoIdx: '', uzenet: '', gdpr: false }
 const TS_LANG = { HU: 'hu', EN: 'en', DE: 'de' } // oldal-nyelv -> Turnstile nyelvkód
+// oldal-nyelv -> telefon alap-ország (hívókód): HU +36, EN 🇬🇧 +44, DE +49.
+// Az EN a brit zászlóhoz igazodik (a nyelvválasztóban is Union Jack).
+const LANG_COUNTRY = { HU: 'HU', EN: 'GB', DE: 'DE' }
 
 // Piszkozat gyorsítótár: gépelés közben ment, frissítés után visszatölt, küldés után törlődik.
 // (Fájlokat nem tárolunk — a File objektum nem szerializálható.)
@@ -157,7 +160,7 @@ export default function Contact() {
                   {/* telefon: a zászló a beírt szám országkódjából jön (nem választható) */}
                   <Field id="tel" label={t('forms.phoneLabel')} error={showErr('tel')} filled={!!phone} always>
                     <Suspense fallback={<div className="phone-skeleton" aria-hidden="true" />}>
-                      <PhoneField value={phone} onChange={setPhone} onBlur={markTouched('tel')} numberInputProps={{ id: 'tel' }} placeholder={t('forms.phonePlaceholder')} />
+                      <PhoneField key={lang} defaultCountry={LANG_COUNTRY[lang] || 'HU'} value={phone} onChange={setPhone} onBlur={markTouched('tel')} numberInputProps={{ id: 'tel' }} placeholder={t('forms.phonePlaceholder')} />
                     </Suspense>
                   </Field>
                 </div>
