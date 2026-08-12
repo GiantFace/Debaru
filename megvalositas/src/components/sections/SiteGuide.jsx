@@ -70,8 +70,8 @@ export function SiteGuide() {
               {/* épületek + feliratok */}
               {G.buildings.map((b) => (
                 <g key={b.key}>
-                  <rect className="sg-building" x={b.x} y={b.y} width={b.w} height={b.h} rx="6" />
-                  <text className="sg-bld-label" x={b.lx} y={b.ly} textAnchor="middle">{lbl[b.label]}</text>
+                  <rect className={`sg-building${b.dest ? ' dest' : ''}`} x={b.x} y={b.y} width={b.w} height={b.h} rx="6" />
+                  <text className={`sg-bld-label${b.dest ? ' dest' : ''}`} x={b.lx} y={b.ly} textAnchor="middle">{lbl[b.label]}</text>
                 </g>
               ))}
               {/* átvételi ajtó jelzés a főépület élén */}

@@ -21,6 +21,8 @@
 .sg-parking { fill: var(--card-2); stroke: var(--border-2); stroke-width: 1.5; }
 .sg-slot { stroke: var(--border-2); stroke-width: 1.5; }
 .sg-building { fill: #eceae4; stroke: var(--border-2); stroke-width: 1.5; }
+.sg-building.dest { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
+.sg-bld-label.dest { fill: var(--accent-2); font-weight: 700; font-size: 18px; }
 .sg-zone-label, .sg-bld-label {
   fill: var(--faint); font-size: 17px; font-weight: 600; letter-spacing: .02em;
 }

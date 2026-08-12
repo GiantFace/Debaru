@@ -2044,12 +2044,13 @@
       "street": "Prielle Kornélia u.",
       "parking": "Parkoló",
       "kodolanyi": "Kodolányi Egyetem",
-      "pm": "PM-International"
+      "pm": "PM-International",
+      "debaru": "Debaru"
     },
     "steps": [
       "Behajtás a Prielle Kornélia u. 12. felőli sorompónál (fent).",
-      "~112 m egyenesen a Kodolányi Egyetem mellett, majd balra ~20 m és tovább ~76 m lefelé.",
-      "Lent jobbra ~55 m — az átvétel a PM-International épület déli oldalán, „Debaru” csengő."
+      "~112 m egyenesen a Kodolányi Egyetem két épülete mellett, majd balra ~20 m és ~76 m lefelé.",
+      "Lent jobbra ~55 m a PM-International mellett — az átvétel a Debaru telephelyén, „Debaru” csengő."
     ]
   }
 }
