@@ -1,3 +1,8 @@
+/* kattintható telephely-kártya (Google Maps útvonal) */
+.info-card.is-link { text-decoration: none; color: inherit; cursor: pointer; transition: border-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease); }
+.info-card.is-link:hover { border-color: var(--accent-line); transform: translateY(-2px); box-shadow: var(--shadow); }
+.info-card.is-link:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+
 /* ===== Telephelyi útmutató (Érkezési útmutató) — interaktív SVG helyszínrajz ===== */
 .site-guide .sg-head { max-width: 62ch; margin-bottom: 26px; }
 .site-guide .sg-head h2 { margin: 12px 0 10px; }

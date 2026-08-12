@@ -237,8 +237,8 @@ export default function Contact() {
             <Reveal delay={100}>
               {cards.map((c) => {
                 const Icon = infoIcons[c.icon]
-                return (
-                  <div className="card info-card" key={c.title} style={{ marginBottom: 16 }}>
+                const inner = (
+                  <>
                     <div className="ico"><Icon /></div>
                     <div className="ic-body">
                       <h3>{c.title}</h3>
@@ -248,6 +248,17 @@ export default function Contact() {
                           : c.lines.map((line, j) => <span key={j}>{j > 0 && <br />}{line}</span>)}
                       </p>
                     </div>
+                  </>
+                )
+                // href esetén az egész kártya kattintható (pl. telephely -> Google Maps útvonal)
+                return c.href ? (
+                  <a className="card info-card is-link" key={c.title} href={c.href} target="_blank" rel="noopener noreferrer"
+                    style={{ marginBottom: 16 }} aria-label={`${c.title}: ${c.lines?.join(' ')}`}>
+                    {inner}
+                  </a>
+                ) : (
+                  <div className="card info-card" key={c.title} style={{ marginBottom: 16 }}>
+                    {inner}
                   </div>
                 )
               })}
