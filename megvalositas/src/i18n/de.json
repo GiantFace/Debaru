@@ -2042,16 +2042,14 @@
     "stepAria": "Schritt {n}",
     "labels": {
       "street": "Prielle Kornélia u.",
-      "gate": "Einfahrt",
-      "parking": "Laden / Parken",
-      "entrance": "Warenannahme",
-      "building": "Hauptgebäude",
-      "workshop": "Nebengebäude"
+      "parking": "Parkplatz",
+      "kodolanyi": "Kodolányi-Universität",
+      "pm": "PM-International"
     },
     "steps": [
-      "Fahren Sie über die Einfahrt Prielle Kornélia u. 12 ein (Schranke).",
-      "Fahren Sie ca. 260 m geradeaus über die interne Straße; Laden/Parken links.",
-      "Die Warenannahme befindet sich an der Tür des Hauptgebäudes — klingeln Sie bei „Debaru“."
+      "Einfahrt an der Schranke von Prielle Kornélia u. 12 (oben).",
+      "~112 m geradeaus an der Kodolányi-Universität vorbei, dann ~20 m links und ~76 m weiter hinunter.",
+      "Unten ~55 m nach rechts — Warenannahme an der Südseite des PM-International-Gebäudes, „Debaru“-Klingel."
     ]
   }
 }

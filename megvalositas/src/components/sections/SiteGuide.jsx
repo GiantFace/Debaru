@@ -40,7 +40,6 @@ export function SiteGuide() {
   }, [])
 
   const d = toPath(G.route)
-  const bldLabel = { workshop: lbl.workshop, building: lbl.building }
 
   return (
     <section className="section site-guide" aria-labelledby="sg-title">
@@ -72,7 +71,7 @@ export function SiteGuide() {
               {G.buildings.map((b) => (
                 <g key={b.key}>
                   <rect className="sg-building" x={b.x} y={b.y} width={b.w} height={b.h} rx="6" />
-                  <text className="sg-bld-label" x={b.lx} y={b.ly} textAnchor="middle">{bldLabel[b.key]}</text>
+                  <text className="sg-bld-label" x={b.lx} y={b.ly} textAnchor="middle">{lbl[b.label]}</text>
                 </g>
               ))}
               {/* átvételi ajtó jelzés a főépület élén */}
@@ -81,6 +80,12 @@ export function SiteGuide() {
               {/* útvonal: halvány alap + animált accent vonal (key=play → újraindul) */}
               <path className="sg-route-base" d={d} />
               <path key={play} className="sg-route" d={d} pathLength="1" />
+
+              {/* szakasz-távolságok (kb. méter) */}
+              {(G.segLabels || []).map((s, i) => (
+                <text key={i} className="sg-seg-label" x={s.x} y={s.y} textAnchor="middle"
+                  transform={s.rot ? `rotate(${s.rot} ${s.x} ${s.y})` : undefined}>{s.text}</text>
+              ))}
 
               {/* számozott jelölők */}
               {G.markers.map((m) => (

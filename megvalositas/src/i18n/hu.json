@@ -2042,16 +2042,14 @@
     "stepAria": "{n}. lépés",
     "labels": {
       "street": "Prielle Kornélia u.",
-      "gate": "Behajtó",
-      "parking": "Rakodó / parkolás",
-      "entrance": "Átvétel",
-      "building": "Főépület",
-      "workshop": "Melléképület"
+      "parking": "Parkoló",
+      "kodolanyi": "Kodolányi Egyetem",
+      "pm": "PM-International"
     },
     "steps": [
-      "Hajtson be a Prielle Kornélia u. 12. felőli behajtón (sorompó).",
-      "Haladjon egyenesen a belső úton kb. 260 m-t; a rakodó/parkoló a bal oldalon.",
-      "Az átvételi pont a főépület ajtajánál — csengessen a „Debaru” gombra."
+      "Behajtás a Prielle Kornélia u. 12. felőli sorompónál (fent).",
+      "~112 m egyenesen a Kodolányi Egyetem mellett, majd balra ~20 m és tovább ~76 m lefelé.",
+      "Lent jobbra ~55 m — az átvétel a PM-International épület déli oldalán, „Debaru” csengő."
     ]
   }
 }

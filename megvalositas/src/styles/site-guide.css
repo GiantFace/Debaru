@@ -25,6 +25,7 @@
   fill: var(--faint); font-size: 17px; font-weight: 600; letter-spacing: .02em;
 }
 .sg-bld-label { fill: var(--muted); }
+.sg-seg-label { fill: var(--accent-2); font-size: 14px; font-weight: 700; paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
 .sg-door { stroke: var(--accent); stroke-width: 6; stroke-linecap: round; }
 
 /* útvonal: halvány alapvonal + animáltan „rajzolódó” accent vonal */

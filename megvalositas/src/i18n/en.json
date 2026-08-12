@@ -2042,16 +2042,14 @@
     "stepAria": "Step {n}",
     "labels": {
       "street": "Prielle Kornélia u.",
-      "gate": "Entrance",
-      "parking": "Loading / parking",
-      "entrance": "Goods reception",
-      "building": "Main building",
-      "workshop": "Annex"
+      "parking": "Parking",
+      "kodolanyi": "Kodolányi University",
+      "pm": "PM-International"
     },
     "steps": [
-      "Enter via the Prielle Kornélia u. 12 gate (barrier).",
-      "Continue straight along the internal road for approx. 260 m; loading/parking on the left.",
-      "The goods-reception point is at the main building door — ring the “Debaru” bell."
+      "Enter at the barrier from Prielle Kornélia u. 12 (top).",
+      "~112 m straight past Kodolányi University, then ~20 m left and ~76 m further down.",
+      "At the bottom, ~55 m right — goods reception on the south side of the PM-International building, “Debaru” bell."
     ]
   }
 }
