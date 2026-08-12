@@ -2033,25 +2033,25 @@
     "acceptAll": "Alle akzeptieren"
   },
   "siteGuide": {
-    "eyebrow": "Anfahrt",
-    "title": "Von der Schranke zum Eingang",
-    "lede": "Sie kommen von der Budafoki út? So erreichen Sie die Eingangstür auf dem Gelände.",
+    "eyebrow": "Kuriere · Lieferung",
+    "title": "Zufahrt für Kuriere",
+    "lede": "Lieferungen und Paketannahme über die Einfahrt Prielle Kornélia u. 12. So erreichen Kuriere die Warenannahme auf dem Gelände.",
     "play": "Route abspielen",
     "replay": "Erneut",
-    "aria": "Interaktive Geländekarte: Route von der Schranke zur Eingangstür",
+    "aria": "Interaktive Geländekarte für Kuriere: Route von der Einfahrt Prielle Kornélia u. 12 zur Warenannahme",
     "stepAria": "Schritt {n}",
     "labels": {
-      "street": "Budafoki út",
-      "gate": "Schranke",
-      "parking": "Parkplatz",
-      "entrance": "Eingang",
+      "street": "Prielle Kornélia u.",
+      "gate": "Einfahrt",
+      "parking": "Laden / Parken",
+      "entrance": "Warenannahme",
       "building": "Hauptgebäude",
-      "workshop": "Werkstatt"
+      "workshop": "Nebengebäude"
     },
     "steps": [
-      "Fahren Sie an der Schranke ein — Zutritt über die Gegensprechanlage.",
-      "Parken Sie auf dem Parkplatz links.",
-      "Die Eingangstür befindet sich am Hauptgebäude, rechts."
+      "Fahren Sie über die Einfahrt Prielle Kornélia u. 12 ein (Schranke).",
+      "Fahren Sie ca. 260 m geradeaus über die interne Straße; Laden/Parken links.",
+      "Die Warenannahme befindet sich an der Tür des Hauptgebäudes — klingeln Sie bei „Debaru“."
     ]
   }
 }

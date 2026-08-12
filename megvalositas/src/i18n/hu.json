@@ -2033,25 +2033,25 @@
     "acceptAll": "Összes elfogadása"
   },
   "siteGuide": {
-    "eyebrow": "Érkezési útmutató",
-    "title": "A sorompótól a bejáratig",
-    "lede": "Ha a Budafoki út felől érkezik, így jut el a telephelyen belül a bejárati ajtóig.",
+    "eyebrow": "Futárok · szállítás",
+    "title": "Bejutás futároknak",
+    "lede": "Szállítás és csomagátvétel a Prielle Kornélia u. 12. felőli behajtón át. Így jut el a futár a telephelyen belül az átvételi pontig.",
     "play": "Útvonal lejátszása",
     "replay": "Újra",
-    "aria": "Interaktív telephelyi térkép: útvonal a sorompótól a bejárati ajtóig",
+    "aria": "Interaktív telephelyi térkép futároknak: útvonal a Prielle Kornélia u. 12. behajtótól az átvételi pontig",
     "stepAria": "{n}. lépés",
     "labels": {
-      "street": "Budafoki út",
-      "gate": "Sorompó",
-      "parking": "Parkolás",
-      "entrance": "Bejárat",
+      "street": "Prielle Kornélia u.",
+      "gate": "Behajtó",
+      "parking": "Rakodó / parkolás",
+      "entrance": "Átvétel",
       "building": "Főépület",
-      "workshop": "Műhely"
+      "workshop": "Melléképület"
     },
     "steps": [
-      "Hajtson be a sorompónál — beléptetés a kaputelefonon.",
-      "Parkoljon a bal oldali parkolóban.",
-      "A bejárati ajtó a főépületen, jobbra."
+      "Hajtson be a Prielle Kornélia u. 12. felőli behajtón (sorompó).",
+      "Haladjon egyenesen a belső úton kb. 260 m-t; a rakodó/parkoló a bal oldalon.",
+      "Az átvételi pont a főépület ajtajánál — csengessen a „Debaru” gombra."
     ]
   }
 }

@@ -2033,25 +2033,25 @@
     "acceptAll": "Accept all"
   },
   "siteGuide": {
-    "eyebrow": "Getting here",
-    "title": "From the barrier to the entrance",
-    "lede": "Arriving from Budafoki út? Here's how to reach the entrance door inside the premises.",
+    "eyebrow": "Couriers · delivery",
+    "title": "Access for couriers",
+    "lede": "Deliveries and parcel drop-off via the Prielle Kornélia u. 12 entrance. Here's how couriers reach the goods-reception point inside the premises.",
     "play": "Play route",
     "replay": "Replay",
-    "aria": "Interactive site map: route from the barrier to the entrance door",
+    "aria": "Interactive site map for couriers: route from the Prielle Kornélia u. 12 entrance to the goods reception",
     "stepAria": "Step {n}",
     "labels": {
-      "street": "Budafoki út",
-      "gate": "Barrier",
-      "parking": "Parking",
-      "entrance": "Entrance",
+      "street": "Prielle Kornélia u.",
+      "gate": "Entrance",
+      "parking": "Loading / parking",
+      "entrance": "Goods reception",
       "building": "Main building",
-      "workshop": "Workshop"
+      "workshop": "Annex"
     },
     "steps": [
-      "Drive in at the barrier — access via the intercom.",
-      "Park in the car park on the left.",
-      "The entrance door is on the main building, to the right."
+      "Enter via the Prielle Kornélia u. 12 gate (barrier).",
+      "Continue straight along the internal road for approx. 260 m; loading/parking on the left.",
+      "The goods-reception point is at the main building door — ring the “Debaru” bell."
     ]
   }
 }

@@ -75,8 +75,8 @@ export function SiteGuide() {
                   <text className="sg-bld-label" x={b.lx} y={b.ly} textAnchor="middle">{bldLabel[b.key]}</text>
                 </g>
               ))}
-              {/* bejárati ajtó jelzés a főépület alsó élén */}
-              <line className="sg-door" x1={G.door.x - G.door.w / 2} y1={G.door.y} x2={G.door.x + G.door.w / 2} y2={G.door.y} />
+              {/* átvételi ajtó jelzés a főépület élén */}
+              <line className="sg-door" x1={G.door.x1} y1={G.door.y1} x2={G.door.x2} y2={G.door.y2} />
 
               {/* útvonal: halvány alap + animált accent vonal (key=play → újraindul) */}
               <path className="sg-route-base" d={d} />
