@@ -1,36 +1,230 @@
-// Telephelyi útmutató FUTÁROKNAK — GEOMETRIA (szerkezet). A feliratok az i18n-ben:
-// siteGuide.*  A koordináták a viewBox rendszerében (0,0 = bal felső). Skála ~2.4 egység/m.
-//
-// A megküldött műholdképek (50/100/150/250/263,18 m mérés) alapján rekonstruált,
-// MÉTERARÁNYOS nyomvonal jobbszögű kanyarokkal:
-//   behajtó (Prielle Kornélia u. 12., fent) → ~112 m le a KÉT Kodolányi-épület mellett →
-//   ~20 m balra → ~76 m le → ~55 m jobbra a PM-International mellett → DEBARU átvétel.
-// A `dest: true` a tényleges cél (Debaru) — kiemelt színnel; a többi épület tájékozódási pont.
+// GENERÁLT: OSM valós épület-körvonalak (© OpenStreetMap közreműködők, ODbL).
+// A gen_osm.py állítja elő az Overpass-adatból. Kézzel ne szerkeszd; a feliratok
+// az i18n-ben: siteGuide.*  A Debaru épülete a pin alapján van kiemelve (dest).
 export const siteGuide = {
-  viewBox: '0 0 720 640',
-  street: { x: 0, y: 0, w: 720, h: 46, labelX: 360, labelY: 30 }, // Prielle Kornélia u. (fent)
-  site: { x: 20, y: 52, w: 680, h: 566, r: 18 },
-  buildings: [
-    { key: 'kodolanyi1', label: 'kodolanyi', x: 150, y: 92, w: 205, h: 108, lx: 252, ly: 150 },
-    { key: 'kodolanyi2', label: 'kodolanyi', x: 150, y: 226, w: 205, h: 140, lx: 252, ly: 300 },
-    { key: 'pm', label: 'pm', x: 392, y: 348, w: 112, h: 128, lx: 448, ly: 418 },
-    // a Debarutól BALRA lévő szomszéd épület (név megerősítésre vár -> most felirat nélkül)
-    { key: 'neighbor', x: 402, y: 500, w: 126, h: 96 },
-    { key: 'debaru', label: 'debaru', dest: true, x: 546, y: 498, w: 128, h: 100, lx: 610, ly: 552 },
+  "viewBox": "0 0 760 954",
+  "attrib": "© OpenStreetMap közreműködők",
+  "buildings": [
+    {
+      "d": "M 321.6 350.9 L 310.7 348.6 L 289.3 344.0 L 269.7 339.8 L 260.3 337.8 L 241.1 333.7 L 238.7 333.2 L 243.8 309.6 L 179.4 295.8 L 174.4 319.3 L 115.2 306.6 L 109.4 333.4 L 78.8 326.8 L 67.4 380.1 L 56.3 431.6 L 87.5 438.2 L 69.6 519.9 L 56.1 517.5 L 46.9 528.7 L 38.3 546.3 L 35.8 558.5 L 34.1 566.5 L 34.0 587.1 L 36.8 602.2 L 97.0 615.2 L 98.5 608.3 L 261.3 642.4 L 321.6 350.9 Z",
+      "label": "Kodolányi Egyetem",
+      "lx": 149.0,
+      "ly": 434.7
+    },
+    {
+      "d": "M 248.2 808.9 L 256.8 768.7 L 211.7 759.0 L 217.1 733.7 L 188.8 727.6 L 183.2 753.3 L 144.4 745.0 L 135.8 784.7 L 248.2 808.9 Z"
+    },
+    {
+      "d": "M 372.0 244.6 L 410.1 248.0 L 407.0 283.8 L 423.9 285.3 L 419.4 336.3 L 403.0 334.8 L 401.0 357.2 L 362.4 353.8 L 372.0 244.6 Z"
+    },
+    {
+      "d": "M 402.4 391.8 L 361.8 387.7 L 349.4 509.1 L 390.1 513.2 L 398.6 429.0 L 402.4 391.8 Z"
+    },
+    {
+      "d": "M 346.3 627.3 L 526.6 628.4 L 525.9 750.3 L 345.6 749.2 L 346.3 627.3 Z"
+    },
+    {
+      "d": "M 524.9 269.3 L 565.3 277.7 L 559.7 304.8 L 557.6 314.7 L 535.4 309.9 L 517.2 306.2 L 517.6 303.8 L 521.7 285.2 L 524.9 269.3 Z"
+    },
+    {
+      "d": "M 577.8 332.6 L 620.0 332.5 L 620.3 437.4 L 620.3 444.4 L 620.4 449.4 L 578.1 449.6 L 577.8 332.6 Z"
+    },
+    {
+      "d": "M 565.3 277.7 L 618.6 288.8 L 613.0 316.0 L 559.7 304.8 L 565.3 277.7 Z"
+    },
+    {
+      "d": "M 575.7 499.0 L 619.7 499.0 L 619.7 513.9 L 619.0 796.4 L 575.0 796.4 L 575.7 499.0 Z"
+    },
+    {
+      "d": "M 347.0 789.5 L 346.4 832.3 L 446.0 833.6 L 446.4 808.8 L 446.6 790.9 L 347.0 789.5 Z",
+      "label": "WSH Kft",
+      "lx": 396.6,
+      "ly": 807.5
+    },
+    {
+      "d": "M 446.0 833.6 L 446.4 808.8 L 550.4 810.2 L 550.2 828.4 L 549.8 854.4 L 445.7 853.0 L 446.0 833.6 Z",
+      "label": "Debaru",
+      "lx": 490.6,
+      "ly": 831.7,
+      "dest": true
+    },
+    {
+      "d": "M 550.2 828.4 L 549.8 854.4 L 549.6 871.4 L 619.4 872.4 L 620.0 829.4 L 550.2 828.4 Z"
+    },
+    {
+      "d": "M 153.4 48.1 L 229.0 64.9 L 333.4 88.2 L 320.7 144.8 L 140.8 104.7 L 146.3 80.0 L 142.6 79.2 L 130.0 76.4 L 133.9 59.0 L 150.2 62.6 L 153.4 48.1 Z",
+      "label": "Kodolányi Egyetem",
+      "lx": 184.9,
+      "ly": 77.8
+    },
+    {
+      "d": "M 398.7 176.1 L 413.0 34.0 L 457.8 35.8 L 449.4 133.8 L 558.4 157.3 L 550.2 195.1 L 527.8 190.3 L 525.0 203.3 L 398.7 176.1 Z"
+    },
+    {
+      "d": "M 637.1 205.7 L 637.7 132.7 L 599.2 132.3 L 563.8 132.0 L 558.4 157.3 L 550.2 195.1 L 628.3 211.9 L 637.1 205.7 Z"
+    },
+    {
+      "d": "M 366.6 523.0 L 344.7 520.7 L 338.6 577.7 L 360.4 580.1 L 366.6 523.0 Z"
+    },
+    {
+      "d": "M 306.3 210.6 L 302.6 228.1 L 254.8 218.0 L 258.5 200.5 L 306.3 210.6 Z"
+    },
+    {
+      "d": "M 512.1 283.1 L 521.7 285.2 L 517.6 303.8 L 508.0 301.8 L 512.1 283.1 Z"
+    },
+    {
+      "d": "M 620.3 437.4 L 631.1 437.3 L 631.1 449.4 L 620.4 449.4 L 620.3 437.4 Z"
+    }
   ],
-  parking: { x: 478, y: 92, w: 170, h: 200, cols: 3, rows: 4, lx: 563, ly: 116 },
-  // átvételi ajtó a Debaru doboz nyugati élén (a nyomvonal vége felé)
-  door: { x1: 546, y1: 530, x2: 546, y2: 566 },
-  // méterarányos nyomvonal: le → balra → le → jobbra (jobbszögű kanyarok)
-  route: [[430, 70], [430, 339], [382, 339], [382, 505], [546, 505]],
-  segLabels: [
-    { x: 417, y: 205, text: '≈112 m', rot: -90 },
-    { x: 366, y: 400, text: '≈76 m', rot: -90 },
-    { x: 462, y: 494, text: '≈55 m' },
+  "roads": [
+    {
+      "d": "M 671.9 211.6 L 671.2 255.5",
+      "name": "Budafoki út"
+    },
+    {
+      "d": "M 9.6 120.2 L 39.5 126.3 L 47.3 128.0 L 83.0 135.4 L 254.2 171.4 L 259.7 172.7 L 360.3 194.2 L 450.5 213.4 L 633.1 251.8 L 641.2 253.1 L 671.2 255.5",
+      "name": "Prielle Kornélia utca"
+    },
+    {
+      "d": "M 698.3 442.9 L 701.0 312.6 L 700.9 300.7 L 701.3 285.6 L 701.9 242.0",
+      "name": "Budafoki út"
+    },
+    {
+      "d": "M 112.8 845.1 L 308.2 887.4 L 631.2 954.6 L 634.4 955.0 L 658.2 957.9",
+      "name": "Hauszmann Alajos utca"
+    },
+    {
+      "d": "M 671.2 255.5 L 688.5 249.3 L 701.9 242.0",
+      "name": "Prielle Kornélia utca"
+    },
+    {
+      "d": "M 671.2 255.5 L 671.5 284.8 L 667.1 469.9",
+      "name": "Budafoki út"
+    },
+    {
+      "d": "M 690.7 868.9 L 696.2 571.1",
+      "name": "Budafoki út"
+    },
+    {
+      "d": "M 696.2 571.1 L 698.3 442.9",
+      "name": "Budafoki út"
+    },
+    {
+      "d": "M 687.9 979.2 L 689.4 918.6 L 689.6 909.9 L 690.7 868.9",
+      "name": "Budafoki út"
+    },
+    {
+      "d": "M 667.1 469.9 L 661.2 806.5 L 660.1 867.5",
+      "name": "Budafoki út"
+    },
+    {
+      "d": "M 660.1 867.5 L 690.7 868.9",
+      "name": "Hauszmann Alajos utca"
+    },
+    {
+      "d": "M 660.1 867.5 L 659.2 917.8 L 658.2 957.9",
+      "name": "Budafoki út"
+    },
+    {
+      "d": "M 690.7 868.9 L 722.8 870.2",
+      "name": "Hauszmann Alajos utca"
+    },
+    {
+      "d": "M 701.9 242.0 L 703.5 158.8",
+      "name": "Budafoki út"
+    }
   ],
-  markers: [
-    { key: 'gate', x: 430, y: 70, step: 0 },
-    { key: 'turn', x: 382, y: 339, step: 1 },
-    { key: 'entrance', x: 546, y: 505, step: 2 },
+  "route": [
+    [
+      362.2,
+      176.0
+    ],
+    [
+      360.3,
+      194.3
+    ],
+    [
+      450.6,
+      213.5
+    ],
+    [
+      447.5,
+      234.5
+    ],
+    [
+      446.8,
+      240.4
+    ],
+    [
+      441.3,
+      283.7
+    ],
+    [
+      433.3,
+      332.9
+    ],
+    [
+      426.8,
+      375.3
+    ],
+    [
+      410.1,
+      476.4
+    ],
+    [
+      405.7,
+      503.6
+    ],
+    [
+      403.6,
+      523.2
+    ],
+    [
+      395.2,
+      601.3
+    ],
+    [
+      552.2,
+      600.7
+    ],
+    [
+      550.1,
+      782.3
+    ],
+    [
+      490.6,
+      831.7
+    ]
   ],
+  "markers": [
+    {
+      "key": "gate",
+      "x": 362.2,
+      "y": 176.0,
+      "step": 0
+    },
+    {
+      "key": "turn",
+      "x": 395.2,
+      "y": 601.3,
+      "step": 1
+    },
+    {
+      "key": "entrance",
+      "x": 490.6,
+      "y": 831.7,
+      "step": 2
+    }
+  ],
+  "door": {
+    "x1": 474.6,
+    "y1": 866.1,
+    "x2": 506.6,
+    "y2": 866.1
+  },
+  "streetLabel": {
+    "text": "Prielle Kornélia utca",
+    "x": 380,
+    "y": 20
+  }
 }

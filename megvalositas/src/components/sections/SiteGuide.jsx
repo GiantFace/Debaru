@@ -6,20 +6,12 @@ import '../../styles/site-guide.css'
 // útvonal-pontokból SVG path „d”
 const toPath = (pts) => pts.map((p, i) => `${i ? 'L' : 'M'} ${p[0]} ${p[1]}`).join(' ')
 
-// parkoló-rács vonalai (oszlop/sor osztók) — csak vizuális
-function parkingSlots({ x, y, w, h, cols, rows }) {
-  const lines = []
-  for (let c = 1; c < cols; c++) lines.push({ x1: x + (w / cols) * c, y1: y, x2: x + (w / cols) * c, y2: y + h })
-  for (let r = 1; r < rows; r++) lines.push({ x1: x, y1: y + (h / rows) * r, x2: x + w, y2: y + (h / rows) * r })
-  return lines
-}
-
-// Interaktív telephelyi térkép: a sorompótól a bejárati ajtóig. Tiszta SVG + CSS,
-// nincs külső függőség; az útvonal nézetbe éréskor „megrajzolódik”, a lépések és a
-// jelölők kölcsönösen kiemelik egymást. Minden felirat i18n-ből (siteGuide.*).
+// Interaktív telephelyi térkép OSM valós épület-körvonalakkal (© OpenStreetMap).
+// Tiszta SVG + CSS; az útvonal nézetbe éréskor „megrajzolódik”, a lépések és a
+// jelölők kölcsönösen kiemelik egymást. A szórt szöveg i18n-ből (siteGuide.*),
+// az épület/utca-nevek tulajdonnevek (a generált data/siteGuide.js-ben).
 export function SiteGuide() {
   const t = useT()
-  const lbl = t('siteGuide.labels')
   const steps = t('siteGuide.steps')
   const [active, setActive] = useState(null) // kiemelt lépés indexe
   const [play, setPlay] = useState(0)        // növelve újraindítja a rajz-animációt
@@ -40,6 +32,7 @@ export function SiteGuide() {
   }, [])
 
   const d = toPath(G.route)
+  const [, , W, H] = G.viewBox.split(' ').map(Number)
 
   return (
     <section className="section site-guide" aria-labelledby="sg-title">
@@ -53,39 +46,32 @@ export function SiteGuide() {
         <div className="sg-grid" ref={gridRef}>
           <div className="sg-map">
             <svg viewBox={G.viewBox} role="img" aria-label={t('siteGuide.aria')} preserveAspectRatio="xMidYMid meet">
-              {/* telekhatár */}
-              <rect className="sg-site" x={G.site.x} y={G.site.y} width={G.site.w} height={G.site.h} rx={G.site.r} />
+              <rect className="sg-bg" x="0" y="0" width={W} height={H} />
 
-              {/* utca */}
-              <rect className="sg-street" x={G.street.x} y={G.street.y} width={G.street.w} height={G.street.h} />
-              <text className="sg-street-label" x={G.street.labelX} y={G.street.labelY} textAnchor="middle">{lbl.street}</text>
-
-              {/* parkoló + rács + felirat */}
-              <rect className="sg-parking" x={G.parking.x} y={G.parking.y} width={G.parking.w} height={G.parking.h} rx="8" />
-              {parkingSlots(G.parking).map((l, i) => (
-                <line key={i} className="sg-slot" x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
+              {/* utcák (OSM, halvány vonalak) */}
+              {(G.roads || []).map((r, i) => (
+                <path key={i} className="sg-road" d={r.d} />
               ))}
-              <text className="sg-zone-label" x={G.parking.lx} y={G.parking.ly} textAnchor="middle">{lbl.parking}</text>
 
-              {/* épületek + feliratok */}
-              {G.buildings.map((b) => (
-                <g key={b.key}>
-                  <rect className={`sg-building${b.dest ? ' dest' : ''}`} x={b.x} y={b.y} width={b.w} height={b.h} rx="6" />
-                  {b.label && <text className={`sg-bld-label${b.dest ? ' dest' : ''}`} x={b.lx} y={b.ly} textAnchor="middle">{lbl[b.label]}</text>}
+              {/* épületek (OSM valós körvonalak) + feliratok */}
+              {G.buildings.map((b, i) => (
+                <g key={i}>
+                  <path className={`sg-building${b.dest ? ' dest' : ''}`} d={b.d} />
+                  {b.label && <text className={`sg-bld-label${b.dest ? ' dest' : ''}`} x={b.lx} y={b.ly} textAnchor="middle">{b.label}</text>}
                 </g>
               ))}
-              {/* átvételi ajtó jelzés a főépület élén */}
-              <line className="sg-door" x1={G.door.x1} y1={G.door.y1} x2={G.door.x2} y2={G.door.y2} />
+
+              {/* utca-felirat (bejárat) */}
+              {G.streetLabel && (
+                <text className="sg-street-label" x={G.streetLabel.x} y={G.streetLabel.y} textAnchor="middle">{G.streetLabel.text}</text>
+              )}
+
+              {/* átvételi ajtó jelzés a Debaru épület déli élén */}
+              {G.door && <line className="sg-door" x1={G.door.x1} y1={G.door.y1} x2={G.door.x2} y2={G.door.y2} />}
 
               {/* útvonal: halvány alap + animált accent vonal (key=play → újraindul) */}
               <path className="sg-route-base" d={d} />
               <path key={play} className="sg-route" d={d} pathLength="1" />
-
-              {/* szakasz-távolságok (kb. méter) */}
-              {(G.segLabels || []).map((s, i) => (
-                <text key={i} className="sg-seg-label" x={s.x} y={s.y} textAnchor="middle"
-                  transform={s.rot ? `rotate(${s.rot} ${s.x} ${s.y})` : undefined}>{s.text}</text>
-              ))}
 
               {/* számozott jelölők */}
               {G.markers.map((m) => (
@@ -95,10 +81,13 @@ export function SiteGuide() {
                   onMouseEnter={() => setActive(m.step)}
                   onMouseLeave={() => setActive(null)}
                 >
-                  <circle cx={m.x} cy={m.y} r="17" />
+                  <circle cx={m.x} cy={m.y} r="15" />
                   <text x={m.x} y={m.y} textAnchor="middle" dominantBaseline="central">{m.step + 1}</text>
                 </g>
               ))}
+
+              {/* attribúció (OSM licenc) */}
+              {G.attrib && <text className="sg-attrib" x={W - 6} y={H - 6} textAnchor="end">{G.attrib}</text>}
             </svg>
           </div>
 

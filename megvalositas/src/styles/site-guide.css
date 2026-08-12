@@ -18,6 +18,11 @@
 }
 .sg-map svg { width: 100%; height: auto; display: block; font-family: var(--body); }
 
+/* OSM valós térkép rétegek */
+.sg-bg { fill: var(--bg-2); }
+.sg-road { fill: none; stroke: var(--border-2); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.sg-attrib { fill: var(--faint); font-size: 11px; opacity: .7; }
+
 .sg-site { fill: var(--bg-2); stroke: var(--border-2); stroke-width: 2; }
 .sg-street { fill: #e4ded3; }
 .sg-street-label {
