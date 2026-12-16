@@ -56,7 +56,24 @@ const server = createServer((req, res) => {
 await new Promise((ok) => server.listen(0, '127.0.0.1', ok))
 const base = `http://127.0.0.1:${server.address().port}`
 
-const browser = await chromium.launch({ channel: process.env.PRERENDER_CHROME_CHANNEL || 'chrome' })
+let browser
+try {
+  browser = await chromium.launch({ channel: process.env.PRERENDER_CHROME_CHANNEL || 'chrome' })
+} catch (e) {
+  // A Cloudflare Workers Builds gépén (workers.dev előnézet, WORKERS_CI=1) nincs Chrome: ott
+  // minden cím az üres vázat kapja, és a böngészőben a React rendereli (az előnézet noindex,
+  // előrenderelés nélkül is teljes). Máshol (helyi / éles build) a hiányzó Chrome hiba marad.
+  if (process.env.WORKERS_CI !== '1') throw e
+  for (const r of allRoutes()) {
+    if (r.path === '/') continue
+    const file = join(dist, `${r.path.slice(1)}.html`)
+    mkdirSync(dirname(file), { recursive: true })
+    writeFileSync(file, shell)
+  }
+  server.close()
+  console.warn(`prerender: nincs Chrome (${e.message.split('\n')[0]}); előnézet: ${allRoutes().length} cím üres vázzal, kliensoldali rendereléssel.`)
+  process.exit(0)
+}
 const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, serviceWorkers: 'block' })
 // külső hívások (térkép, YouTube, Turnstile, analitika) nem kellenek a pillanatképhez
 await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort())
