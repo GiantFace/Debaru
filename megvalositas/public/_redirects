@@ -1,0 +1,4 @@
+# Cloudflare (előnézet) átirányítások; cPanelen a .htaccess intézi ugyanezt.
+/szolgaltatasok/* /szolgaltatasok 301
+/projektjeink/* /projektjeink 301
+/projekt /projektjeink 301

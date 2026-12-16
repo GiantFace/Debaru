@@ -1,0 +1,882 @@
+{
+  "allasok": [
+    {
+      "azonosito": "villamos-tervezomernok",
+      "terulet": "tervezes",
+      "foglalkoztatas": "FULL_TIME",
+      "kulfoldi": false,
+      "kep": "/kepek/szolgaltatasok-hero.webp",
+      "meghirdetve": "2026-07-01",
+      "hatarido": "",
+      "hu": {
+        "cim": "Villamos tervezőmérnök",
+        "osszefoglalo": "Kisfeszültségű elosztó- és vezérlőrendszerek villamos tervezése EPLAN-ban, a koncepciótól a gyártási dokumentációig.",
+        "szint": "Medior / senior",
+        "helyszin": "Budapest",
+        "munkaido": "Teljes munkaidő",
+        "munkarend": "Hibrid",
+        "tapasztalat": "2+ év",
+        "nyelv": "",
+        "attekintes": [
+          "Tervezőcsapatunk a projektek szíve: itt születnek meg a kapcsolószekrények, elosztók és vezérlések tervei, amelyek alapján a műhely gyárt, és a helyszíni csapat kivitelez. Az elképzeléstől a kész, gyártásra kész dokumentációig kíséred végig a munkát.",
+          "Sokféle iparágban dolgozunk (közlekedés, energetika, gyártás, tisztaterek), így változatos, technikailag igényes feladatok várnak, valós felelősséggel."
+        ],
+        "feladatok": [
+          "Kisfeszültségű elosztók és vezérlőszekrények villamos tervezése EPLAN Electric P8-ban",
+          "Kapcsolási rajzok, elrendezési tervek, sorkapocs- és kábellisták készítése",
+          "Készülékkiválasztás, méretezés és a vonatkozó szabványok (IEC 61439, MSZ HD 60364) betartása",
+          "Együttműködés a gyártással és a helyszíni csapattal a kivitelezhetőségért",
+          "Dokumentáció karbantartása, revíziók kezelése a projekt teljes életciklusában"
+        ],
+        "elvarasok": [
+          "Villamosmérnöki végzettség (BSc/MSc) vagy egyenértékű szakmai tapasztalat",
+          "Legalább 2–3 év villamos tervezői tapasztalat",
+          "Magabiztos EPLAN Electric P8-ismeret",
+          "Kisfeszültségű elosztás és a vonatkozó szabványok ismerete",
+          "Önálló, precíz munkavégzés és jó együttműködési készség"
+        ],
+        "elony": [
+          "PLC/automatizálási alapismeretek (Siemens, Schneider)",
+          "Tapasztalat közlekedési vagy energetikai projektekben",
+          "Angol vagy német nyelvtudás"
+        ],
+        "kinalunk": [
+          "Változatos, technikailag igényes projektek valós felelősséggel",
+          "EPLAN- és gyártói tréningek, tanúsítványok",
+          "Hibrid munkarend, korszerű eszközök",
+          "Stabil, kiszámítható háttér és erős mérnökcsapat"
+        ]
+      },
+      "en": {
+        "slug": "electrical-design-engineer",
+        "cim": "Electrical Design Engineer",
+        "osszefoglalo": "Electrical design of low-voltage distribution and control systems in EPLAN, from concept to manufacturing documentation.",
+        "szint": "Mid-level / Senior",
+        "helyszin": "Budapest",
+        "munkaido": "Full-time",
+        "munkarend": "Hybrid",
+        "tapasztalat": "2+ years",
+        "nyelv": "",
+        "attekintes": [
+          "Our design team is the heart of every project: this is where the designs for control cabinets, distribution boards and control systems are created, which the workshop then builds and the site team installs. You see the work through from the first idea to finished, production-ready documentation.",
+          "We work across many industries (transport, energy, manufacturing, cleanrooms), so you can expect varied, technically demanding work with real responsibility."
+        ],
+        "feladatok": [
+          "Electrical design of low-voltage distribution boards and control cabinets in EPLAN Electric P8",
+          "Preparing circuit diagrams, layout drawings, terminal block and cable lists",
+          "Device selection, sizing and compliance with the relevant standards (IEC 61439, MSZ HD 60364)",
+          "Collaborating with manufacturing and the on-site team to ensure buildability",
+          "Maintaining documentation and managing revisions throughout the project lifecycle"
+        ],
+        "elvarasok": [
+          "Electrical engineering degree (BSc/MSc) or equivalent professional experience",
+          "At least 2–3 years of electrical design experience",
+          "Confident command of EPLAN Electric P8",
+          "Knowledge of low-voltage distribution and the relevant standards",
+          "Independent, precise working style and good teamwork skills"
+        ],
+        "elony": [
+          "Basic PLC/automation knowledge (Siemens, Schneider)",
+          "Experience in transport or energy projects",
+          "English or German language skills"
+        ],
+        "kinalunk": [
+          "Varied, technically demanding projects with real responsibility",
+          "EPLAN and manufacturer training, certifications",
+          "Hybrid working, modern tools",
+          "A stable, predictable environment and a strong engineering team"
+        ]
+      },
+      "de": {
+        "slug": "elektrokonstrukteur",
+        "cim": "Elektrokonstrukteur (m/w/d)",
+        "osszefoglalo": "Elektroplanung von Niederspannungs-Verteil- und Steuerungssystemen in EPLAN, vom Konzept bis zur Fertigungsdokumentation.",
+        "szint": "Mid-Level / Senior",
+        "helyszin": "Budapest",
+        "munkaido": "Vollzeit",
+        "munkarend": "Hybrid",
+        "tapasztalat": "2+ Jahre",
+        "nyelv": "",
+        "attekintes": [
+          "Unser Konstruktionsteam ist das Herz jedes Projekts: Hier entstehen die Pläne für Schaltschränke, Verteiler und Steuerungen, nach denen die Werkstatt fertigt und das Team vor Ort montiert. Von der ersten Idee bis zur fertigungsreifen Dokumentation begleitest du die Arbeit.",
+          "Wir arbeiten in vielen Branchen (Verkehr, Energie, Fertigung, Reinräume), sodass dich abwechslungsreiche, technisch anspruchsvolle Aufgaben mit echter Verantwortung erwarten."
+        ],
+        "feladatok": [
+          "Elektroplanung von Niederspannungs-Verteilern und Steuerschränken in EPLAN Electric P8",
+          "Erstellung von Stromlaufplänen, Anordnungsplänen, Reihenklemmen- und Kabellisten",
+          "Geräteauswahl, Auslegung und Einhaltung der einschlägigen Normen (IEC 61439, MSZ HD 60364)",
+          "Zusammenarbeit mit der Fertigung und dem Team vor Ort, um die Umsetzbarkeit sicherzustellen",
+          "Pflege der Dokumentation und Verwaltung von Revisionen über den gesamten Projektlebenszyklus"
+        ],
+        "elvarasok": [
+          "Abgeschlossenes Studium der Elektrotechnik (BSc/MSc) oder gleichwertige Berufserfahrung",
+          "Mindestens 2–3 Jahre Erfahrung in der Elektroplanung",
+          "Sichere Kenntnisse in EPLAN Electric P8",
+          "Kenntnis der Niederspannungsverteilung und der einschlägigen Normen",
+          "Selbstständige, präzise Arbeitsweise und gute Kooperationsfähigkeit"
+        ],
+        "elony": [
+          "Grundkenntnisse in SPS/Automatisierung (Siemens, Schneider)",
+          "Erfahrung in Verkehrs- oder Energieprojekten",
+          "Englisch- oder Deutschkenntnisse"
+        ],
+        "kinalunk": [
+          "Abwechslungsreiche, technisch anspruchsvolle Projekte mit echter Verantwortung",
+          "EPLAN- und Herstellerschulungen, Zertifizierungen",
+          "Hybrides Arbeitsmodell, moderne Arbeitsmittel",
+          "Ein stabiles, verlässliches Umfeld und ein starkes Ingenieurteam"
+        ]
+      }
+    },
+    {
+      "azonosito": "plc-scada-mernok",
+      "terulet": "automatizalas",
+      "foglalkoztatas": "FULL_TIME",
+      "kulfoldi": false,
+      "kep": "/kepek/szolg-scada.webp",
+      "meghirdetve": "2026-07-01",
+      "hatarido": "",
+      "hu": {
+        "cim": "PLC / SCADA automatizálási mérnök",
+        "osszefoglalo": "PLC- és SCADA-rendszerek programozása, üzembe helyezése és integrációja gyártósorokon és közmű-infrastruktúrán.",
+        "szint": "Medior",
+        "helyszin": "Budapest + helyszíni",
+        "munkaido": "Teljes munkaidő",
+        "munkarend": "Helyszíni / hibrid",
+        "tapasztalat": "2+ év",
+        "nyelv": "",
+        "attekintes": [
+          "Az automatizálási csapatban a rendszerek „eszét” építed: PLC-programot írsz, HMI/SCADA-felületet fejlesztesz, majd a helyszínen életre kelted a berendezést. A tervezőasztaltól az üzembe helyezésig végigviszed a feladatot.",
+          "Munkád nyomán gyártósorok, szivattyútelepek és alállomások indulnak el és működnek megbízhatóan, kézzelfogható, azonnal látható eredménnyel."
+        ],
+        "feladatok": [
+          "PLC-programozás (Siemens TIA Portal, Schneider, B&R)",
+          "HMI- és SCADA-felületek fejlesztése és integrációja",
+          "Helyszíni üzembe helyezés, bekötés-ellenőrzés, éles indítás",
+          "Meglévő rendszerek bővítése, hibakeresés és optimalizálás",
+          "Dokumentáció és betanítás a megrendelő üzemeltetőinek"
+        ],
+        "elvarasok": [
+          "Villamosmérnöki / mechatronikai végzettség vagy erős szakmai tapasztalat",
+          "Legalább 2 év PLC-programozási tapasztalat (lehetőleg Siemens TIA)",
+          "SCADA/HMI-rendszerek ismerete",
+          "Helyszíni munkára és alkalmankénti utazásra való nyitottság",
+          "B kategóriás jogosítvány"
+        ],
+        "elony": [
+          "Hajtástechnikai tapasztalat (frekvenciaváltók)",
+          "Ipari hálózatok (Profinet, Modbus, OPC UA) ismerete",
+          "Angol vagy német nyelvtudás"
+        ],
+        "kinalunk": [
+          "Teljes projektek a koncepciótól az éles indításig",
+          "Gyártói tréningek (Siemens, Schneider, B&R)",
+          "Korrekt kiszállás-elszámolás, minőségi eszközök",
+          "Változatos iparágak, folyamatos szakmai kihívás"
+        ]
+      },
+      "en": {
+        "slug": "plc-scada-automation-engineer",
+        "cim": "PLC / SCADA Automation Engineer",
+        "osszefoglalo": "Programming, commissioning and integration of PLC and SCADA systems on production lines and utility infrastructure.",
+        "szint": "Mid-level",
+        "helyszin": "Budapest + on-site",
+        "munkaido": "Full-time",
+        "munkarend": "On-site / Hybrid",
+        "tapasztalat": "2+ years",
+        "nyelv": "",
+        "attekintes": [
+          "In the automation team you build the ‘brains’ of the systems: you write the PLC program, develop the HMI/SCADA interface and then bring the equipment to life on site. You see the task through from the drawing board to commissioning.",
+          "Thanks to your work, production lines, pumping stations and substations start up and run reliably, with tangible, immediately visible results."
+        ],
+        "feladatok": [
+          "PLC programming (Siemens TIA Portal, Schneider, B&R)",
+          "Developing and integrating HMI and SCADA interfaces",
+          "On-site commissioning, wiring checks, live start-up",
+          "Expanding existing systems, troubleshooting and optimisation",
+          "Documentation and training for the client's operators"
+        ],
+        "elvarasok": [
+          "Degree in electrical engineering or mechatronics, or strong professional experience",
+          "At least 2 years of PLC programming experience (preferably Siemens TIA)",
+          "Knowledge of SCADA/HMI systems",
+          "Openness to on-site work and occasional travel",
+          "Category B driving licence"
+        ],
+        "elony": [
+          "Experience with drive technology (VFDs)",
+          "Knowledge of industrial networks (Profinet, Modbus, OPC UA)",
+          "English or German language skills"
+        ],
+        "kinalunk": [
+          "Complete projects from concept to go-live",
+          "Manufacturer training (Siemens, Schneider, B&R)",
+          "Fair reimbursement for site travel, quality tools",
+          "Varied industries, continuous professional challenge"
+        ]
+      },
+      "de": {
+        "slug": "automatisierungsingenieur-sps-scada",
+        "cim": "Automatisierungsingenieur SPS/SCADA (m/w/d)",
+        "osszefoglalo": "Programmierung, Inbetriebnahme und Integration von SPS- und SCADA-Systemen an Fertigungslinien und in der Versorgungsinfrastruktur.",
+        "szint": "Mid-Level",
+        "helyszin": "Budapest + vor Ort",
+        "munkaido": "Vollzeit",
+        "munkarend": "Vor Ort / Hybrid",
+        "tapasztalat": "2+ Jahre",
+        "nyelv": "",
+        "attekintes": [
+          "Im Automatisierungsteam baust du das „Gehirn“ der Anlagen: Du schreibst das SPS-Programm, entwickelst die HMI-/SCADA-Oberfläche und erweckst die Anlage anschließend vor Ort zum Leben. Vom Reißbrett bis zur Inbetriebnahme verantwortest du die Aufgabe durchgehend.",
+          "Dank deiner Arbeit gehen Fertigungslinien, Pumpstationen und Umspannwerke in Betrieb und laufen zuverlässig, mit greifbaren, sofort sichtbaren Ergebnissen."
+        ],
+        "feladatok": [
+          "SPS-Programmierung (Siemens TIA Portal, Schneider, B&R)",
+          "Entwicklung und Integration von HMI- und SCADA-Oberflächen",
+          "Inbetriebnahme vor Ort, Anschlussprüfung, Start des Echtbetriebs",
+          "Erweiterung bestehender Systeme, Fehlersuche und Optimierung",
+          "Dokumentation und Einweisung für die Betreiber des Kunden"
+        ],
+        "elvarasok": [
+          "Studium der Elektrotechnik / Mechatronik oder fundierte Berufserfahrung",
+          "Mindestens 2 Jahre Erfahrung in der SPS-Programmierung (vorzugsweise Siemens TIA)",
+          "Kenntnis von SCADA-/HMI-Systemen",
+          "Bereitschaft zu Einsätzen vor Ort und gelegentlichen Reisen",
+          "Führerschein Klasse B"
+        ],
+        "elony": [
+          "Erfahrung in Antriebstechnik (Frequenzumrichter)",
+          "Kenntnis industrieller Netzwerke (Profinet, Modbus, OPC UA)",
+          "Englisch- oder Deutschkenntnisse"
+        ],
+        "kinalunk": [
+          "Komplette Projekte vom Konzept bis zum Echtbetrieb",
+          "Herstellerschulungen (Siemens, Schneider, B&R)",
+          "Faire Abrechnung von Außeneinsätzen, hochwertige Arbeitsmittel",
+          "Abwechslungsreiche Branchen, kontinuierliche fachliche Herausforderung"
+        ]
+      }
+    },
+    {
+      "azonosito": "kapcsoloszekreny-szerelo",
+      "terulet": "gyartas",
+      "foglalkoztatas": "FULL_TIME",
+      "kulfoldi": false,
+      "kep": "/kepek/fooldal-muhely.webp",
+      "meghirdetve": "2026-07-01",
+      "hatarido": "",
+      "hu": {
+        "cim": "Kapcsolószekrény-szerelő",
+        "osszefoglalo": "Egyedi vezérlő- és elosztószekrények szerelése saját műhelyünkben, tervek alapján, precíz kivitelben.",
+        "szint": "Pályakezdő is",
+        "helyszin": "Budapest (műhely)",
+        "munkaido": "Teljes munkaidő",
+        "munkarend": "Helyszíni",
+        "tapasztalat": "Pályakezdő is",
+        "nyelv": "",
+        "attekintes": [
+          "A műhelyünkben készülnek azok a szekrények, amelyek később üzemek és közművek szívében dolgoznak. A tervező rajzai alapján te építed meg őket: készülékek felszerelése, kábelezés, bekötés, ellenőrzés.",
+          "Ha szereted a rendezett, precíz kézi munkát, és fontos számodra, hogy amit csinálsz, az látványos és tartós legyen, itt a helyed. Pályakezdőket is szívesen betanítunk."
+        ],
+        "feladatok": [
+          "Vezérlő- és elosztószekrények szerelése kapcsolási rajz alapján",
+          "Készülékek felszerelése, sorkapcsok, kábelcsatornák kiépítése",
+          "Vezetékezés, bekötés, jelölés és a kivitel precíz kidolgozása",
+          "Szemrevételezés és alap villamos ellenőrzések a kiszállítás előtt",
+          "Rend és a minőségi elvárások betartása a műhelyben"
+        ],
+        "elvarasok": [
+          "Villanyszerelő / erősáramú szakképzettség",
+          "Kapcsolási rajz olvasásának ismerete",
+          "Precíz, igényes kézi munkavégzés",
+          "Megbízhatóság és csapatszellem"
+        ],
+        "elony": [
+          "Szekrényszerelési tapasztalat",
+          "Kisfeszültségű készülékek (megszakítók, relék) ismerete"
+        ],
+        "kinalunk": [
+          "Tiszta, jól felszerelt műhely és minőségi szerszámok",
+          "Betanítás és szakmai fejlődés a pályakezdőknek is",
+          "Kiszámítható munkarend, elsősorban műhelymunka",
+          "Hosszú távú, stabil munkalehetőség"
+        ]
+      },
+      "en": {
+        "slug": "control-cabinet-assembler",
+        "cim": "Control Cabinet Assembler",
+        "osszefoglalo": "Assembling custom control and distribution cabinets in our own workshop, to drawings and with precise workmanship.",
+        "szint": "Entry-level welcome",
+        "helyszin": "Budapest (workshop)",
+        "munkaido": "Full-time",
+        "munkarend": "On-site",
+        "tapasztalat": "Entry-level welcome",
+        "nyelv": "",
+        "attekintes": [
+          "Our workshop builds the cabinets that go on to work at the heart of plants and utilities. You build them from the designer's drawings: mounting devices, cabling, wiring and checking.",
+          "If you enjoy tidy, precise hands-on work and want what you make to look impressive and last, this is the place for you. We're also happy to train people who are new to the trade."
+        ],
+        "feladatok": [
+          "Assembling control and distribution cabinets based on circuit diagrams",
+          "Mounting devices, installing terminal blocks and cable ducts",
+          "Wiring, termination, labelling and a precise finish",
+          "Visual inspection and basic electrical checks before dispatch",
+          "Maintaining order and quality standards in the workshop"
+        ],
+        "elvarasok": [
+          "Vocational qualification as an electrician or in electrical power engineering",
+          "Ability to read circuit diagrams",
+          "Precise, high-quality manual work",
+          "Reliability and team spirit"
+        ],
+        "elony": [
+          "Experience in cabinet assembly",
+          "Knowledge of low-voltage devices (circuit breakers, relays)"
+        ],
+        "kinalunk": [
+          "A clean, well-equipped workshop and quality tools",
+          "Training and professional development, including for entry-level candidates",
+          "A predictable schedule, mainly workshop-based",
+          "A long-term, stable job opportunity"
+        ]
+      },
+      "de": {
+        "slug": "schaltschrankmonteur",
+        "cim": "Schaltschrankmonteur (m/w/d)",
+        "osszefoglalo": "Montage individueller Steuer- und Verteilerschränke in unserer eigenen Werkstatt, nach Plänen und in präziser Ausführung.",
+        "szint": "Auch Berufseinsteiger",
+        "helyszin": "Budapest (Werkstatt)",
+        "munkaido": "Vollzeit",
+        "munkarend": "Vor Ort",
+        "tapasztalat": "Auch Berufseinsteiger",
+        "nyelv": "",
+        "attekintes": [
+          "In unserer Werkstatt entstehen die Schränke, die später im Herzen von Anlagen und Versorgungsbetrieben arbeiten. Nach den Zeichnungen des Konstrukteurs baust du sie auf: Geräte montieren, verkabeln, anschließen, prüfen.",
+          "Wenn du saubere, präzise Handarbeit magst und dir wichtig ist, dass das, was du machst, ansehnlich und langlebig ist, bist du hier richtig. Auch Berufseinsteiger arbeiten wir gerne ein."
+        ],
+        "feladatok": [
+          "Montage von Steuer- und Verteilerschränken nach Stromlaufplan",
+          "Montage von Geräten, Einbau von Reihenklemmen und Kabelkanälen",
+          "Verdrahtung, Anschluss, Kennzeichnung und saubere, präzise Ausführung",
+          "Sichtprüfung und grundlegende elektrische Prüfungen vor der Auslieferung",
+          "Ordnung in der Werkstatt und Einhaltung der Qualitätsanforderungen"
+        ],
+        "elvarasok": [
+          "Ausbildung als Elektriker / im Bereich Energietechnik",
+          "Fähigkeit, Stromlaufpläne zu lesen",
+          "Präzise, sorgfältige Arbeitsweise",
+          "Zuverlässigkeit und Teamgeist"
+        ],
+        "elony": [
+          "Erfahrung im Schaltschrankbau",
+          "Kenntnis von Niederspannungsgeräten (Leistungsschalter, Relais)"
+        ],
+        "kinalunk": [
+          "Eine saubere, gut ausgestattete Werkstatt und hochwertiges Werkzeug",
+          "Einarbeitung und fachliche Weiterentwicklung, auch für Berufseinsteiger",
+          "Planbare Arbeitszeiten, überwiegend Werkstattarbeit",
+          "Eine langfristige, stabile Anstellung"
+        ]
+      }
+    },
+    {
+      "azonosito": "villamos-projektvezeto",
+      "terulet": "kivitelezes",
+      "foglalkoztatas": "FULL_TIME",
+      "kulfoldi": false,
+      "kep": "/kepek/szolg-energiaellatas.webp",
+      "meghirdetve": "2026-07-01",
+      "hatarido": "",
+      "hu": {
+        "cim": "Villamos kivitelezési projektvezető",
+        "osszefoglalo": "Villamos kivitelezési projektek felelős vezetése a szerződéstől az átadásig, határidő, költség, minőség és biztonság kézben tartásával.",
+        "szint": "Senior",
+        "helyszin": "Budapest + országos",
+        "munkaido": "Teljes munkaidő",
+        "munkarend": "Helyszíni",
+        "tapasztalat": "4+ év",
+        "nyelv": "",
+        "attekintes": [
+          "Projektvezetőként a kivitelezés karmestere vagy: te fogod össze a tervezőt, a műhelyt, a helyszíni csapatot és az alvállalkozókat, hogy a projekt időben, a kereten belül és hibátlan minőségben készüljön el.",
+          "Nagy volumenű, szakmailag igényes projektjeink valós döntési felelősséget és láthatóságot adnak. A jó munkádnak közvetlen, mérhető eredménye lesz."
+        ],
+        "feladatok": [
+          "Villamos kivitelezési projektek teljes körű vezetése (határidő, költség, minőség)",
+          "Erőforrás- és ütemterv készítése, a helyszíni csapatok koordinálása",
+          "Kapcsolattartás a megrendelővel, tervezővel és alvállalkozókkal",
+          "Munkavédelmi és minőségi előírások betartatása a helyszínen",
+          "Előrehaladás, elszámolás és dokumentáció felügyelete"
+        ],
+        "elvarasok": [
+          "Villamosmérnöki végzettség",
+          "Legalább 4–5 év villamos kivitelezési tapasztalat, ebből vezetői gyakorlat",
+          "Kivitelezési folyamatok, szabványok és munkavédelem ismerete",
+          "Határozott, jó szervező- és kommunikációs készség",
+          "B kategóriás jogosítvány"
+        ],
+        "elony": [
+          "Felelős műszaki vezetői (FMV) jogosultság",
+          "Tapasztalat közlekedési vagy energetikai projektekben",
+          "Angol vagy német nyelvtudás"
+        ],
+        "kinalunk": [
+          "Nagy, referenciaértékű projektek valós felelősséggel",
+          "Versenyképes juttatás és céges autó/eszközök",
+          "Erős háttércsapat (tervezés, gyártás, üzemeltetés)",
+          "Hosszú távú, kiszámítható együttműködés"
+        ]
+      },
+      "en": {
+        "slug": "electrical-installation-project-manager",
+        "cim": "Electrical Installation Project Manager",
+        "osszefoglalo": "Leading electrical installation projects from contract to handover, keeping schedule, cost, quality and safety under control.",
+        "szint": "Senior",
+        "helyszin": "Budapest + nationwide",
+        "munkaido": "Full-time",
+        "munkarend": "On-site",
+        "tapasztalat": "4+ years",
+        "nyelv": "",
+        "attekintes": [
+          "As project manager you are the conductor of the installation: you bring together the designer, the workshop, the site team and the subcontractors so that the project is delivered on time, within budget and to flawless quality.",
+          "Our large-scale, technically demanding projects give you real decision-making responsibility and visibility. Your good work will have a direct, measurable impact."
+        ],
+        "feladatok": [
+          "End-to-end management of electrical installation projects (schedule, cost, quality)",
+          "Resource planning and scheduling, coordinating the site teams",
+          "Liaising with the client, designer and subcontractors",
+          "Enforcing health and safety and quality requirements on site",
+          "Overseeing progress, billing and documentation"
+        ],
+        "elvarasok": [
+          "Electrical engineering degree",
+          "At least 4–5 years of electrical installation experience, including management experience",
+          "Knowledge of installation processes, standards and health and safety",
+          "Decisive, with strong organisational and communication skills",
+          "Category B driving licence"
+        ],
+        "elony": [
+          "Responsible technical manager (FMV) licence",
+          "Experience in transport or energy projects",
+          "English or German language skills"
+        ],
+        "kinalunk": [
+          "Large showcase projects with real responsibility",
+          "Competitive pay and a company car/equipment",
+          "A strong support team (design, manufacturing, operations)",
+          "A long-term, predictable working relationship"
+        ]
+      },
+      "de": {
+        "slug": "projektleiter-elektromontage",
+        "cim": "Projektleiter Elektromontage (m/w/d)",
+        "osszefoglalo": "Eigenverantwortliche Leitung von Elektromontage-Projekten vom Vertrag bis zur Übergabe, mit Termin-, Kosten-, Qualitäts- und Sicherheitsverantwortung.",
+        "szint": "Senior",
+        "helyszin": "Budapest + landesweit",
+        "munkaido": "Vollzeit",
+        "munkarend": "Vor Ort",
+        "tapasztalat": "4+ Jahre",
+        "nyelv": "",
+        "attekintes": [
+          "Als Projektleiter bist du der Dirigent der Montage: Du bringst den Konstrukteur, die Werkstatt, das Team vor Ort und die Nachunternehmer zusammen, damit das Projekt termingerecht, im Budget und in einwandfreier Qualität fertiggestellt wird.",
+          "Unsere großvolumigen, fachlich anspruchsvollen Projekte geben dir echte Entscheidungsverantwortung und Sichtbarkeit. Gute Arbeit zeigt hier direkte, messbare Ergebnisse."
+        ],
+        "feladatok": [
+          "Umfassende Leitung von Elektromontage-Projekten (Termin, Kosten, Qualität)",
+          "Erstellung von Ressourcen- und Terminplänen, Koordination der Teams vor Ort",
+          "Abstimmung mit Kunde, Konstrukteur und Nachunternehmern",
+          "Durchsetzung von Arbeitsschutz- und Qualitätsvorschriften vor Ort",
+          "Überwachung von Fortschritt, Abrechnung und Dokumentation"
+        ],
+        "elvarasok": [
+          "Abgeschlossenes Studium der Elektrotechnik",
+          "Mindestens 4–5 Jahre Erfahrung in der Elektromontage, davon in leitender Funktion",
+          "Kenntnis von Bauabläufen, Normen und Arbeitsschutz",
+          "Durchsetzungsvermögen sowie gute Organisations- und Kommunikationsfähigkeit",
+          "Führerschein Klasse B"
+        ],
+        "elony": [
+          "Zulassung als verantwortlicher Bauleiter (FMV, Ungarn)",
+          "Erfahrung in Verkehrs- oder Energieprojekten",
+          "Englisch- oder Deutschkenntnisse"
+        ],
+        "kinalunk": [
+          "Große Referenzprojekte mit echter Verantwortung",
+          "Wettbewerbsfähige Vergütung sowie Firmenwagen/-ausstattung",
+          "Ein starkes Team im Hintergrund (Konstruktion, Fertigung, Betrieb)",
+          "Eine langfristige, verlässliche Zusammenarbeit"
+        ]
+      }
+    },
+    {
+      "azonosito": "helyszini-villanyszerelo",
+      "terulet": "kivitelezes",
+      "foglalkoztatas": "FULL_TIME",
+      "kulfoldi": false,
+      "kep": "/kepek/szolg-kozlekedes.webp",
+      "meghirdetve": "2026-07-01",
+      "hatarido": "",
+      "hu": {
+        "cim": "Helyszíni villanyszerelő",
+        "osszefoglalo": "Villamos rendszerek helyszíni szerelése és üzembe helyezése ipari és közlekedési projekteken, tapasztalt csapatban.",
+        "szint": "Tapasztalt",
+        "helyszin": "Országos",
+        "munkaido": "Teljes munkaidő",
+        "munkarend": "Helyszíni",
+        "tapasztalat": "2+ év",
+        "nyelv": "",
+        "attekintes": [
+          "A helyszíni csapat viszi véghez, amit a tervező megálmodott, és a műhely legyártott: kábelezés, bekötés, szerelés, majd az éles indítás. Változatos helyszíneken, valódi, látható eredménnyel dolgozol.",
+          "Megbecsült szakmunkáscsapat vagyunk, minőségi eszközökkel és korrekt feltételekkel. A szakértelmed itt tényleg számít."
+        ],
+        "feladatok": [
+          "Kis- és középfeszültségű rendszerek helyszíni szerelése, kábelezése",
+          "Szekrények, elosztók telepítése és bekötése tervek alapján",
+          "Mérések, ellenőrzések, közreműködés az üzembe helyezésben",
+          "Munkavédelmi előírások betartása a helyszínen",
+          "Együttműködés a projektvezetővel és a mérnökcsapattal"
+        ],
+        "elvarasok": [
+          "Villanyszerelő / erősáramú szakképzettség",
+          "Legalább 2–3 év helyszíni szerelési tapasztalat",
+          "Kapcsolási és elrendezési rajzok magabiztos olvasása",
+          "Utazásra való nyitottság (országos projektek)",
+          "B kategóriás jogosítvány"
+        ],
+        "elony": [
+          "Kisfeszültségű felülvizsgálói (ÉV) jogosultság",
+          "Középfeszültségű vagy közlekedési tapasztalat"
+        ],
+        "kinalunk": [
+          "Minőségi szerszámok, védőfelszerelés, céges szállás/kiszállás korrekt elszámolással",
+          "Változatos, érdekes helyszínek és projektek",
+          "Megbecsült szakmunkáscsapat, stabil háttér",
+          "Szakmai továbbképzés, jogosultságok megszerzésének támogatása"
+        ]
+      },
+      "en": {
+        "slug": "site-electrician",
+        "cim": "Site Electrician",
+        "osszefoglalo": "On-site installation and commissioning of electrical systems on industrial and transport projects, as part of an experienced team.",
+        "szint": "Experienced",
+        "helyszin": "Nationwide",
+        "munkaido": "Full-time",
+        "munkarend": "On-site",
+        "tapasztalat": "2+ years",
+        "nyelv": "",
+        "attekintes": [
+          "The site team brings to life what the designer envisioned and the workshop built: cabling, wiring, installation and finally go-live. You work at varied locations, with real, visible results.",
+          "We're a valued team of skilled tradespeople, with quality tools and fair conditions. Your expertise really counts here."
+        ],
+        "feladatok": [
+          "On-site installation and cabling of low- and medium-voltage systems",
+          "Installing and wiring cabinets and distribution boards based on drawings",
+          "Measurements, checks and support with commissioning",
+          "Complying with health and safety regulations on site",
+          "Collaborating with the project manager and the engineering team"
+        ],
+        "elvarasok": [
+          "Vocational qualification as an electrician or in electrical power engineering",
+          "At least 2–3 years of on-site installation experience",
+          "Confident reading of circuit and layout drawings",
+          "Openness to travel (nationwide projects)",
+          "Category B driving licence"
+        ],
+        "elony": [
+          "Low-voltage inspector (ÉV) licence",
+          "Medium-voltage or transport experience"
+        ],
+        "kinalunk": [
+          "Quality tools, protective equipment, company-provided accommodation and fair reimbursement for site travel",
+          "Varied, interesting locations and projects",
+          "A valued team of skilled tradespeople, a stable environment",
+          "Professional training and support in obtaining qualifications"
+        ]
+      },
+      "de": {
+        "slug": "elektromonteur-baustelle",
+        "cim": "Elektromonteur Baustelle (m/w/d)",
+        "osszefoglalo": "Montage und Inbetriebnahme elektrischer Systeme vor Ort bei Industrie- und Verkehrsprojekten, in einem erfahrenen Team.",
+        "szint": "Erfahren",
+        "helyszin": "Landesweit",
+        "munkaido": "Vollzeit",
+        "munkarend": "Vor Ort",
+        "tapasztalat": "2+ Jahre",
+        "nyelv": "",
+        "attekintes": [
+          "Das Team vor Ort setzt um, was der Konstrukteur erdacht und die Werkstatt gefertigt hat: Verkabelung, Anschluss, Montage und schließlich der Start des Echtbetriebs. Du arbeitest an abwechslungsreichen Standorten mit echten, sichtbaren Ergebnissen.",
+          "Wir sind ein geschätztes Team von Fachkräften, mit hochwertigen Arbeitsmitteln und fairen Bedingungen. Dein Fachwissen zählt hier wirklich."
+        ],
+        "feladatok": [
+          "Montage und Verkabelung von Nieder- und Mittelspannungssystemen vor Ort",
+          "Installation und Anschluss von Schränken und Verteilern nach Plänen",
+          "Messungen, Prüfungen und Mitwirkung bei der Inbetriebnahme",
+          "Einhaltung der Arbeitsschutzvorschriften vor Ort",
+          "Zusammenarbeit mit dem Projektleiter und dem Ingenieurteam"
+        ],
+        "elvarasok": [
+          "Ausbildung als Elektriker / im Bereich Energietechnik",
+          "Mindestens 2–3 Jahre Erfahrung in der Montage vor Ort",
+          "Sicheres Lesen von Stromlauf- und Anordnungsplänen",
+          "Reisebereitschaft (landesweite Projekte)",
+          "Führerschein Klasse B"
+        ],
+        "elony": [
+          "Prüfbefähigung für Niederspannungsanlagen (ungarische ÉV-Berechtigung)",
+          "Erfahrung im Bereich Mittelspannung oder Verkehr"
+        ],
+        "kinalunk": [
+          "Hochwertiges Werkzeug, Schutzausrüstung, Unterkunft durch die Firma und faire Abrechnung der Außeneinsätze",
+          "Abwechslungsreiche, interessante Standorte und Projekte",
+          "Ein geschätztes Team von Fachkräften, ein stabiles Umfeld",
+          "Fachliche Weiterbildung und Unterstützung beim Erwerb von Qualifikationen"
+        ]
+      }
+    },
+    {
+      "azonosito": "kulfoldi-villamos-szerelo",
+      "terulet": "kivitelezes",
+      "foglalkoztatas": "FULL_TIME",
+      "kulfoldi": true,
+      "kep": "/kepek/szolg-tisztater.webp",
+      "meghirdetve": "2026-07-01",
+      "hatarido": "",
+      "hu": {
+        "cim": "Villamos szerelő, külföldi projektek (DE/HU)",
+        "osszefoglalo": "Villamos rendszerek helyszíni szerelése hazai és németországi projekteken, kiemelt juttatással a külföldi munkavégzésért.",
+        "szint": "Tapasztalt",
+        "helyszin": "Németország + Magyarország",
+        "munkaido": "Teljes munkaidő",
+        "munkarend": "Helyszíni · kiküldetés",
+        "tapasztalat": "3+ év",
+        "nyelv": "Német vagy angol (kommunikációképes)",
+        "attekintes": [
+          "Nemzetközi projektjeink egyre bővülnek: a hazai munkák mellett Németországban is dolgozunk, ahol a magyar csapat szakértelmére komoly igény van. Ebben a pozícióban felváltva veszel részt hazai és külföldi kivitelezésekben, kiküldetés keretében.",
+          "A külföldi munka külön elismerést kap, a kiemelt juttatás mellett a szállást és az utazást is biztosítjuk, hogy csak a szakmára kelljen figyelned."
+        ],
+        "feladatok": [
+          "Kis- és középfeszültségű rendszerek helyszíni szerelése, kábelezése hazai és németországi helyszíneken",
+          "Szekrények, elosztók telepítése és bekötése tervek alapján",
+          "Mérések, ellenőrzések, közreműködés az üzembe helyezésben",
+          "Munkavédelmi előírások betartása a hazai és a német szabályok szerint",
+          "Együttműködés a helyi és a magyar csapattal"
+        ],
+        "elvarasok": [
+          "Villanyszerelő / erősáramú szakképzettség",
+          "Legalább 3 év helyszíni szerelési tapasztalat",
+          "Kommunikációképes német VAGY angol nyelvtudás (a külföldi munkához szükséges)",
+          "Rendszeres külföldi kiküldetés vállalása",
+          "B kategóriás jogosítvány"
+        ],
+        "elony": [
+          "Középfeszültségű vagy ipari tapasztalat",
+          "Korábbi külföldi munkatapasztalat",
+          "Erős német nyelvtudás"
+        ],
+        "kinalunk": [
+          "Kiemelt juttatás a külföldi munkavégzésért (kiküldetési díj a hazai béren felül)",
+          "Biztosított szállás és utazás a külföldi projekteknél",
+          "Vegyes hazai–külföldi projektek, változatos feladatok",
+          "Stabil háttér, minőségi eszközök és védőfelszerelés"
+        ]
+      },
+      "en": {
+        "slug": "electrical-fitter-international-projects",
+        "cim": "Electrical Fitter, International Projects (DE/HU)",
+        "osszefoglalo": "On-site installation of electrical systems on projects in Hungary and Germany, with a premium allowance for work abroad.",
+        "szint": "Experienced",
+        "helyszin": "Germany + Hungary",
+        "munkaido": "Full-time",
+        "munkarend": "On-site · posting abroad",
+        "tapasztalat": "3+ years",
+        "nyelv": "German or English (conversational)",
+        "attekintes": [
+          "Our international work keeps growing: alongside our projects in Hungary, we also work in Germany, where our Hungarian team's expertise is in high demand. In this role you alternate between projects in Hungary and abroad, on a posting basis.",
+          "Work abroad is rewarded separately: on top of the premium allowance, we also provide accommodation and travel, so you can focus on the job itself."
+        ],
+        "feladatok": [
+          "On-site installation and cabling of low- and medium-voltage systems at sites in Hungary and Germany",
+          "Installing and wiring cabinets and distribution boards based on drawings",
+          "Measurements, checks and support with commissioning",
+          "Complying with health and safety regulations under Hungarian and German rules",
+          "Working with local and Hungarian teams"
+        ],
+        "elvarasok": [
+          "Vocational qualification as an electrician or in electrical power engineering",
+          "At least 3 years of on-site installation experience",
+          "Conversational German OR English (required for working abroad)",
+          "Willingness to undertake regular postings abroad",
+          "Category B driving licence"
+        ],
+        "elony": [
+          "Medium-voltage or industrial experience",
+          "Previous experience working abroad",
+          "Strong German language skills"
+        ],
+        "kinalunk": [
+          "A premium allowance for working abroad (posting allowance on top of the domestic salary)",
+          "Accommodation and travel provided for projects abroad",
+          "A mix of domestic and international projects, varied tasks",
+          "A stable environment, quality tools and protective equipment"
+        ]
+      },
+      "de": {
+        "slug": "elektromonteur-auslandsprojekte",
+        "cim": "Elektromonteur (m/w/d), Auslandsprojekte (DE/HU)",
+        "osszefoglalo": "Montage elektrischer Systeme vor Ort bei Projekten in Ungarn und Deutschland, mit Zusatzvergütung für die Arbeit im Ausland.",
+        "szint": "Erfahren",
+        "helyszin": "Deutschland + Ungarn",
+        "munkaido": "Vollzeit",
+        "munkarend": "Vor Ort · Entsendung",
+        "tapasztalat": "3+ Jahre",
+        "nyelv": "Deutsch oder Englisch (kommunikationsfähig)",
+        "attekintes": [
+          "Unser internationales Projektgeschäft wächst stetig: Neben Aufträgen in Ungarn sind wir auch in Deutschland tätig, wo das Fachwissen unseres ungarischen Teams sehr gefragt ist. In dieser Position arbeitest du im Rahmen von Entsendungen abwechselnd an Projekten in Ungarn und im Ausland.",
+          "Die Arbeit im Ausland wird besonders honoriert: Neben der Zusatzvergütung übernehmen wir auch Unterkunft und Reise, damit du dich ganz auf deine Arbeit konzentrieren kannst."
+        ],
+        "feladatok": [
+          "Montage und Verkabelung von Nieder- und Mittelspannungssystemen vor Ort an Standorten in Ungarn und Deutschland",
+          "Installation und Anschluss von Schränken und Verteilern nach Plänen",
+          "Messungen, Prüfungen und Mitwirkung bei der Inbetriebnahme",
+          "Einhaltung der Arbeitsschutzvorschriften nach ungarischen und deutschen Vorgaben",
+          "Zusammenarbeit mit dem lokalen und dem ungarischen Team"
+        ],
+        "elvarasok": [
+          "Ausbildung als Elektriker / im Bereich Energietechnik",
+          "Mindestens 3 Jahre Erfahrung in der Montage vor Ort",
+          "Deutsch- ODER Englischkenntnisse auf kommunikativem Niveau (für die Arbeit im Ausland erforderlich)",
+          "Bereitschaft zu regelmäßigen Entsendungen ins Ausland",
+          "Führerschein Klasse B"
+        ],
+        "elony": [
+          "Erfahrung im Bereich Mittelspannung oder Industrie",
+          "Frühere Berufserfahrung im Ausland",
+          "Sehr gute Deutschkenntnisse"
+        ],
+        "kinalunk": [
+          "Zusatzvergütung für die Arbeit im Ausland (Entsendungszulage zusätzlich zum Gehalt in Ungarn)",
+          "Unterkunft und Anreise werden bei Auslandsprojekten gestellt",
+          "Eine Mischung aus Projekten im In- und Ausland, abwechslungsreiche Aufgaben",
+          "Ein stabiles Umfeld, hochwertige Arbeitsmittel und Schutzausrüstung"
+        ]
+      }
+    },
+    {
+      "azonosito": "mernok-gyakornok",
+      "terulet": "gyakornok",
+      "foglalkoztatas": "INTERN",
+      "kulfoldi": false,
+      "kep": "/kepek/szolg-bms.webp",
+      "meghirdetve": "2026-07-01",
+      "hatarido": "",
+      "hu": {
+        "cim": "Mérnök gyakornok (villamos)",
+        "osszefoglalo": "Villamosmérnök-hallgatóként éles projektekbe kapcsolódsz be a tervezés és az automatizálás mellett, mentor támogatásával.",
+        "szint": "Gyakornok",
+        "helyszin": "Budapest",
+        "munkaido": "Részmunkaidő (heti 20–30 óra)",
+        "munkarend": "Hibrid",
+        "tapasztalat": "Nem szükséges",
+        "nyelv": "",
+        "attekintes": [
+          "Nem kávéfőzés és fénymásolás: valódi projektekbe kapcsolódsz be, tapasztalt mérnökök mellett. Belelátsz a tervezésbe, az automatizálásba és a kivitelezésbe, és a végén tényleg tudsz majd valamit.",
+          "Rugalmas, a tanulmányaidhoz igazított munkarend, és reális esély a végzés utáni belépésre, sok kollégánk így kezdte."
+        ],
+        "feladatok": [
+          "Közreműködés villamos tervezési feladatokban (EPLAN) mentor mellett",
+          "Segítés a dokumentáció, listák és mérési jegyzőkönyvek készítésében",
+          "Bekapcsolódás automatizálási / üzembe helyezési feladatokba",
+          "Tanulás a valós projektek folyamatából"
+        ],
+        "elvarasok": [
+          "Aktív villamosmérnöki / mechatronikai hallgatói jogviszony",
+          "Alapvető villamosságtani ismeretek",
+          "Érdeklődés a tervezés vagy az automatizálás iránt",
+          "Heti 20–30 óra elérhetőség"
+        ],
+        "elony": [
+          "EPLAN- vagy PLC-alapismeretek",
+          "Saját, iskolai vagy hobbiprojekt"
+        ],
+        "kinalunk": [
+          "Valós projektek és tapasztalt mentor",
+          "Rugalmas, tanulmányokhoz igazított munkarend",
+          "Reális esély a végzés utáni belépésre",
+          "Betekintés a teljes mérnöki folyamatba"
+        ]
+      },
+      "en": {
+        "slug": "engineering-intern",
+        "cim": "Engineering Intern (Electrical)",
+        "osszefoglalo": "As an electrical engineering student you get involved in real projects in design and automation, with the support of a mentor.",
+        "szint": "Intern",
+        "helyszin": "Budapest",
+        "munkaido": "Part-time (20–30 h/week)",
+        "munkarend": "Hybrid",
+        "tapasztalat": "Not required",
+        "nyelv": "",
+        "attekintes": [
+          "No making coffee or photocopying: you'll work on real projects alongside experienced engineers. You'll get an inside view of design, automation and installation, and by the end you'll really know your stuff.",
+          "A flexible schedule tailored to your studies, and a realistic chance of joining us after graduation: many of our colleagues started out this way."
+        ],
+        "feladatok": [
+          "Assisting with electrical design tasks (EPLAN) alongside a mentor",
+          "Helping to prepare documentation, lists and measurement reports",
+          "Getting involved in automation / commissioning tasks",
+          "Learning how real projects run"
+        ],
+        "elvarasok": [
+          "Current enrolment as an electrical engineering or mechatronics student",
+          "Basic knowledge of electrical theory",
+          "Interest in design or automation",
+          "Availability of 20–30 hours per week"
+        ],
+        "elony": [
+          "Basic EPLAN or PLC knowledge",
+          "A personal, university or hobby project"
+        ],
+        "kinalunk": [
+          "Real projects and an experienced mentor",
+          "A flexible schedule tailored to your studies",
+          "A realistic chance of joining after graduation",
+          "Insight into the entire engineering process"
+        ]
+      },
+      "de": {
+        "slug": "ingenieurpraktikant",
+        "cim": "Ingenieurpraktikant Elektrotechnik (m/w/d)",
+        "osszefoglalo": "Als Student der Elektrotechnik steigst du in echte Projekte in Konstruktion und Automatisierung ein, mit Unterstützung eines Mentors.",
+        "szint": "Praktikant",
+        "helyszin": "Budapest",
+        "munkaido": "Teilzeit (20–30 Std./Woche)",
+        "munkarend": "Hybrid",
+        "tapasztalat": "Nicht erforderlich",
+        "nyelv": "",
+        "attekintes": [
+          "Kein Kaffeekochen und Kopieren: Du steigst in echte Projekte ein, an der Seite erfahrener Ingenieure. Du bekommst Einblick in Konstruktion, Automatisierung und Montage und kannst am Ende wirklich etwas.",
+          "Ein flexibles, an dein Studium angepasstes Arbeitsmodell und eine realistische Chance auf einen Einstieg nach dem Abschluss: Viele unserer Kollegen haben so angefangen."
+        ],
+        "feladatok": [
+          "Mitwirkung bei Aufgaben der Elektroplanung (EPLAN) an der Seite eines Mentors",
+          "Unterstützung bei der Erstellung von Dokumentation, Listen und Messprotokollen",
+          "Einbindung in Aufgaben der Automatisierung / Inbetriebnahme",
+          "Lernen aus dem Ablauf echter Projekte"
+        ],
+        "elvarasok": [
+          "Immatrikulation in Elektrotechnik / Mechatronik",
+          "Grundkenntnisse der Elektrotechnik",
+          "Interesse an Konstruktion oder Automatisierung",
+          "Verfügbarkeit von 20–30 Stunden pro Woche"
+        ],
+        "elony": [
+          "Grundkenntnisse in EPLAN oder SPS",
+          "Eigene Projekte aus Studium oder Freizeit"
+        ],
+        "kinalunk": [
+          "Echte Projekte und ein erfahrener Mentor",
+          "Ein flexibles, an das Studium angepasstes Arbeitsmodell",
+          "Eine realistische Chance auf einen Einstieg nach dem Abschluss",
+          "Einblick in den gesamten Ingenieurprozess"
+        ]
+      }
+    }
+  ]
+}

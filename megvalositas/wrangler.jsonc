@@ -1,10 +1,13 @@
 {
-  // Cloudflare Workers – statikus SPA kiszolgálás a Vite build (dist/) mappából.
+  // Cloudflare Workers – statikus kiszolgálás a Vite build (dist/) mappából.
+  // A build minden oldalt előrenderel (scripts/prerender.mjs): /rolunk → rolunk.html,
+  // /de/leistungen → de/leistungen.html; ezt a html_handling kiterjesztés nélkül szolgálja ki.
   "name": "debaru",
   "compatibility_date": "2025-01-01",
   "assets": {
     "directory": "./dist",
-    // ismeretlen útvonal → index.html (kliensoldali React Router routing)
-    "not_found_handling": "single-page-application"
+    "html_handling": "drop-trailing-slash",
+    // ismeretlen cím → 404.html (az üres SPA-váz, 404-es státusszal; a React a 404-oldalt rendereli)
+    "not_found_handling": "404-page"
   }
 }

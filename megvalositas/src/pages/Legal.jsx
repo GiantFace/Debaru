@@ -5,10 +5,28 @@ import { Reveal } from '../components/ui/Reveal.jsx'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { useT } from '../i18n/index.jsx'
 import { useContent } from '../i18n/content.js'
+import { photos } from '../data/photos.js'
+import { resetConsent } from '../lib/consent.js'
+
+// A jogi oldalak fejlécképe dokumentumonként.
+const HEADS = { privacy: photos.privacyHero, terms: photos.termsHero, imprint: photos.imprintHero }
+
+// Hozzájárulás visszavonása (sütisáv újra megjelenik, a videók és a térkép csak kattintásra töltődnek).
+function ConsentReset() {
+  const t = useT()
+  const [done, setDone] = useState(false)
+  return (
+    <p className="consent-reset">
+      <button type="button" className="btn btn-ghost" onClick={() => { resetConsent(); setDone(true) }}>{t('consent.revoke')}</button>
+      {done && <span role="status">{t('consent.revoked')}</span>}
+    </p>
+  )
+}
 
 // Egy tartalomblokk kirajzolása (bekezdés / alcím / lista / kulcs–érték sorok).
 function Block({ b }) {
   const t = useT()
+  if (b.consentReset) return <ConsentReset />
   if (b.p) return <p>{b.p}</p>
   if (b.h3) return <h3>{b.h3}</h3>
   if (b.ul) return <ul>{b.ul.map((li) => <li key={li}>{li}</li>)}</ul>
@@ -100,7 +118,7 @@ export default function Legal({ doc }) {
 
   return (
     <>
-      <PageHead placeholder={data.headPlaceholder} trail={[{ label: data.crumb }]} title={data.title} lede={data.intro} />
+      <PageHead placeholder={data.headPlaceholder} src={HEADS[doc]} trail={[{ label: data.crumb }]} title={data.title} lede={data.intro} />
 
       <section className="section" style={{ paddingTop: 40 }}>
         <div className="wrap">

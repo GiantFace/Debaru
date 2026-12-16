@@ -2,8 +2,9 @@ import { useEffect, useRef } from 'react'
 
 // Cloudflare Turnstile (CAPTCHA). A widget tokent ad; a beküldés csak ezután enged.
 // A site key a VITE_TURNSTILE_SITE_KEY env-változóból jön (Cloudflare Dashboard →
-// Turnstile → Add site). Ha nincs beállítva, az official TESZT-kulcsra esik vissza
-// (mindig sikeres) — így fejlesztés közben is működik. FONTOS: a tokent a szerveren
+// Turnstile → Add site). Ha nincs beállítva, a hivatalos TESZT-kulcsra esik vissza
+// (mindig sikeres), így fejlesztés közben is működik. Éles build kulcs nélkül nem készül
+// (vite.config.js), az éles szerver pedig a teszt-titkot elutasítja. FONTOS: a tokent a szerveren
 // ellenőrizni kell a secret key-jel (siteverify), a widget önmagában megkerülhető.
 export const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || '1x00000000000000000000AA'
 

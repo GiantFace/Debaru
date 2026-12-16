@@ -1,13 +1,15 @@
 // Könnyű, saját i18n réteg — nincs nehéz függőség.
 // - HU a fő bundle-ben (0 késés az első festésnél)
 // - EN/DE külön, lazy chunk (import()), idle-előtöltéssel → azonnali váltás
-// - állapot-alapú: NINCS URL-váltás → a görgetési pozíció magától megmarad
+// - a nyelvet az URL adja (/en, /de előtag; magyar a gyökérben), lásd src/lib/routes.js;
+//   a váltó az adott oldal megfelelő nyelvű címére navigál
 // - hiányzó kulcsra HU-fallback, így részleges fordítás is biztonságos
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import huDict from './hu.json'
+import { LANGS, HREFLANG, langFromPath, alternates, localePath, translateHash } from '../lib/routes.js'
 
-export const LANGS = ['HU', 'EN', 'DE']
-const STORAGE_KEY = 'debaru-lang'
+export { LANGS }
 
 // Nem-alapértelmezett nyelvek lazy betöltői (külön chunk-ok).
 const loaders = {
@@ -16,7 +18,7 @@ const loaders = {
 }
 const cache = { HU: huDict }
 
-function loadDict(lang) {
+export function loadDict(lang) {
   if (cache[lang]) return Promise.resolve(cache[lang])
   const loader = loaders[lang]
   if (!loader) return Promise.resolve(huDict)
@@ -42,23 +44,22 @@ export function makeT(dict) {
   }
 }
 
-function normalize(l) {
-  const up = String(l || '').toUpperCase()
-  return LANGS.includes(up) ? up : 'HU'
-}
-
 const I18nContext = createContext(null)
 
+// A BrowserRouter ALATT él: a nyelv az aktuális címből jön. A main.jsx az első
+// render előtt betölti az induló nyelv szótárát, így /de alatt sincs magyar villanás.
 export function LanguageProvider({ children }) {
-  const [lang, setLangState] = useState('HU') // HU-first festés (bundle-ben)
-  const [dict, setDict] = useState(huDict)
+  const { pathname, hash } = useLocation()
+  const navigate = useNavigate()
+  const lang = langFromPath(pathname)
+  const [dicts, setDicts] = useState(() => ({ ...cache }))
+  const dict = dicts[lang] ?? huDict
 
-  // Mentett nyelv visszatöltése (nem-HU esetén async chunk).
+  // Ha a szótár még nincs meg (pl. közvetlen hivatkozás), betöltjük.
   useEffect(() => {
-    const stored = normalize(localStorage.getItem(STORAGE_KEY))
-    document.documentElement.lang = stored.toLowerCase()
-    if (stored !== 'HU') loadDict(stored).then((d) => { setDict(d); setLangState(stored) })
-  }, [])
+    if (!dicts[lang]) loadDict(lang).then((d) => setDicts((m) => ({ ...m, [lang]: d })))
+    document.documentElement.lang = HREFLANG[lang]
+  }, [lang, dicts])
 
   // A többi nyelv előtöltése tétlen időben → a váltás azonnali (nincs várakozás).
   useEffect(() => {
@@ -68,12 +69,14 @@ export function LanguageProvider({ children }) {
     return () => cancel(id)
   }, [])
 
+  // Nyelvváltás = ugyanannak az oldalnak a másik nyelvű címére lépés.
   const setLang = useCallback((l) => {
-    const next = normalize(l)
-    localStorage.setItem(STORAGE_KEY, next)
-    document.documentElement.lang = next.toLowerCase()
-    loadDict(next).then((d) => { setDict(d); setLangState(next) })
-  }, [])
+    if (!LANGS.includes(l) || l === lang) return
+    loadDict(l).then((d) => {
+      setDicts((m) => ({ ...m, [l]: d }))
+      navigate(alternates(pathname)[l] + translateHash(hash, lang, l))
+    })
+  }, [lang, pathname, hash, navigate])
 
   const value = useMemo(() => ({ lang, dict, setLang }), [lang, dict, setLang])
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
@@ -88,6 +91,12 @@ export function useLang() {
 export function useT() {
   const { dict } = useContext(I18nContext)
   return useMemo(() => makeT(dict), [dict])
+}
+
+// Nyelvhelyes belső cím: lp('contact') → '/kapcsolat' | '/en/contact' | '/de/kontakt'.
+export function useLocalePath() {
+  const { lang } = useContext(I18nContext)
+  return useCallback((key, opts) => localePath(key, lang, opts), [lang])
 }
 
 // Nyers aktív szótár (a useContent összefésüléshez).

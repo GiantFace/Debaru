@@ -25,7 +25,7 @@
   "home": {
     "meta": {
       "title": "Industrial automation and electrical systems",
-      "desc": "Industrial automation, electrical power engineering and control engineering from a single source, design, control-cabinet manufacturing, SCADA and installation, from concept to continuous operation."
+      "desc": "Industrial automation, electrical power engineering and control engineering from a single source: design, control cabinet manufacturing, SCADA and installation, from concept to continuous operation."
     },
     "video": {
       "eyebrow": "Featured project",
@@ -36,11 +36,11 @@
     "statsLabel": "Live, around the clock",
     "stats": [
       "years",
-      "in service"
+      "safety"
     ],
     "eyebrow": "Industrial automation · PLC / SCADA · Power supply",
     "title": [
-      "Reliable systems,",
+      "Reliable systems",
       "for critical infrastructure."
     ],
     "cta": {
@@ -51,23 +51,23 @@
   },
   "bento": {
     "eyebrow": "What we do",
-    "title": "The complete electrical lifecycle, with one partner",
-    "text": "From concept through design and manufacturing to operation, no need to coordinate separate suppliers.",
+    "title": "The complete electrical lifecycle from a single partner",
+    "text": "From concept through design and manufacturing to operation, with no need for you to coordinate separate suppliers.",
     "allServices": "All services",
     "stats": {
       "years": "years of industry experience",
       "projects": "projects delivered"
     },
     "workshop": {
-      "placeholder": "Photo: our own equipment-manufacturing workshop",
-      "title": "Our own equipment-manufacturing workshop",
-      "text": "Manufacturing of automation and power-distribution cabinets at our own facility."
+      "placeholder": "Photo: our own equipment manufacturing workshop",
+      "title": "Our own equipment manufacturing workshop",
+      "text": "Automation and power distribution cabinets manufactured at our own facility."
     }
   },
   "process": {
     "eyebrow": "How we work",
     "title": "From concept to continuous operation",
-    "lede": "Our main areas: BMS, power supply, maintenance, rail-bound transport and cleanroom electrical installation.",
+    "lede": "Our main areas: BMS, power supply, maintenance, rail transport and cleanroom electrical installation.",
     "steps": [
       {
         "title": "Survey & concept",
@@ -75,11 +75,11 @@
       },
       {
         "title": "Design and programming",
-        "desc": "ATEX design, hardware design, electrical design, lightning-protection design and software development."
+        "desc": "ATEX design, hardware design, EPLAN-based electrical design, lightning protection design and software development."
       },
       {
         "title": "Manufacturing & installation",
-        "desc": "Equipment manufacturing in our own workshop, cable-route construction, cabling, on-site assembly and commissioning."
+        "desc": "Equipment manufacturing in our own workshop, cable route construction, cabling, on-site installation and commissioning."
       },
       {
         "title": "Operation",
@@ -96,16 +96,16 @@
         "a": "Fill in the contact form, request a quote by email or call us. We will get back to you within 3 working days with an initial technical assessment."
       },
       {
-        "q": "Do you take on work across the country and abroad?",
-        "a": "Yes. Our company takes on work anywhere in the country and abroad as well."
+        "q": "Do you also take on work outside Budapest and abroad?",
+        "a": "Yes. We take on work anywhere in Hungary and abroad."
       },
       {
-        "q": "Is there an emergency call-out service?",
-        "a": "Under an individual agreement, we provide a troubleshooting on-call service for customers with a maintenance contract, with a guaranteed call-out time."
+        "q": "Do you offer an emergency on-call service?",
+        "a": "Under an individual agreement, we provide an on-call fault repair service with a guaranteed on-site response time for customers with a maintenance contract."
       },
       {
         "q": "Which platforms do you work with?",
-        "a": "Software solutions for Siemens, SAIA, Qronox and Wago PLCs, EPLAN-based electrical design, WSCAD- and EPLAN-based 3D design, HMI programming and in-house SCADA integration, also adapted to existing systems."
+        "a": "PLC software for Siemens, SAIA (Qronox) and Wago controllers, EPLAN-based electrical design and 3D design, HMI programming and in-house SCADA integration, including interfacing with existing systems."
       }
     ]
   },
@@ -116,7 +116,7 @@
   },
   "refstrip": {
     "label": "Our partners",
-    "aria": "Our partners and references"
+    "aria": "Our partners and reference clients"
   },
   "videoband": {
     "watch": "Watch the full video on YouTube",
@@ -127,16 +127,16 @@
   "services": {
     "head": {
       "crumb": "Services",
-      "placeholder": "Photo, plant / technology",
+      "placeholder": "Photo: plant / technology",
       "title": [
-        "Complete electrical services,",
-        "from one partner."
+        "Complete electrical services",
+        "from a single partner."
       ],
-      "lede": "From design and software development through manufacturing and on-site installation to commissioning and maintenance, you don't need to coordinate separate suppliers. We deliver everything from a single source."
+      "lede": "From design and software development through manufacturing and installation to commissioning and maintenance, there is no need for you to coordinate separate suppliers: we deliver everything from a single source."
     },
     "cta": {
-      "title": "Not sure which service fits your task?",
-      "text": "Describe your challenge and our engineers will tell you the best solution.",
+      "title": "Not sure which service is right for your project?",
+      "text": "Describe your challenge and our engineers will recommend the best solution.",
       "button": "Request a consultation"
     },
     "items": {
@@ -144,66 +144,66 @@
         "chip": "BMS",
         "tagLabel": "BMS",
         "title": "BMS",
-        "short": "Complex building management (BMS) systems.",
-        "desc": "Design, programming and visualization of complex BMS systems. Software solutions for Siemens, SAIA, Qronox and Wago PLCs, EPLAN-based electrical design, WSCAD- and EPLAN-based 3D design, HMI programming and in-house SCADA integration, also adapted to existing systems.",
+        "short": "Complex building management systems (BMS).",
+        "desc": "Design, programming and visualisation of complex BMS systems. PLC software for Siemens, SAIA (Qronox) and Wago controllers, electrical and 3D design, HMI programming and in-house SCADA integration, including interfacing with existing systems.",
         "items": [
-          "PLC software: Siemens, SAIA, Qronox, Wago",
-          "EPLAN-based electrical design, WSCAD/EPLAN 3D",
+          "PLC software: Siemens, SAIA (Qronox), Wago",
+          "Electrical and 3D design",
           "HMI programming and SCADA integration"
         ],
-        "placeholder": "Photo, BMS / control room"
+        "placeholder": "Photo: BMS / control room"
       },
       "energiaellatas": {
         "chip": "Power supply",
         "tagLabel": "Power supply",
         "title": "Power supply",
         "short": "Low- and medium-voltage power supply.",
-        "desc": "Design, installation and monitoring of complex power supply systems. Low- and medium-voltage transformers, distribution systems, switching and control equipment, uninterruptible power supplies, generator-set systems, as well as energy monitoring and consumption metering solutions, with EPLAN-based design, protection and control integration, and network modernization.",
+        "desc": "Design, installation and monitoring of complex power supply systems. Low- and medium-voltage transformers, distribution systems, switchgear and controlgear, uninterruptible power supplies, generator systems, and energy monitoring and consumption metering solutions, with protection and control integration and network modernisation.",
         "items": [
-          "Transformers, distribution boards, switching and control equipment",
-          "UPS, generator-set systems, energy monitoring",
-          "EPLAN design, protection and control integration"
+          "Transformers, distribution boards, switchgear and controlgear",
+          "UPS, generator systems, energy monitoring",
+          "Design, protection and control integration"
         ],
-        "placeholder": "Photo, transformer / distribution board"
+        "placeholder": "Photo: transformer / distribution board"
       },
       "berendezesgyartas": {
         "chip": "Equipment manufacturing",
         "tagLabel": "Manufacturing",
         "title": "Equipment manufacturing",
         "short": "Custom and series-produced electrical equipment.",
-        "desc": "Complete manufacturing, assembly and documentation of custom and series-produced electrical switching, control and distribution equipment based on EPLAN and WSCAD documentation. Full wiring, device fit-out, labelling, in-process inspection, functional testing, on-site installation and commissioning.",
+        "desc": "Complete manufacturing, assembly and documentation of custom and series-produced electrical switchgear, control and distribution equipment, based on the electrical design documentation. Full wiring, component mounting, labelling, in-process inspection, functional testing, on-site installation and commissioning.",
         "items": [
-          "Switching, control and distribution cabinets",
-          "EPLAN/WSCAD documentation, in-process inspection",
+          "Switchgear, control and distribution cabinets",
+          "Manufacturing documentation, in-process inspection",
           "Functional testing, installation, commissioning"
         ],
-        "placeholder": "Photo, equipment manufacturing workshop"
+        "placeholder": "Photo: equipment manufacturing workshop"
       },
       "karbantartas": {
         "chip": "Maintenance",
         "tagLabel": "Maintenance",
         "title": "Maintenance",
         "short": "Preventive and corrective maintenance.",
-        "desc": "Comprehensive preventive and corrective maintenance of BMS systems, power supply networks and electrical equipment. Inspection, diagnostics and repair of PLC, HMI and SCADA systems, switching and control cabinets, distribution equipment, uninterruptible power supplies and generator-set systems, with condition assessment, parts replacement and modernization.",
+        "desc": "Comprehensive preventive and corrective maintenance of BMS systems, power supply networks and electrical equipment. Inspection, diagnostics and repair of PLC, HMI and SCADA systems, switchgear and control cabinets, distribution equipment, uninterruptible power supplies and generator systems, with condition assessment, parts replacement and modernisation.",
         "items": [
           "Preventive and corrective maintenance",
-          "Diagnostics of PLC/HMI/SCADA, cabinets, UPS",
-          "Condition assessment, parts replacement, modernization"
+          "PLC/HMI/SCADA, cabinet and UPS diagnostics",
+          "Condition assessment, parts replacement, modernisation"
         ],
-        "placeholder": "Photo, maintenance / service"
+        "placeholder": "Photo: maintenance / service"
       },
       "kotottpalyas-kozlekedes": {
-        "chip": "Rail-bound transport",
+        "chip": "Rail transport",
         "tagLabel": "Transport",
-        "title": "Rail-bound transport",
-        "short": "Tram and railway power supply, overhead contact line.",
-        "desc": "Design and installation of power supply for tram and railway lines, overhead contact line networks, point and signalling equipment, frost-prevention equipment, and charging infrastructure.",
+        "title": "Rail transport",
+        "short": "Tram and railway power supply, overhead contact line remote control.",
+        "desc": "Power supply and control systems for tram and railway lines: traction substations, protection and control systems, HETA overhead contact line (OCL) remote control, SIL2 safety point control, and the design, manufacturing and commissioning of point heating and area lighting control systems.",
         "items": [
-          "Overhead contact line and rectifier substations",
-          "Point and signalling equipment",
-          "Depot charging and power infrastructure"
+          "Traction substations, protection and control systems",
+          "SIL2 safety point control",
+          "Point heating and HETA overhead contact line remote control"
         ],
-        "placeholder": "Photo, tram / overhead contact line"
+        "placeholder": "Photo: tram / overhead contact line"
       },
       "tisztateri-villamoskivitelezes": {
         "chip": "Cleanroom installation",
@@ -216,53 +216,89 @@
           "Mechanical and process integration",
           "Pressure/temperature/humidity/HVAC monitoring"
         ],
-        "placeholder": "Photo, cleanroom installation"
+        "placeholder": "Photo: cleanroom installation"
       },
       "scada": {
         "chip": "SCADA",
         "tagLabel": "SCADA",
         "title": "SCADA & process monitoring",
         "short": "Real-time process monitoring and data acquisition.",
-        "desc": "Design, programming and commissioning of complex SCADA and process monitoring systems. Real-time visualization, control and monitoring of technological processes, acquisition, logging and evaluation of measurement data, with custom user interfaces, alarm management, trends, reports and access levels, and PLC, HMI and BMS integration.",
+        "desc": "Design, programming and commissioning of complex SCADA and process monitoring systems. Real-time visualisation, control and monitoring of industrial processes, and acquisition, logging and evaluation of measurement data, with custom user interfaces, alarm management, trends, reports, user access levels and PLC, HMI and BMS integration.",
         "items": [
-          "Real-time visualization, control, monitoring",
+          "Real-time visualisation, control, monitoring",
           "Data acquisition, logging, trends, reports",
           "Alarm management, access levels, PLC/HMI/BMS integration"
         ],
-        "placeholder": "Photo, SCADA control desk"
+        "placeholder": "Photo: SCADA control desk"
       },
       "knx": {
         "chip": "KNX",
         "tagLabel": "KNX",
         "title": "KNX building automation",
         "short": "KNX-based building automation.",
-        "desc": "Design, programming and commissioning of complex KNX-based building automation systems. Lighting, shading, heating, cooling and room control solutions with presence- and weather-dependent control, ETS-based configuration, visualization, energy monitoring, remote access and BMS and SCADA integration.",
+        "desc": "Design, programming and commissioning of complex KNX-based building automation systems. Lighting, shading, heating, cooling and room control solutions with presence- and weather-dependent control, ETS-based configuration, visualisation, energy monitoring, remote access and BMS/SCADA integration.",
         "items": [
           "Lighting, shading, heating/cooling, room control",
-          "ETS configuration, visualization, energy monitoring",
+          "ETS configuration, visualisation, energy monitoring",
           "Remote access, BMS/SCADA integration"
         ],
-        "placeholder": "Photo, KNX / building automation"
+        "placeholder": "Photo: KNX / building automation"
+      },
+      "felulvizsgalat": {
+        "chip": "Inspections",
+        "tagLabel": "Inspection",
+        "title": "Inspections and ATEX",
+        "short": "Electrical safety, lightning protection and Ex equipment inspections.",
+        "desc": "Electrical safety inspections, lightning protection inspections and inspections of explosion-protected (Ex) equipment at operational sites, including plants in continuous production. Design of electrical and control systems for ATEX hazardous areas, and rectification and documentation of any defects found.",
+        "items": [
+          "Electrical safety inspection",
+          "Lightning protection and Ex equipment inspection",
+          "ATEX design, defect rectification, documentation"
+        ],
+        "placeholder": "Photo: inspection / measurement"
       }
+    },
+    "rnd": {
+      "eyebrow": "In-house development",
+      "title": "R&D: what we develop and build ourselves",
+      "lede": "We don't just install: we also develop and manufacture our own hardware and software, which run in live systems.",
+      "items": [
+        {
+          "title": "Regor PLC and SCADA",
+          "desc": "Lua-based PLC and SCADA system developed in-house, since 2017."
+        },
+        {
+          "title": "24 V surge arrester",
+          "desc": "Protection device developed and manufactured in-house, since 2016."
+        },
+        {
+          "title": "600 V DC voltage monitor",
+          "desc": "Developed and manufactured for electric traction networks, since 2015."
+        },
+        {
+          "title": "Point heating control",
+          "desc": "Hardware and software for a railway point heating system on MÁV and GYSEV lines."
+        }
+      ]
     }
   },
   "about": {
     "head": {
       "crumb": "About us",
-      "placeholder": "Photo, engineering team / workshop",
+      "placeholder": "Photo: engineering team / workshop",
       "title": [
         "Complete solutions",
         "from the drawing board to commissioning."
       ],
-      "lede": "Since 2008 we have been designing, manufacturing and operating electrical and automation systems. From a small engineering office we have grown into a 15-strong team with our own equipment-manufacturing workshop, yet our attitude has not changed: we build every system as if it were our own.",
-      "heroPlaceholder": "Photo, workshop / engineering team at work"
+      "lede": "Since 2008 we have been designing, manufacturing and operating electrical and automation systems. From a small engineering office we have grown into a 15-strong team with our own equipment manufacturing workshop, yet our attitude has not changed: we build every system as if it were our own.",
+      "heroPlaceholder": "Photo: workshop / engineering team at work"
     },
     "story": {
       "eyebrow": "Our story",
       "title": "From the drawing board to turnkey systems",
       "paragraphs": [
-        "Our company's story began in the field of rail-bound transport. For more than 15 years we have been providing control-systems and power-distribution solutions on MÁV, HÉV, BKV and SZKT projects.",
-        "Since 2023 we have also been actively present in building and industrial automation. Our work spans the full design and installation of BMS systems, power distribution for industrial facilities, electrical maintenance and inspections, and specialised electrical-installation work – including tasks carried out using rope-access and FAM technology."
+        "Our story began in rail transport. Since 2008 we have been providing control and power distribution solutions for MÁV, HÉV, BKV and SZKT projects.",
+        "We have been working in building automation for the automotive industry since 2011 (Mercedes-Benz Kecskemét, Audi), and building cleanroom BMS systems since 2023. Our work covers the full design and installation of BMS systems, power distribution for industrial facilities, electrical maintenance and inspections, and specialised electrical installation work, including tasks performed using rope access and live working (FAM) techniques."
       ]
     },
     "stats": [
@@ -273,10 +309,10 @@
         "label": "projects delivered"
       },
       {
-        "label": "engineers and technicians"
+        "label": "team members"
       },
       {
-        "text": "Domestic & abroad",
+        "text": "Hungary & abroad",
         "label": "active projects"
       }
     ],
@@ -287,19 +323,19 @@
     "values": [
       {
         "title": "Safety above all",
-        "desc": "Every system is built to standard, tested and documented, with no compromises."
+        "desc": "Every system is built to standards, tested and documented, without compromise."
       },
       {
         "title": "Meeting deadlines",
-        "desc": "In an industrial environment, downtime is money. We provide a realistic schedule and stick to it."
+        "desc": "In industry, downtime costs money. We set a realistic schedule and stick to it."
       },
       {
-        "title": "Transparent operation",
+        "title": "Transparency",
         "desc": "Full documentation, traceable decisions and clear communication in every phase of the project."
       },
       {
         "title": "Long-term partnership",
-        "desc": "We don't hand over a project – we hand over a working system, and we stay by your side throughout its entire operating life."
+        "desc": "We don't just hand over a project. We hand over a working system and stay by your side throughout its entire service life."
       }
     ],
     "milestonesTitle": {
@@ -308,32 +344,40 @@
     },
     "milestones": [
       {
-        "title": "Founding",
-        "desc": "Debaru launches with electrical and control-systems solutions."
+        "title": "Founded",
+        "desc": "Debaru starts out offering electrical and control system solutions."
       },
       {
         "title": "MÁV Zrt.",
-        "desc": "Overhead contact-line construction project."
+        "desc": "Project management for the Boba–Bajánsenye overhead contact line construction (on behalf of Siemens AG)."
       },
       {
         "title": "Audi Hungaria Zrt.",
-        "desc": "Software development and commissioning for an air-handling system."
+        "desc": "Extraction system control for an engine test hall: software development and commissioning."
       },
       {
         "title": "BKV Zrt.",
-        "desc": "BKV power-supply dispatch centre: development, installation and commissioning of the SCADA system."
+        "desc": "BKV power supply control centre: development, installation and commissioning of the SCADA system."
       },
       {
         "title": "MÁV Zrt.",
-        "desc": "Development, manufacturing and commissioning of a point-heating and area-lighting remote-control system, as well as the HETA overhead-line remote-control system."
+        "desc": "Development, manufacturing and commissioning of a remote control system for point heating and area lighting, and of the HETA overhead contact line remote control system."
+      },
+      {
+        "title": "BKV Zrt.",
+        "desc": "Etele tér tram terminus: design, development and commissioning of the SIL2 safety control system; traction substation (on behalf of Siemens Mobility)."
+      },
+      {
+        "title": "BKV Zrt.",
+        "desc": "M3 metro line refurbishment: commissioning of traction substations, protection and control systems, and remote control."
       },
       {
         "title": "Hungrana Kft.",
-        "desc": "22/0,4 kV transformer substation, transformer replacement, and the design, manufacturing and replacement of a 22-panel distribution board."
+        "desc": "22/0.4 kV transformer substation, transformer replacement, and the design, manufacturing and replacement of a 22-panel distribution board."
       },
       {
         "title": "AP-Systems GmbH",
-        "desc": "ASML Berlin GmbH: cleanroom installation of more than 10 000 m²; design, manufacturing and installation of the complete BMS system."
+        "desc": "ASML Berlin (BER90 2024, BER08 2024–2026): building services automation for cleanrooms; design, manufacturing and installation of the complete BMS system."
       }
     ],
     "teamTitle": "Management",
@@ -343,7 +387,7 @@
         "role": "Managing Director"
       },
       {
-        "role": "Deputy Managing Director"
+        "role": "Chief Operating Officer"
       }
     ],
     "video": {
@@ -358,543 +402,69 @@
   "projects": {
     "head": {
       "crumb": "Our projects",
-      "placeholder": "Photo, industrial project / site",
+      "placeholder": "Photo: industrial project / site",
       "title": [
-        "References that",
-        "are running."
+        "Reference projects",
+        "in live operation."
       ],
-      "lede": "More than 100 documented projects since 2010, railway and urban transport, automotive and semiconductor-plant automation, power supply and equipment manufacturing, in Hungary and across Europe."
-    },
-    "filters": {
-      "all": "All",
-      "kozlekedes": "Transport",
-      "villamos": "Electrical / automation",
-      "kf": "R&D / in-house development"
+      "lede": "More than 100 documented projects since 2010: railway and urban transport, automotive and semiconductor plant automation, power supply and equipment manufacturing, in Hungary and across Europe."
     },
     "catLabel": {
       "kozlekedes": "Transport",
       "villamos": "Electrical",
-      "kf": "R&D"
-    },
-    "accentLabel": {
-      "kozlekedes": "Transport",
-      "villamos": "Electrical / automation",
-      "energetika": "Power engineering"
+      "kf": "R&D",
+      "bms": "BMS / cleanroom"
     },
     "featuredEyebrow": "Featured projects",
     "featuredHeading": "Systems that work day in, day out",
-    "foreignFlag": "Abroad",
+    "highlights": [
+      {
+        "fel": "Project management for the Boba–Bajánsenye overhead contact line construction (on behalf of Siemens AG)."
+      },
+      {
+        "fel": "Extraction system control for an engine test hall: software development and commissioning."
+      },
+      {
+        "fel": "Power supply control centre: development and commissioning of the SCADA system."
+      },
+      {
+        "fel": "Remote control system for point heating and area lighting, HETA overhead contact line remote control."
+      },
+      {
+        "fel": "Design and replacement of a 22/0.4 kV transformer substation and a 22-panel distribution board."
+      },
+      {
+        "fel": "ASML Berlin (BER90, BER08): building services automation for cleanrooms, complete BMS system."
+      }
+    ],
     "videosEyebrow": "Our work on video",
-    "videosHeading": "The BKV Etele tér project, live",
-    "listEyebrow": "Full reference list",
-    "listHeading": "More than 100 projects since 2010",
-    "listLede": "Unfiltered, based on our official reference list, with the end user, client and the specific task indicated.",
-    "stats": {
-      "count": "projects delivered",
-      "span": "years, since 2010",
-      "users": "end users",
-      "clients": "clients and partners"
-    },
-    "projectWord": "project",
-    "via": "commissioned by {megr}",
-    "empty": "No results in this category.",
+    "videosHeading": "The BKV Etele tér project in action",
     "ctaTitle": "The next project could be yours!",
-    "ctaButton": "Let's talk about your project!",
-    "detail": {
-      "factsTitle": "Project details",
-      "factClient": "Client / end user",
-      "factVia": "Main contractor",
-      "factPeriod": "Period",
-      "factArea": "Area",
-      "factLocation": "Location",
-      "foreignValue": "Project abroad",
-      "trailLabel": "Our projects",
-      "relatedEyebrow": "From the official reference list",
-      "relatedHeading": "Related work · {client}",
-      "ctaTitle": "Planning a similar project?",
-      "ctaButton": "Request a quote"
-    },
-    "featured": {
-      "bkv-etele": {
-        "tag": "Electrical · SIL2",
-        "title": "Tram 1, Etele tér terminus",
-        "desc": "Design and commissioning of the SIL2 safety control for the Etele tér tram terminus, including traction rectifier substations and the complete protection and control systems, at one of Budapest's busiest hubs.",
-        "placeholder": "Etele tér tram terminus"
-      },
-      "mav-heta": {
-        "tag": "Railway · Overhead line",
-        "title": "MÁV HETA overhead-line remote control",
-        "desc": "Development, manufacturing and commissioning of overhead-line remote-control (HETA) systems on more than a dozen railway line sections, from Kelenföld to the Dél-Balaton region.",
-        "placeholder": "MÁV railway overhead line"
-      },
-      "bkv-m4": {
-        "tag": "Metro · Remote control",
-        "title": "BKV M4 metro, remote-control system",
-        "desc": "Remote-control system for the M4 metro's power supply: development and commissioning based on Siemens S7-300 PLCs.",
-        "placeholder": "BKV M4 metro, remote control"
-      },
-      "asml-berlin": {
-        "tag": "Cleanroom · Germany",
-        "title": "ASML Berlin, cleanroom automation",
-        "desc": "Design, installation, cabling, software and commissioning of the building-services (MEP) automation for semiconductor-plant cleanrooms (BER90, BER08).",
-        "placeholder": "ASML, cleanroom technology"
-      },
-      "hungrana": {
-        "tag": "Power engineering · Equipment manufacturing",
-        "title": "Hungrana, 22/0,4 kV substation reconstruction",
-        "desc": "Transformer replacement and the design, manufacturing and replacement of a 22-panel 0,4 kV distribution board, with complex electrical installation carried out in an ATEX environment and safety inspections.",
-        "placeholder": "Hungrana, 0,4 kV distribution board"
-      },
-      "audi": {
-        "tag": "Automotive · Building automation",
-        "title": "Audi plants, building automation",
-        "desc": "Development and commissioning of software for engine-test extraction, hall water cooling and conveyor-belt control based on Siemens S7-300 PLCs, at several Audi sites.",
-        "placeholder": "Audi plant, automation"
-      },
-      "bkv-50-56": {
-        "tag": "Electrical · Point control",
-        "title": "Tram lines 50 and 56",
-        "desc": "Design and installation of urban-rail point-control equipment, SIL2 safety control and point heating at three sites.",
-        "placeholder": "Tram line, point control"
-      },
-      "mercedes": {
-        "tag": "Automotive · Building automation",
-        "title": "Mercedes-Benz Kecskemét, plant construction",
-        "desc": "Development and commissioning of building-automation software for the construction of the Kecskemét plant, based on Siemens S7-300 PLCs.",
-        "placeholder": "Mercedes-Benz plant"
-      },
-      "mav-hev": {
-        "tag": "HÉV · Power supply",
-        "title": "Refurbishment of HÉV lines H5, H6, H7, H8",
-        "desc": "Design of the power supply and protection and control systems of the HÉV lines for the line refurbishments.",
-        "placeholder": "HÉV line power supply"
-      },
-      "vw": {
-        "tag": "Automotive · Germany",
-        "title": "Volkswagen, production-line automation",
-        "desc": "Integration of production-line controllers into the supervisory system and development and commissioning of mechanical-automation software at VW sites.",
-        "placeholder": "Volkswagen production line"
-      },
-      "szeged-tram": {
-        "tag": "Tram-train · Power engineering",
-        "title": "Szeged tram-train power supply",
-        "desc": "Power-supply simulation and increasing the system's load capacity through parallel feeding, with the necessary protection and control solutions.",
-        "placeholder": "Tram-train, Szeged"
-      },
-      "regor": {
-        "tag": "R&D · In-house product",
-        "title": "Regor, in-house PLC and SCADA system",
-        "desc": "In-house development and manufacturing of a Lua-based PLC and SCADA system, Debaru's own control-systems platform.",
-        "placeholder": "Regor PLC / SCADA platform"
-      }
-    },
-    "reference": [
-      {
-        "proj": "Refurbishment of the Boba-Bajánsenye railway line",
-        "fel": "Project management for overhead contact line construction"
-      },
-      {
-        "fel": "Participation in the development of an automotive diagnostics system"
-      },
-      {
-        "fel": "Commissioning of medium-voltage protection systems"
-      },
-      {
-        "proj": "Construction of the M4 metro",
-        "fel": "Development and commissioning of the remote-control system based on Siemens S7-300 PLC."
-      },
-      {
-        "proj": "Construction of an experimental membrane wastewater treatment plant",
-        "fel": "Development and commissioning of the automation, data-acquisition and SCADA system."
-      },
-      {
-        "fel": "Development, installation and commissioning of a web-based EMS system"
-      },
-      {
-        "fel": "Replacement of the 0.4kV power-supply transformer"
-      },
-      {
-        "proj": "Development of Szeged urban public transport",
-        "fel": "Development of an insulation-monitoring device for the trolleybus overhead contact line system, installation, commissioning"
-      },
-      {
-        "proj": "Factory expansion",
-        "fel": "Development and commissioning of the control software for the extraction system of the engine-test hall based on Siemens S7-300 PLC."
-      },
-      {
-        "fel": "Development and commissioning of remote-control cabinets for the HÉV power supply"
-      },
-      {
-        "fel": "Development and commissioning of the remote-control system, commissioning of the traction rectifier substations"
-      },
-      {
-        "fel": "VÁC – Development, manufacturing and commissioning of the HETA overhead-line remote-control system"
-      },
-      {
-        "proj": "Factory expansion",
-        "fel": "Water-cooling control for the halls – development and commissioning of the control software based on Siemens S7-300 PLC."
-      },
-      {
-        "proj": "Refurbishment of the Lepsény-Szántód-Kőröshegy railway line section",
-        "fel": "Development, manufacturing and commissioning of the HETA overhead-line remote-control system"
-      },
-      {
-        "fel": "Automation of the preheating unit at Vác railway station, energy metering with PIN-code identification"
-      },
-      {
-        "fel": "Development and commissioning of building-automation software based on Siemens S7-300 PLC."
-      },
-      {
-        "fel": "Development, installation and commissioning of the dispatch centre and SCADA system for the BKV power supply"
-      },
-      {
-        "fel": "Székesfehérvár railway station – development, manufacturing and commissioning of the overhead-line remote-control system"
-      },
-      {
-        "proj": "Refurbishment of the Pécs-Dombóvár line section",
-        "fel": "Development, manufacturing and commissioning of the point-heating and area-lighting remote-control system and the HETA overhead-line remote-control system"
-      },
-      {
-        "fel": "Development and commissioning of building-automation software based on Siemens S7-300 PLC."
-      },
-      {
-        "fel": "Water-treatment system – development and commissioning of the software based on Siemens S7-300 PLC."
-      },
-      {
-        "fel": "Dismantling of the 35 kV overhead-line network, construction of the underground-cable network"
-      },
-      {
-        "proj": "Refurbishment of the Kelenföld-Százhalombatta railway line section",
-        "fel": "Development, manufacturing and commissioning of the HETA overhead-line remote-control system"
-      },
-      {
-        "proj": "Refurbishment of the Göd-Dunakeszi line section",
-        "fel": "Development, manufacturing and commissioning of the HETA overhead-line remote-control system"
-      },
-      {
-        "fel": "Dorog 120/25kV substation – development and commissioning of the control-system software"
-      },
-      {
-        "proj": "Factory expansion",
-        "fel": "Development and commissioning of the control software for the engine conveyor belt based on Siemens S7-300 PLC."
-      },
-      {
-        "proj": "Refurbishment of the Százhalombatta-Ercsi line section",
-        "fel": "Development, manufacturing and commissioning of the HETA overhead-line remote-control system"
-      },
-      {
-        "proj": "Refurbishment of the Ercsi-Pusztaszabolcs line section",
-        "fel": "Development, manufacturing and commissioning of the HETA overhead-line remote-control system"
-      },
-      {
-        "proj": "Electrification of the Szabadbattyán-Balatonfüred line section",
-        "fel": "Development, manufacturing and commissioning of the area-lighting remote-control system and the HETA overhead-line remote-control system"
-      },
-      {
-        "proj": "Érd connecting line",
-        "fel": "Development, manufacturing and commissioning of the point-heating system and the HETA overhead-line remote-control system"
-      },
-      {
-        "proj": "Tram-train",
-        "fel": "Power-supply simulation, increasing the system's load capacity through parallel feeding. Software implementation of the protection and control solutions required for this."
-      },
-      {
-        "proj": "Refurbishment of tram lines 50 and 56",
-        "fel": "Design and installation of urban-railway point-control equipment, SIL2 safety control and point heating at three sites"
-      },
-      {
-        "proj": "Refurbishment of tram lines 50 and 56",
-        "fel": "Commissioning of the traction rectifier substations and protection and control systems; development, manufacturing and commissioning of the remote-control system"
-      },
-      {
-        "fel": "Design, assembly and cabling of building-services (MEP) automation for cleanrooms"
-      },
-      {
-        "proj": "Refurbishment of tram line 56",
-        "fel": "Design and installation of urban-railway point-control equipment and SIL2 safety control"
-      },
-      {
-        "fel": "Design, assembly and cabling of building-services (MEP) automation for cleanrooms"
-      },
-      {
-        "fel": "Design, assembly and cabling of building-services (MEP) automation for cleanrooms"
-      },
-      {
-        "fel": "Establishment of the FET and HETA system at Rákosrendező railway station"
-      },
-      {
-        "fel": "H8 Gödöllő HÉV line – design of the complete replacement of the 1 kV distribution equipment in the Nagyicce traction rectifier substation"
-      },
-      {
-        "proj": "Refurbishment of the high-bay warehouse materials-handling system",
-        "fel": "Replacement of the control system of the Kasto materials-handling equipment"
-      },
-      {
-        "fel": "Design and assembly of building-services (MEP) automation for cleanrooms"
-      },
-      {
-        "fel": "Integration of a supervisory system into existing production-line controllers."
-      },
-      {
-        "fel": "BER90 Design, assembly, cabling, software and commissioning of building-services (MEP) automation for cleanrooms"
-      },
-      {
-        "fel": "Design, assembly and cabling of building-services (MEP) automation for cleanrooms"
-      },
-      {
-        "proj": "Reconstruction of the 22/0,4kV substation",
-        "fel": "Transformer replacement; design, manufacturing and replacement of the 21-mezős 0,4kV distribution board"
-      },
-      {
-        "fel": "Maintenance work in an area of continuous production, in an operational environment"
-      },
-      {
-        "fel": "Control-system design"
-      },
-      {
-        "proj": "Control-system design for the replacement of the explosion-relief panels of the bucket elevators",
-        "fel": "Control-system design for the replacement of the explosion-relief panels of the bucket elevators in an ATEX area; safety inspection of the entire system with regard to VBF and ATEX"
-      },
-      {
-        "proj": "Installation of transformer-chamber ventilation",
-        "fel": "KÖF-KIF – installation of the ventilation of the transformer chamber"
-      },
-      {
-        "proj": "Installation of the NC distribution board",
-        "fel": "Design and on-site replacement of the main distribution switchgear line-up"
-      },
-      {
-        "proj": "Electrical installation for the maintenance workshop",
-        "fel": "Complete building electrical installation of the workshop hall; distribution-cabinet design, manufacturing and on-site installation; replacement of the building's supply cable; cable-route construction; inspection and repair of the building's lightning-protection system; commissioning"
-      },
-      {
-        "proj": "Electrical installation for the investment workshop",
-        "fel": "Complete building electrical installation of the workshop hall; distribution-cabinet design, manufacturing and on-site installation; replacement of the building's supply cable; cable-route construction; inspection and repair of the building's lightning-protection system; commissioning"
-      },
-      {
-        "proj": "Design of BSS blending",
-        "fel": "Blending plant – revision of the design modification in accordance with the installed sensors"
-      },
-      {
-        "proj": "Cable-route modification"
-      },
-      {
-        "fel": "Design, assembly, cabling, software and commissioning of building-services (MEP) automation for cleanrooms"
-      },
-      {
-        "proj": "Refurbishment of the high-bay warehouse materials-handling system",
-        "fel": "Replacement of the cabling and operator interfaces of the Kasto materials-handling equipment"
-      },
-      {
-        "fel": "Maintenance work in an area of continuous production, in an operational environment"
-      },
-      {
-        "proj": "BIO2 E-4116 heat exchanger - installation",
-        "fel": "Electrical integration of the new heat-recovery condenser connected to the heat exchanger of the alcohol distillation plant - design, cable-route construction, cabinet manufacturing, installation, commissioning in an ATEX area"
-      },
-      {
-        "proj": "Overhaul of WWTP - phase II - Installation of the new sludge dewatering building - design",
-        "fel": "Electrical design for the new operational area – building electrical installation, lightning protection, distribution cabinet"
-      },
-      {
-        "proj": "B2505 BB1 flue-gas filter maintenance - installation",
-        "fel": "Maintenance of the electric motors belonging to the utility plant"
-      },
-      {
-        "proj": "B2531-11 ADSEP resin-loading system - design",
-        "fel": "Design of the integration of the pressure transmitters connected to the resin-loading system of the sugar plant, in an ATEX area"
-      },
-      {
-        "proj": "B2531-11 ADSEP resin-loading system - installation",
-        "fel": "Installation of the integration of the pressure transmitters connected to the resin-loading system of the sugar plant, in an ATEX area"
-      },
-      {
-        "proj": "VBF, VV, RB inspections",
-        "fel": "Complete Electrical Safety Inspection, lightning-protection inspection and explosion-proof equipment inspection of the operational areas"
-      },
-      {
-        "proj": "B2531-13 KDX B2820 tank level switch - installation",
-        "fel": "Design of the integration of the level switch connected to the production equipment of the sugar plant, in an ATEX area"
-      },
-      {
-        "proj": "B2531-12 P0811 sump level switch - installation",
-        "fel": "Installation of the integration of the level switch connected to the production equipment of the sugar plant, in an ATEX area"
-      },
-      {
-        "proj": "Overhaul of WWTP - phase II - Installation of the new sludge dewatering building - installation",
-        "fel": "Electrical installation for the new operational area – building electrical installation, lightning protection, distribution cabinet"
-      },
-      {
-        "proj": "Construction of the cooling-tower installation network",
-        "fel": "Design and installation of the electrical installation network of the distillery cooling tower"
-      },
-      {
-        "proj": "H0015 explosion-relief panel electrical installation",
-        "fel": "Control-system design for the replacement of the explosion-relief panels of the bucket elevators in an ATEX area; safety inspection of the entire system with regard to VBF and ATEX"
-      },
-      {
-        "proj": "B2408 - H3012 bucket elevator",
-        "fel": "Control-system design for the replacement of the explosion-relief panels of the bucket elevators in an ATEX area; safety inspection of the entire system with regard to VBF and ATEX"
-      },
-      {
-        "proj": "B2408 - H3011 bucket elevator installation",
-        "fel": "Control-system design for the replacement of the explosion-relief panels of the bucket elevators in an ATEX area; safety inspection of the entire system with regard to VBF and ATEX"
-      },
-      {
-        "proj": "BK088 Bio1 concentrator – temperature-sensor installation",
-        "fel": "Integration of the new temperature sensor of the alcohol refining plant into the existing system - design and installation in an ATEX area"
-      },
-      {
-        "proj": "B2530-26 BIO2 mass-flow meter installation - design",
-        "fel": "Integration of the new mass-flow meter of the alcohol refining plant into the existing system - design in an ATEX area"
-      },
-      {
-        "proj": "B2530-24 BIO2 cooling-water valve automation - design",
-        "fel": "Integration of the new mass-flow meter of the alcohol refining plant into the existing system - design in an ATEX area"
-      },
-      {
-        "proj": "B2508 BIO1 CO2 scrubber - design",
-        "fel": "Integration of the temperature, pressure and level sensors associated with the replacement of the existing tank of the fermentation plant into the existing system - design and installation"
-      },
-      {
-        "proj": "B2502-21 Bio1 flash steam",
-        "fel": "Integration of the new flow meter of the sugar refining plant into the existing system - design and installation in an ATEX area"
-      },
-      {
-        "proj": "B2320 conveyor-belt jam detectors - design",
-        "fel": "Integration of the jam detectors of the corn conveyor belt into the existing system - design and installation in an ATEX area"
-      },
-      {
-        "proj": "VBF, VV, RB inspections",
-        "fel": "Complete Electrical Safety Inspection, lightning-protection inspection and explosion-proof equipment inspection of the operational areas"
-      },
-      {
-        "fel": "Maintenance work in an area of continuous production, in an operational environment"
-      },
-      {
-        "proj": "Installation of pipe heat tracing",
-        "fel": "Design and installation of pipe heat tracing for the existing industrial pipe network, in an ATEX area"
-      },
-      {
-        "proj": "Reconstruction of the 22/0,4kV substation",
-        "fel": "Transformer replacement; design, manufacturing and replacement of the 22-mezős 0,4kV distribution board"
-      },
-      {
-        "proj": "Power supply of the separated-waste yard",
-        "fel": "Design and installation of the building electrical network of the separated-waste yard associated with the plant"
-      },
-      {
-        "proj": "Overhaul of cooling towers - Replacement of the syrup cooling towers",
-        "fel": "Dismantling work associated with the electrical system of the existing cooling tower, construction of the electrical network of the new cooling tower, manufacturing, installation and commissioning of the distribution cabinet"
-      },
-      {
-        "proj": "Development of Szeged urban public transport",
-        "fel": "Project management, participation in commissioning."
-      },
-      {
-        "proj": "Multiple projects",
-        "fel": "Hardware and software development and manufacturing of the railway point-heating system."
-      },
-      {
-        "proj": "Pusztaszabolcs - Pécs railway line",
-        "fel": "Maintenance and repair of the Siemens Vicos P500 telemechanics system"
-      },
-      {
-        "proj": "Construction of the Kecskemét factory",
-        "fel": "Development and commissioning of building-automation software based on Siemens S7-300 PLC."
-      },
-      {
-        "fel": "Design and installation of the medium-voltage BHTR"
-      },
-      {
-        "fel": "Development of production automation based on Omron PLC, maintenance."
-      },
-      {
-        "proj": "Factory expansion",
-        "fel": "Development and commissioning of building-automation and conveyor-belt control software based on Siemens S7-300 PLC."
-      },
-      {
-        "proj": "Refurbishment of trams 1 and 3",
-        "fel": "Commissioning of the traction rectifier substations and protection and control systems; development, manufacturing and commissioning of the remote-control system"
-      },
-      {
-        "fel": "Development and manufacturing of the 600VDC voltage monitor"
-      },
-      {
-        "proj": "Dél-Balaton railway line",
-        "fel": "Maintenance and repair of the Siemens Vicos P500 telemechanics system"
-      },
-      {
-        "proj": "Budai fonódó trams",
-        "fel": "Commissioning of the traction rectifier substations and protection and control systems; development, manufacturing and commissioning of the remote-control system"
-      },
-      {
-        "fel": "Development and commissioning of the mechanical automation software for the aluminium-grinding booths based on Siemens S7-300 PLC."
-      },
-      {
-        "proj": "In-house development",
-        "fel": "Development and manufacturing of the 24V surge arrester"
-      },
-      {
-        "proj": "In-house development",
-        "fel": "Development and manufacturing of the Regor Lua-based PLC and SCADA system"
-      },
-      {
-        "proj": "Refurbishment of the Szántód-Kőröshegy-Balatonszentgyörgy railway line section",
-        "fel": "Development, manufacturing and commissioning of the HETA overhead-line remote-control system"
-      },
-      {
-        "proj": "Refurbishment of the Rákosrendező-Esztergom railway line section",
-        "fel": "Development, manufacturing and commissioning of the HETA overhead-line remote-control system"
-      },
-      {
-        "proj": "Extension of tram 1 to Etele tér",
-        "fel": "Commissioning of the traction rectifier substations and protection and control systems; development, manufacturing and commissioning of the remote-control system"
-      },
-      {
-        "proj": "Extension of tram 1 to Etele tér",
-        "fel": "Design, development and commissioning of the SIL2 safety control for the Etele tér terminus"
-      },
-      {
-        "proj": "Refurbishment of the BKV M3 metro",
-        "fel": "Commissioning of the traction rectifier substations and protection and control systems; development, manufacturing and commissioning of the remote-control system"
-      },
-      {
-        "proj": "Refurbishment of the Dombóvár-Pusztaszabolcs line section",
-        "fel": "Development, manufacturing and commissioning of the point-heating and area-lighting remote-control system and the HETA overhead-line remote-control system"
-      },
-      {
-        "fel": "Keleti pályaudvar – development, manufacturing and commissioning of the HETA overhead-line remote-control system"
-      },
-      {
-        "fel": "H6/H7 HÉV refurbishment – design of the power supply and protection and control systems"
-      },
-      {
-        "fel": "H5 HÉV refurbishment – design of the power supply and protection and control systems"
-      },
-      {
-        "fel": "BER08 Design, assembly, cabling, software and commissioning of building-services (MEP) automation for cleanrooms"
-      }
-    ]
+    "ctaButton": "Let's talk about your project!"
   },
   "forms": {
     "nameReq": "Please enter your name.",
-    "nameShort": "The name is too short, at least 2 characters.",
+    "nameShort": "The name is too short (minimum 2 characters).",
     "emailReq": "Please enter your email address.",
-    "emailInvalid": "Invalid email address, please check the format (e.g. john@company.com).",
+    "emailInvalid": "Invalid email address. Please check the format (e.g. john@company.com).",
     "phoneInvalid": "The phone number is invalid for the selected country.",
-    "fileTooBig": "Some files are too large, max. 10 MB per file.",
+    "fileTooBig": "Some files are too large (max. 10 MB per file).",
     "fixErrors": "Please correct the fields marked in red.",
     "captcha": "Please confirm that you are not a robot.",
+    "sending": "Sending…",
+    "sendError": "We could not send your message right now. Please try again or write to info@debaru.hu.",
+    "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+    "captchaFailed": "Verification failed. Please try again.",
+    "fileType": "This file type is not allowed, or the file is corrupted.",
     "remove": "Remove",
     "honeypot": "Do not fill in this field",
     "namePlaceholder": "John Smith",
     "phonePlaceholder": "30 123 4567",
-    "gdprLink": "privacy policy",
+    "gdprLink": "Privacy Policy",
     "nameLabel": "Name *",
     "emailLabel": "Email *",
     "phoneLabel": "Phone",
-    "gdprReq": "Accepting the privacy policy is required.",
+    "gdprReq": "You must accept the Privacy Policy.",
     "optional": " · optional",
     "clear": "Not specified",
     "selectPlaceholder": "Select…"
@@ -902,12 +472,12 @@
   "contact": {
     "head": {
       "crumb": "Contact",
-      "placeholder": "Photo, office / site",
+      "placeholder": "Photo: office / site",
       "title": [
         "Let's talk about your",
         "project!"
       ],
-      "lede": "Briefly describe the task, and our engineers will get back to you within 3 working days with an initial professional assessment. The consultation is free of charge."
+      "lede": "Briefly describe your project and our engineers will get back to you within 3 working days with an initial technical assessment. The consultation is free of charge."
     },
     "areas": [
       "Industrial automation",
@@ -919,7 +489,7 @@
       "Other / not sure yet"
     ],
     "timelines": [
-      "Urgent (< 1 mo)",
+      "Urgent (< 1 month)",
       "1–3 months",
       "3–6 months",
       "Flexible"
@@ -928,14 +498,14 @@
     "cegLabel": "Company",
     "cegPlaceholder": "Company name",
     "emailPlaceholder": "john@company.com",
-    "areaLabel": "Area",
-    "areaPlaceholder": "Select an area…",
+    "areaLabel": "Field",
+    "areaPlaceholder": "Select a field…",
     "timelineLabel": "Timeframe",
     "timelinePlaceholder": "Select a timeframe…",
     "otherLabel": "How can we help? · optional",
-    "otherPlaceholder": "Briefly, what kind of task is it…",
+    "otherPlaceholder": "In a few words, what do you need…",
     "messageLabel": "Message *",
-    "messagePlaceholder": "A few sentences about the task, the location and the planned schedule…",
+    "messagePlaceholder": "A few sentences about the project, the location and the planned schedule…",
     "attachLabel": "Attachment",
     "attachOpt": " · drawing, PDF, image, max. 10 MB",
     "dropzoneStrong": "Drag your files here",
@@ -945,13 +515,15 @@
     "gdpr2": ". *",
     "submit": "Send message",
     "cards": {
-      "location": "Site",
-      "phone": "Phone & email"
+      "location": "Location",
+      "phone": "Phone & email",
+      "gateNote": "Prielle Kornélia u. 12, barrier gate",
+      "gateLabel": "Vehicle entrance"
     },
     "mapTitle": "Debaru Kft., Budafoki út 97., Budapest",
     "errors": {
-      "messageReq": "Please briefly describe the task.",
-      "messageMax": "The message can be at most {n} characters."
+      "messageReq": "Please give a brief description of your project.",
+      "messageMax": "The message must not exceed {n} characters."
     },
     "toasts": {
       "success": "Thank you! We have received your message and will be in touch soon."
@@ -961,42 +533,43 @@
     "head": {
       "crumb": "Careers",
       "title": [
-        "Build the critical",
-        "infrastructure with us!"
+        "Help us build",
+        "critical infrastructure!"
       ],
-      "lede": "We're a team of electrical engineers, automation specialists and fitters who build the systems that keep cities, plants and utilities running. If you're looking for hands-on work too, this is your place.",
-      "placeholder": "Careers, engineering team / on-site work"
+      "lede": "We're a team of electrical engineers, automation specialists and fitters who build the systems that keep cities, plants and utilities running. If you're looking for work with tangible results, this is the place for you.",
+      "placeholder": "Careers: engineering team / on-site work"
     },
     "intro": {
       "eyebrow": "Why Debaru",
-      "title": "We don't develop office software, we build real systems.",
+      "title": "We don't write office software. We build real systems.",
       "paragraphs": [
-        "Here the result of your work is tangible: a refurbished tram terminus, a production line that starts up flawlessly, a data centre running without interruption. From the drawing board to commissioning, you follow projects all the way through and watch them come to life.",
+        "Here the result of your work is tangible: a refurbished tram terminus, a production line that starts up flawlessly, a precisely controlled cleanroom. From the drawing board to commissioning, you follow projects all the way through and watch them come to life.",
         "We're a small-to-medium but strong engineering team where no one gets lost in the hierarchy. There's someone to learn from, there's responsibility, and there's room to grow, from junior fitter to senior project manager."
       ]
     },
     "cultureStats": [
       {
-        "label": "engineers and technicians"
+        "label": "team members"
       },
       {
         "label": "years in the field"
       },
       {
-        "label": "countries with active projects"
+        "text": "Hungary & abroad",
+        "label": "active projects"
       },
       {
-        "label": "on-call team"
+        "label": "projects delivered"
       }
     ],
     "benefits": [
       {
         "title": "Real professional growth",
-        "desc": "From low voltage to SCADA, from design to on-site commissioning, here you get to know the full spectrum, not just one narrow niche task."
+        "desc": "From low voltage to SCADA, from design to on-site commissioning: here you get to know the whole picture, not just one narrow niche."
       },
       {
         "title": "Tangible projects",
-        "desc": "Urban transport, energy, industrial plants, data centres. You work on systems that people use day in, day out."
+        "desc": "Urban transport, energy, industrial plants, cleanrooms. You work on systems that people use day in, day out."
       },
       {
         "title": "Continuous training",
@@ -1004,15 +577,15 @@
       },
       {
         "title": "A strong engineering team",
-        "desc": "A 15-strong, experienced team where sharing knowledge is the norm. Mentoring for entry-level colleagues, professional challenge for the experienced."
+        "desc": "A 15-strong, experienced team where sharing knowledge is the norm. Mentoring for newcomers, professional challenges for experienced colleagues."
       },
       {
         "title": "A solid foundation",
-        "desc": "15+ years, domestic and international references, predictable operations. No startup rollercoaster, a company built on solid ground."
+        "desc": "In business since 2008, with references in Hungary and abroad and predictable operations. No start-up rollercoaster: a company built on solid foundations."
       },
       {
         "title": "Flexibility & fairness",
-        "desc": "A hybrid work arrangement where the role allows, fair settlement of overtime and call-outs, quality tools and protective equipment."
+        "desc": "Hybrid working where the role allows, fair pay for overtime and site travel, quality tools and protective equipment."
       }
     ],
     "values": [
@@ -1022,7 +595,7 @@
       },
       {
         "title": "Precision",
-        "desc": "A well-organised design and a clean cabinet pay off for years to come. We're proud of what we deliver."
+        "desc": "A well-organised design and a tidy cabinet pay off for years to come. We're proud of what we deliver."
       },
       {
         "title": "Responsibility",
@@ -1030,25 +603,25 @@
       },
       {
         "title": "Teamwork",
-        "desc": "Designer, fitter and operator carry a project to success together. A good idea can come from anywhere."
+        "desc": "Designers, fitters and operators make a project a success together. A good idea can come from anywhere."
       }
     ],
     "hiringSteps": [
       {
         "title": "Apply",
-        "desc": "Send us your CV (and any reference work you have), a few sentences about what interests you is enough."
+        "desc": "Send us your CV (and examples of your work, if you have any). A few sentences about what interests you are enough."
       },
       {
-        "title": "Professional interview",
-        "desc": "An informal conversation with your future team lead: experience, expectations, the specific tasks."
+        "title": "Technical interview",
+        "desc": "An informal chat with your future team leader about your experience, expectations and the specific tasks."
       },
       {
-        "title": "A practical picture",
-        "desc": "Depending on the role, a short technical task or a workshop/site walk-through, so both sides see the reality."
+        "title": "See it in practice",
+        "desc": "Depending on the role, a short technical task or a visit to the workshop or a site, so both sides can see what the job is really like."
       },
       {
         "title": "Offer",
-        "desc": "A concrete offer with clear terms. Once you decide, we arrange your onboarding."
+        "desc": "A concrete offer with clear terms. Once you've decided, we'll plan your onboarding together."
       }
     ],
     "departments": {
@@ -1061,7 +634,7 @@
     },
     "benefitsEyebrow": "What we offer",
     "benefitsHeading": "Why work with us?",
-    "cultureHeroPlaceholder": "Team photo, engineers / on-site work",
+    "cultureHeroPlaceholder": "Team photo: engineers / on-site work",
     "bandEyebrow": "One team, one goal",
     "bandHeading": [
       "We build tomorrow's",
@@ -1075,9 +648,9 @@
     "valuesHeading": "The way we work",
     "processEyebrow": "The application process",
     "processHeading": "Four steps, no fuss",
-    "ctaTitle": "Didn't find your role?",
-    "ctaText": "Send us your CV, and if a role that fits you comes up, we'll get in touch!",
-    "applySubject": "Application, Debaru careers",
+    "ctaTitle": "Can't find the right role?",
+    "ctaText": "Send us your CV and we'll get in touch when a suitable role comes up!",
+    "applySubject": "Application: Debaru careers",
     "ctaButton": "Send my CV",
     "detail": {
       "docTitleSuffix": "Careers",
@@ -1086,477 +659,62 @@
       "overviewHeading": "Overview",
       "respEyebrow": "Key responsibilities",
       "reqEyebrow": "What we expect",
-      "niceEyebrow": "A plus",
+      "niceEyebrow": "Nice to have",
       "factsHeading": "Position details",
       "applyBtn": "Apply",
-      "applyNote": "We look forward to your CV by email.",
+      "applyNote": "We look forward to receiving your CV by email.",
       "offerEyebrow": "What we offer",
       "offerHeading": "Why join us?",
       "ctaTitle": "Interested in the role?",
-      "ctaText": "Send us your CV, a few sentences about what motivates you is enough.",
+      "ctaText": "Send us your CV. A few sentences about what motivates you are enough.",
       "ctaButton": "Apply for this position",
       "moreEyebrow": "More positions",
-      "allBtn": "All positions"
+      "allBtn": "All positions",
+      "facts": {
+        "dept": "Area",
+        "location": "Location",
+        "type": "Working hours",
+        "arrangement": "Work arrangement",
+        "language": "Language",
+        "experience": "Experience"
+      },
+      "closedEyebrow": "Closed position",
+      "closedTitle": "This position is no longer available",
+      "closedText": "The listing has closed or the position has been filled. Take a look at our other open positions, or send us your CV and we will get in touch when a suitable role opens up.",
+      "closedBtn": "Open positions"
     },
     "apply": {
       "docTitlePrefix": "Application",
       "trailLabel": "Careers",
       "trailApply": "Application",
       "title": "Application",
-      "lede": "{title}, fill in the form and apply in just a few minutes.",
-      "forLabel": "Applying for this position",
+      "lede": "{title}: fill in the form and apply in just a few minutes.",
+      "forLabel": "Applying for",
       "nameLabel": "Name *",
       "emailLabel": "Email *",
       "emailPlaceholder": "john@example.com",
       "phoneLabel": "Phone",
       "linkedinLabel": "LinkedIn / portfolio · optional",
       "linkedinPlaceholder": "https://linkedin.com/in/…",
-      "cvLabel": "CV / résumé *",
+      "cvLabel": "CV *",
       "coverLabel": "Cover letter *",
-      "fileOpt": " · PDF/DOC",
-      "fileHint": "PDF · DOC · DOCX",
-      "dropzoneStrong": "Drop here",
+      "fileOpt": " · PDF/DOCX",
+      "fileHint": "PDF · DOCX",
+      "dropzoneStrong": "Drag here",
       "dropzoneRest": " or browse",
       "gdpr1": "I have read and accept the ",
       "gdpr2": ", and consent to the assessment of my application. *",
       "submit": "Submit application",
       "sidebarHeading": "About the role",
-      "backBtn": "Full job posting",
+      "backBtn": "Full job advert",
       "errors": {
-        "cvReq": "Please attach your CV (PDF or DOC).",
-        "coverReq": "Please attach your cover letter (PDF or DOC).",
+        "cvReq": "Please attach your CV (PDF or DOCX).",
+        "coverReq": "Please attach your cover letter (PDF or DOCX).",
         "linkedinInvalid": "Please enter a full link (https://…).",
-        "gdprReq": "Accepting the Privacy Policy is required."
+        "gdprReq": "You must accept the Privacy Policy."
       },
       "toasts": {
         "success": "Thank you for your application! We'll be in touch soon."
-      }
-    },
-    "jobs": {
-      "villamos-tervezomernok": {
-        "title": "Electrical Design Engineer",
-        "department": "Design",
-        "location": "Budapest",
-        "type": "Full-time",
-        "arrangement": "Hybrid",
-        "level": "Mid-level / Senior",
-        "placeholder": "Design engineer, EPLAN / electrical drawings",
-        "summary": "Electrical design of low-voltage distribution and control systems in EPLAN, from concept to manufacturing documentation.",
-        "overview": [
-          "Our design team is the heart of every project: this is where the plans for control cabinets, distribution boards and control systems are created, on which the workshop builds and the on-site team executes. You accompany the work all the way from the initial idea to the finished, production-ready documentation.",
-          "We work across many industries (transport, energy, manufacturing, data centres), so varied, technically demanding tasks await you, with real responsibility."
-        ],
-        "responsibilities": [
-          "Electrical design of low-voltage distribution boards and control cabinets in EPLAN Electric P8",
-          "Preparing circuit diagrams, layout drawings, terminal-block and cable lists",
-          "Device selection, sizing and compliance with the relevant standards (IEC 61439, MSZ HD 60364)",
-          "Collaborating with manufacturing and the on-site team to ensure buildability",
-          "Maintaining documentation and managing revisions throughout the project lifecycle"
-        ],
-        "requirements": [
-          "Electrical engineering degree (BSc/MSc) or equivalent professional experience",
-          "At least 2–3 years of electrical design experience",
-          "Confident command of EPLAN Electric P8",
-          "Knowledge of low-voltage distribution and the relevant standards",
-          "Independent, precise way of working and good collaboration skills"
-        ],
-        "niceToHave": [
-          "Basic PLC/automation knowledge (Siemens, Schneider)",
-          "Experience in transport or energy projects",
-          "English or German language skills"
-        ],
-        "offer": [
-          "Varied, technically demanding projects with real responsibility",
-          "EPLAN and manufacturer training, certifications",
-          "Hybrid work arrangement, modern tools",
-          "A stable, predictable environment and a strong engineering team"
-        ],
-        "facts": [
-          {
-            "label": "Area",
-            "value": "Design"
-          },
-          {
-            "label": "Location",
-            "value": "Budapest"
-          },
-          {
-            "label": "Working hours",
-            "value": "Full-time"
-          },
-          {
-            "label": "Work arrangement",
-            "value": "Hybrid"
-          },
-          {
-            "label": "Experience",
-            "value": "2+ years"
-          }
-        ]
-      },
-      "plc-scada-mernok": {
-        "title": "PLC / SCADA Automation Engineer",
-        "department": "Automation",
-        "location": "Budapest + on-site",
-        "type": "Full-time",
-        "arrangement": "On-site / Hybrid",
-        "level": "Mid-level",
-        "placeholder": "Automation engineer, PLC / SCADA / HMI",
-        "summary": "Programming, commissioning and integration of PLC and SCADA systems on production lines and utility infrastructure.",
-        "overview": [
-          "In the automation team you build the \"brains\" of the systems: you write the PLC program, develop the HMI/SCADA interface and then bring the equipment to life on site. You see the task through from the drawing board to commissioning.",
-          "Thanks to your work, production lines, pumping stations and substations start up and run reliably, with tangible, immediately visible results."
-        ],
-        "responsibilities": [
-          "PLC programming (Siemens TIA Portal, Schneider, B&R)",
-          "Developing and integrating HMI and SCADA interfaces",
-          "On-site commissioning, wiring checks, live start-up",
-          "Expanding existing systems, troubleshooting and optimisation",
-          "Documentation and training for the client's operators"
-        ],
-        "requirements": [
-          "Degree in electrical engineering / mechatronics or strong professional experience",
-          "At least 2 years of PLC programming experience (preferably Siemens TIA)",
-          "Knowledge of SCADA/HMI systems",
-          "Openness to on-site work and occasional travel",
-          "Category B driving licence"
-        ],
-        "niceToHave": [
-          "Drive technology (VFDs) experience",
-          "Knowledge of industrial networks (Profinet, Modbus, OPC UA)",
-          "English or German language skills"
-        ],
-        "offer": [
-          "Complete projects from concept to go-live",
-          "Manufacturer training (Siemens, Schneider, B&R)",
-          "Fair reimbursement for site travel, quality tools",
-          "Varied industries, continuous professional challenge"
-        ],
-        "facts": [
-          {
-            "label": "Area",
-            "value": "Automation"
-          },
-          {
-            "label": "Location",
-            "value": "Budapest + on-site"
-          },
-          {
-            "label": "Working hours",
-            "value": "Full-time"
-          },
-          {
-            "label": "Work arrangement",
-            "value": "On-site / Hybrid"
-          },
-          {
-            "label": "Experience",
-            "value": "2+ years"
-          }
-        ]
-      },
-      "kapcsoloszekreny-szerelo": {
-        "title": "Control-Cabinet Assembler",
-        "department": "Manufacturing",
-        "location": "Budapest (workshop)",
-        "type": "Full-time",
-        "arrangement": "On-site",
-        "level": "Entry-level welcome",
-        "placeholder": "Cabinet assembler, workshop / cabling",
-        "summary": "Assembly of custom control and distribution cabinets in our own workshop, based on drawings, with precise workmanship.",
-        "overview": [
-          "Our workshop is where the cabinets are built that later work at the heart of plants and utilities. You build them from the designer's drawings: mounting devices, cabling, wiring, checking.",
-          "If you like tidy, precise manual work and it matters to you that what you make is impressive and durable, this is the place for you. We are also happy to train entry-level candidates."
-        ],
-        "responsibilities": [
-          "Assembling control and distribution cabinets based on circuit diagrams",
-          "Mounting devices, installing terminal blocks and cable ducts",
-          "Wiring, connection, labelling and precise finishing of the work",
-          "Visual inspection and basic electrical checks before dispatch",
-          "Maintaining order and quality standards in the workshop"
-        ],
-        "requirements": [
-          "Electrician / power-current vocational qualification",
-          "Ability to read circuit diagrams",
-          "Precise, high-quality manual work",
-          "Reliability and team spirit"
-        ],
-        "niceToHave": [
-          "Cabinet-assembly experience",
-          "Knowledge of low-voltage devices (circuit breakers, relays)"
-        ],
-        "offer": [
-          "A clean, well-equipped workshop and quality tools",
-          "Training and professional development, also for entry-level candidates",
-          "A predictable work schedule, primarily workshop work",
-          "A long-term, stable job opportunity"
-        ],
-        "facts": [
-          {
-            "label": "Area",
-            "value": "Manufacturing"
-          },
-          {
-            "label": "Location",
-            "value": "Budapest (workshop)"
-          },
-          {
-            "label": "Working hours",
-            "value": "Full-time"
-          },
-          {
-            "label": "Work arrangement",
-            "value": "On-site"
-          },
-          {
-            "label": "Experience",
-            "value": "Entry-level welcome"
-          }
-        ]
-      },
-      "villamos-projektvezeto": {
-        "title": "Electrical Construction Project Manager",
-        "department": "Installation",
-        "location": "Budapest + nationwide",
-        "type": "Full-time",
-        "arrangement": "On-site",
-        "level": "Senior",
-        "placeholder": "Project manager, on-site electrical installation",
-        "summary": "Responsible management of electrical construction projects from contract to handover, keeping schedule, cost, quality and safety under control.",
-        "overview": [
-          "As project manager you are the conductor of the installation: you bring together the designer, the workshop, the on-site team and the subcontractors so that the project is delivered on time, within budget and in flawless quality.",
-          "Our large-scale, professionally demanding projects give you real decision-making responsibility and visibility. Your good work will have a direct, measurable impact."
-        ],
-        "responsibilities": [
-          "End-to-end management of electrical construction projects (schedule, cost, quality)",
-          "Preparing resource and schedule plans, coordinating the on-site teams",
-          "Liaising with the client, designer and subcontractors",
-          "Enforcing occupational-safety and quality regulations on site",
-          "Overseeing progress, billing and documentation"
-        ],
-        "requirements": [
-          "Electrical engineering degree",
-          "At least 4–5 years of electrical construction experience, including managerial experience",
-          "Knowledge of construction processes, standards and occupational safety",
-          "Decisive, with strong organisational and communication skills",
-          "Category B driving licence"
-        ],
-        "niceToHave": [
-          "Responsible technical manager (FMV) qualification",
-          "Experience in transport or energy projects",
-          "English or German language skills"
-        ],
-        "offer": [
-          "Large, reference-worthy projects with real responsibility",
-          "Competitive compensation and a company car/equipment",
-          "A strong support team (design, manufacturing, operations)",
-          "A long-term, predictable collaboration"
-        ],
-        "facts": [
-          {
-            "label": "Area",
-            "value": "Installation"
-          },
-          {
-            "label": "Location",
-            "value": "Budapest + nationwide"
-          },
-          {
-            "label": "Working hours",
-            "value": "Full-time"
-          },
-          {
-            "label": "Work arrangement",
-            "value": "On-site"
-          },
-          {
-            "label": "Experience",
-            "value": "4+ years"
-          }
-        ]
-      },
-      "helyszini-villanyszerelo": {
-        "title": "Site Electrician",
-        "department": "Installation",
-        "location": "Nationwide",
-        "type": "Full-time",
-        "arrangement": "On-site",
-        "level": "Experienced",
-        "placeholder": "Electrician, on-site installation",
-        "summary": "On-site assembly and commissioning of electrical systems on industrial and transport projects, in an experienced team.",
-        "overview": [
-          "The on-site team carries out what the designer envisioned and the workshop built: cabling, wiring, assembly and then the go-live. You work at varied locations, with real, visible results.",
-          "We are a valued team of skilled workers, with quality tools and fair conditions. Your expertise really counts here."
-        ],
-        "responsibilities": [
-          "On-site assembly and cabling of low- and medium-voltage systems",
-          "Installing and wiring cabinets and distribution boards based on drawings",
-          "Measurements, inspections and support in commissioning",
-          "Complying with occupational-safety regulations on site",
-          "Collaborating with the project manager and the engineering team"
-        ],
-        "requirements": [
-          "Electrician / power-current vocational qualification",
-          "At least 2–3 years of on-site assembly experience",
-          "Confident reading of circuit and layout drawings",
-          "Openness to travel (nationwide projects)",
-          "Category B driving licence"
-        ],
-        "niceToHave": [
-          "Low-voltage inspector (ÉV) qualification",
-          "Medium-voltage or transport experience"
-        ],
-        "offer": [
-          "Quality tools, protective equipment, company accommodation/site travel with fair reimbursement",
-          "Varied, interesting locations and projects",
-          "A valued team of skilled workers, a stable environment",
-          "Professional training and support in obtaining qualifications"
-        ],
-        "facts": [
-          {
-            "label": "Area",
-            "value": "Installation"
-          },
-          {
-            "label": "Location",
-            "value": "Nationwide"
-          },
-          {
-            "label": "Working hours",
-            "value": "Full-time"
-          },
-          {
-            "label": "Work arrangement",
-            "value": "On-site"
-          },
-          {
-            "label": "Experience",
-            "value": "2+ years"
-          }
-        ]
-      },
-      "kulfoldi-villamos-szerelo": {
-        "title": "Electrical Fitter, International Projects (DE/HU)",
-        "department": "Installation",
-        "location": "Germany + Hungary",
-        "type": "Full-time",
-        "arrangement": "On-site · posting abroad",
-        "level": "Experienced",
-        "placeholder": "International electrical installation, on-site work",
-        "summary": "On-site assembly of electrical systems on domestic and German projects, with a premium allowance for working abroad.",
-        "overview": [
-          "Our international projects keep growing: alongside our domestic work, we also operate in Germany, where there is strong demand for the expertise of the Hungarian team. In this role you take part alternately in domestic and international projects, on a posting basis.",
-          "Working abroad receives special recognition: in addition to the premium allowance, we also provide accommodation and travel, so you only need to focus on the job itself."
-        ],
-        "responsibilities": [
-          "On-site assembly and cabling of low- and medium-voltage systems at domestic and German locations",
-          "Installing and wiring cabinets and distribution boards based on drawings",
-          "Measurements, inspections and support in commissioning",
-          "Complying with occupational-safety regulations under both Hungarian and German rules",
-          "Collaborating with the local and the Hungarian team"
-        ],
-        "requirements": [
-          "Electrician / power-current vocational qualification",
-          "At least 3 years of on-site assembly experience",
-          "Conversational German OR English (required for working abroad)",
-          "Willingness to undertake regular postings abroad",
-          "Category B driving licence"
-        ],
-        "niceToHave": [
-          "Medium-voltage or industrial experience",
-          "Previous experience working abroad",
-          "Strong German language skills"
-        ],
-        "offer": [
-          "A premium allowance for working abroad (posting allowance on top of the domestic salary)",
-          "Provided accommodation and travel for projects abroad",
-          "A mix of domestic and international projects, varied tasks",
-          "A stable environment, quality tools and protective equipment"
-        ],
-        "facts": [
-          {
-            "label": "Area",
-            "value": "Installation"
-          },
-          {
-            "label": "Location",
-            "value": "Germany + Hungary"
-          },
-          {
-            "label": "Working hours",
-            "value": "Full-time"
-          },
-          {
-            "label": "Work arrangement",
-            "value": "On-site · posting abroad"
-          },
-          {
-            "label": "Language",
-            "value": "German or English (conversational)"
-          },
-          {
-            "label": "Experience",
-            "value": "3+ years"
-          }
-        ]
-      },
-      "mernok-gyakornok": {
-        "title": "Engineering Intern (Electrical)",
-        "department": "Internship",
-        "location": "Budapest",
-        "type": "Part-time",
-        "arrangement": "Hybrid",
-        "level": "Intern",
-        "placeholder": "Intern, electrical engineering student",
-        "summary": "As an electrical engineering student you get involved in real projects in design and automation, with the support of a mentor.",
-        "overview": [
-          "No coffee-making and photocopying: you get involved in real projects, alongside experienced engineers. You gain insight into design, automation and installation, and by the end you'll really know something.",
-          "A flexible schedule tailored to your studies, and a realistic chance of joining after graduation, many of our colleagues started this way."
-        ],
-        "responsibilities": [
-          "Assisting with electrical design tasks (EPLAN) alongside a mentor",
-          "Helping to prepare documentation, lists and measurement reports",
-          "Getting involved in automation / commissioning tasks",
-          "Learning from the process of real projects"
-        ],
-        "requirements": [
-          "Active student status in electrical engineering / mechatronics",
-          "Basic knowledge of electrical engineering",
-          "Interest in design or automation",
-          "Availability of 20–30 hours per week"
-        ],
-        "niceToHave": [
-          "Basic EPLAN or PLC knowledge",
-          "Your own, academic or hobby project"
-        ],
-        "offer": [
-          "Real projects and an experienced mentor",
-          "A flexible schedule tailored to your studies",
-          "A realistic chance of joining after graduation",
-          "Insight into the entire engineering process"
-        ],
-        "facts": [
-          {
-            "label": "Area",
-            "value": "Internship"
-          },
-          {
-            "label": "Location",
-            "value": "Budapest"
-          },
-          {
-            "label": "Working hours",
-            "value": "Part-time (20–30 h/week)"
-          },
-          {
-            "label": "Work arrangement",
-            "value": "Hybrid"
-          },
-          {
-            "label": "Experience",
-            "value": "Not required"
-          }
-        ]
       }
     }
   },
@@ -1584,20 +742,20 @@
         "headPlaceholder": "Privacy Policy",
         "title": "Privacy Policy",
         "updated": "Effective: 19 July 2026",
-        "intro": "This policy provides information on the processing of personal data by Debaru Kft. on the website and during contact, in accordance with Regulation (EU) 2016/679 (GDPR) and the applicable Hungarian legislation.",
+        "intro": "This Privacy Policy explains how Debaru Fejlesztési és Kivitelezési Kft. processes personal data on the website and in the course of contact with us, in accordance with Regulation (EU) 2016/679 (General Data Protection Regulation, GDPR) and applicable Hungarian law.",
         "sections": [
           {
             "id": "adatkezelo",
-            "title": "The data controller",
+            "title": "Controller",
             "body": [
               {
-                "p": "The controller of the personal data:"
+                "p": "The controller of your personal data is:"
               },
               {
                 "rows": [
                   {
                     "label": "Company name",
-                    "value": "Debaru Kft."
+                    "value": "Debaru Fejlesztési és Kivitelezési Kft."
                   },
                   {
                     "label": "Registered office",
@@ -1619,7 +777,7 @@
           },
           {
             "id": "kezelt-adatok",
-            "title": "Scope of the data processed",
+            "title": "Personal data we process",
             "body": [
               {
                 "p": "When you fill in the contact form, we process the following data:"
@@ -1627,14 +785,14 @@
               {
                 "ul": [
                   "Name (required), to identify the enquiry and to address you.",
-                  "Email address (required), to respond.",
-                  "Company name (optional), to better understand the request.",
-                  "Phone number (optional), for quicker coordination.",
+                  "Email address (required), to reply to you.",
+                  "Company name (optional), to better understand your requirements.",
+                  "Phone number (optional), to make coordination quicker.",
                   "The message text and any attached files, to assess the task."
                 ]
               },
               {
-                "p": "In connection with the operation of the website, the system may also process technical data (e.g. IP address) in order to prevent abuse."
+                "p": "In connection with the operation of the website, the system may also process technical data (e.g. IP address) to prevent abuse."
               }
             ]
           },
@@ -1643,34 +801,57 @@
             "title": "Purpose and legal basis of the processing",
             "body": [
               {
-                "p": "The purpose of responding to the enquiry and of the professional consultation is to establish contact and to prepare a quotation."
+                "p": "The purpose of the processing is to respond to your enquiry and provide a technical consultation, in order to establish contact and prepare a quotation."
               },
               {
-                "p": "Legal basis: the data subject's consent (Article 6(1)(a) GDPR), given by submitting the form and accepting the privacy policy; in the case of an intention to conclude a contract, the taking of steps prior to entering into a contract (Article 6(1)(b) GDPR)."
+                "p": "Legal basis: the data subject's consent (Article 6(1)(a) GDPR), given by submitting the form and accepting this Privacy Policy; where a contract is intended, processing necessary to take steps prior to entering into a contract (Article 6(1)(b) GDPR)."
               },
               {
-                "p": "On the basis of the legitimate interest in preventing abuse (spam, automated submissions) (Article 6(1)(f) GDPR), we use CAPTCHA protection."
+                "p": "We use CAPTCHA protection on the basis of our legitimate interest in preventing abuse (spam, automated submissions) (Article 6(1)(f) GDPR)."
               }
             ]
           },
           {
             "id": "megorzes",
-            "title": "Retention period of the data",
+            "title": "Data retention period",
             "body": [
               {
-                "p": "We retain the data provided during contact for the purpose of responding to the enquiry or, if a cooperation is established, until its conclusion, and thereafter for the period required by legal obligations."
+                "p": "We retain the data you provide when contacting us for as long as necessary to respond to your enquiry or, if a business relationship is established, until it ends, and thereafter for the period required by our legal obligations."
               },
               {
-                "p": "If no cooperation results from the enquiry, we erase the data within 12 months at the latest, or upon withdrawal of consent."
+                "p": "If the enquiry does not lead to a business relationship, we erase the data within 12 months at the latest, or upon withdrawal of consent."
+              }
+            ]
+          },
+          {
+            "id": "allaspalyazat",
+            "title": "Job applications (CVs)",
+            "body": [
+              {
+                "p": "When you apply via the Careers page, we process the following data:"
+              },
+              {
+                "ul": [
+                  "Name and email address (required), to contact you.",
+                  "Phone number, LinkedIn or portfolio link (optional).",
+                  "Your CV and cover letter, including the data they contain.",
+                  "The position applied for."
+                ]
+              },
+              {
+                "p": "Purpose: assessing your application and selecting candidates. Legal basis: the data subject's consent (Article 6(1)(a) GDPR) and taking steps prior to entering into an employment contract (Article 6(1)(b) GDPR). Only staff involved in the selection process have access to the data."
+              },
+              {
+                "p": "Retention: until the selection process is closed. If no employment relationship is established, we erase the data within 12 months at the latest, or upon withdrawal of consent."
               }
             ]
           },
           {
             "id": "adatfeldolgozok",
-            "title": "Data processors and data transfers",
+            "title": "Processors and data transfers",
             "body": [
               {
-                "p": "For the processing of the data, we use the services of the following data processors:"
+                "p": "We use the services of the following processors to process the data:"
               },
               {
                 "rows": [
@@ -1679,13 +860,17 @@
                     "value": "Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, USA)"
                   },
                   {
+                    "label": "Email (receiving form submissions)",
+                    "value": "Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland), Google Workspace"
+                  },
+                  {
                     "label": "Bot protection (CAPTCHA)",
                     "value": "Cloudflare Turnstile"
                   }
                 ]
               },
               {
-                "p": "We do not transfer the data to third parties beyond the above data processors and legal obligations, and we do not use them for marketing purposes."
+                "p": "Apart from the processors listed above and where required by law, we do not disclose the data to third parties, and we do not use it for marketing purposes."
               }
             ]
           },
@@ -1697,7 +882,25 @@
                 "p": "The website uses cookies that are necessary for its operation. The CAPTCHA protection (Cloudflare Turnstile) may set a technical cookie / identifier to prevent abuse."
               },
               {
-                "p": "Cookies can be deleted or disabled at any time in the browser settings; however, this may limit the operation of certain functions."
+                "p": "You can delete or block cookies at any time in your browser settings; however, this may restrict certain features of the website."
+              }
+            ]
+          },
+          {
+            "id": "kulso-tartalmak",
+            "title": "Embedded videos and map",
+            "body": [
+              {
+                "p": "The website offers YouTube videos and Google Maps, provided by Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland). This content is only loaded if you click “Load video” or “Load map”, or “Accept all” on the cookie banner. Until then, no data is sent to Google."
+              },
+              {
+                "p": "When the content loads, Google receives your IP address, information about your browser and device, and which of our pages you are viewing; YouTube may set cookies or similar identifiers. We embed videos from youtube-nocookie.com in privacy-enhanced mode. Data may also be transferred to the United States (Google participates in the EU-US Data Privacy Framework)."
+              },
+              {
+                "p": "Legal basis: your consent (Article 6(1)(a) GDPR). You can withdraw your consent at any time with the button below; this does not affect the lawfulness of processing before the withdrawal. Google’s privacy policy: policies.google.com/privacy."
+              },
+              {
+                "consentReset": true
               }
             ]
           },
@@ -1710,13 +913,13 @@
               },
               {
                 "ul": [
-                  "Access to the processed data and information about the processing.",
-                  "Rectification, correction of inaccurate data.",
-                  "Erasure (\"the right to be forgotten\").",
-                  "Restriction of processing.",
-                  "Objection to the processing.",
-                  "Data portability.",
-                  "Withdrawal of consent at any time, free of charge (the withdrawal does not affect the lawfulness of the prior processing)."
+                  "Right of access to your personal data and to information about the processing.",
+                  "Right to rectification of inaccurate data.",
+                  "Right to erasure (‘right to be forgotten’).",
+                  "Right to restriction of processing.",
+                  "Right to object to processing.",
+                  "Right to data portability.",
+                  "Right to withdraw consent at any time, free of charge (withdrawal does not affect the lawfulness of processing carried out before the withdrawal)."
                 ]
               },
               {
@@ -1735,15 +938,15 @@
           },
           {
             "id": "jogorvoslat",
-            "title": "Legal remedy",
+            "title": "Legal remedies",
             "body": [
               {
-                "p": "If you believe that our data processing infringes your rights, please contact us first. You may also lodge your complaint with the supervisory authority:"
+                "p": "If you believe that our processing of your personal data infringes your rights, please contact us first. You may also lodge a complaint with the supervisory authority:"
               },
               {
                 "rows": [
                   {
-                    "label": "Authority",
+                    "label": "Supervisory authority",
                     "value": "Hungarian National Authority for Data Protection and Freedom of Information (NAIH)"
                   },
                   {
@@ -1758,7 +961,7 @@
                 ]
               },
               {
-                "p": "In the event of an infringement of your rights, you may also turn to a court."
+                "p": "If your rights are infringed, you may also bring proceedings before a court."
               }
             ]
           }
@@ -1768,8 +971,8 @@
         "crumb": "Terms",
         "headPlaceholder": "Terms and Conditions",
         "title": "Terms and Conditions",
-        "updated": "Effective from 28 May 2026 until revoked or amended.",
-        "intro": "The Terms and Conditions of Debaru Kft. for electrical, control-systems, automation, equipment-manufacturing, software-development and on-site installation projects. The complete, effective document can be downloaded and viewed below, in Hungarian, German and English.",
+        "updated": "Effective from 28 May 2026 until withdrawn or amended.",
+        "intro": "These are the Terms and Conditions of Debaru Fejlesztési és Kivitelezési Kft. for electrical, control system, automation, equipment manufacturing, software development and on-site installation projects. The full version currently in force can be viewed and downloaded below in Hungarian, German and English.",
         "sections": [
           {
             "id": "szolgaltato",
@@ -1779,14 +982,14 @@
                 "rows": [
                   {
                     "label": "Company name",
-                    "value": "Debaru Kft."
+                    "value": "Debaru Fejlesztési és Kivitelezési Kft."
                   },
                   {
                     "label": "Registered office",
                     "value": "1117 Budapest, Budafoki út 97."
                   },
                   {
-                    "label": "Tax number",
+                    "label": "Tax number / EU VAT number",
                     "value": "14277148-2-43 / HU14277148"
                   },
                   {
@@ -1812,7 +1015,7 @@
             "title": "The full Terms and Conditions document",
             "body": [
               {
-                "p": "Our purchasing/sales Terms and Conditions provide a uniform, transparent and predictable contractual framework for electrical, automation, equipment-manufacturing, software and installation projects. The effective, complete document can be downloaded or opened in a new tab in the following languages."
+                "p": "Our customer/sales Terms and Conditions provide uniform, transparent and predictable contractual rules for electrical, automation, equipment manufacturing, software and installation projects. The full version currently in force can be downloaded, or opened in a new tab, in the following languages."
               },
               {
                 "pdf": {
@@ -1830,7 +1033,7 @@
         "headPlaceholder": "Legal Notice",
         "title": "Legal Notice",
         "updated": "Last updated: 19 July 2026",
-        "intro": "The details of the website operator and the service-providing company, the hosting provider, and the contact details of the supervisory bodies.",
+        "intro": "Details of the website operator and service provider, the hosting provider, and contact details for the supervisory bodies.",
         "sections": [
           {
             "id": "cegadatok",
@@ -1840,7 +1043,7 @@
                 "rows": [
                   {
                     "label": "Company name",
-                    "value": "Debaru Kft."
+                    "value": "Debaru Fejlesztési és Kivitelezési Kft."
                   },
                   {
                     "label": "Registered office",
@@ -1855,8 +1058,8 @@
                     "value": "14277148-2-43"
                   },
                   {
-                    "label": "Registering court",
-                    "value": "Court of Registration, Budapest-Capital Regional Court"
+                    "label": "Registry court",
+                    "value": "Company Registry Court of the Budapest-Capital Regional Court"
                   },
                   {
                     "label": "Representative",
@@ -1881,10 +1084,6 @@
                     "label": "Phone",
                     "value": "+36 1 445 4166",
                     "href": "tel:+3614454166"
-                  },
-                  {
-                    "label": "Office hours",
-                    "value": "Monday–Friday 8:00–17:00"
                   }
                 ]
               }
@@ -1895,7 +1094,7 @@
             "title": "Hosting provider",
             "body": [
               {
-                "p": "The website is available on Cloudflare's infrastructure."
+                "p": "The website is served via Cloudflare's infrastructure."
               },
               {
                 "rows": [
@@ -1918,25 +1117,25 @@
           },
           {
             "id": "felugyelet",
-            "title": "Supervisory bodies and legal remedy",
+            "title": "Supervisory bodies and legal remedies",
             "body": [
               {
-                "p": "In the event of a consumer, data protection or other complaint relating to the activity, the following bodies may be contacted:"
+                "p": "Consumer, data protection or other complaints relating to our activities may be addressed to the following bodies:"
               },
               {
                 "rows": [
                   {
-                    "label": "Privacy",
+                    "label": "Data protection",
                     "value": "Hungarian National Authority for Data Protection and Freedom of Information (NAIH), naih.hu",
                     "href": "https://naih.hu"
                   },
                   {
                     "label": "Consumer protection",
-                    "value": "The territorially competent consumer-protection authority of the government office"
+                    "value": "The consumer protection authority of the territorially competent government office"
                   },
                   {
                     "label": "Conciliation board",
-                    "value": "The conciliation board competent for the registered office"
+                    "value": "The conciliation board competent for the location of the registered office"
                   }
                 ]
               },
@@ -1956,26 +1155,32 @@
       "Looks like this wire",
       "leads nowhere."
     ],
-    "lede": "The page you're looking for has been moved, removed, or never existed. Don't worry, the rest of the system is running flawlessly. From here you can find your way back to the main circuit.",
-    "home": "Back to home",
+    "lede": "The page you're looking for has been moved or removed, or never existed. Don't worry: the rest of the system is running flawlessly. You can find your way back to the main circuit from here.",
+    "home": "Back to the home page",
     "popular": "Popular pages"
+  },
+  "errorBoundary": {
+    "title": "This page could not be loaded.",
+    "text": "Try reloading the page, which usually fixes the problem. If it persists, write to us at info@debaru.hu.",
+    "reload": "Reload page",
+    "home": "Back to the home page"
   },
   "videos": [
     {
       "tag": "Power engineering",
-      "title": "BKV Etele, traction rectifier substation",
+      "title": "BKV Etele, traction substation",
       "specs": [
         "600 V DC traction power supply",
-        "Traction rectifier substation",
+        "Traction substation",
         "Protection and control systems"
       ]
     },
     {
       "tag": "SCADA & monitoring",
-      "title": "BKV power supply, control centre",
+      "title": "BKV power supply control centre",
       "specs": [
         "Central SCADA monitoring",
-        "Remote-control system",
+        "Remote control system",
         "Real-time status overview"
       ]
     },
@@ -1985,7 +1190,7 @@
       "specs": [
         "SIL2 safety control",
         "Remotely controlled section disconnectors",
-        "Commissioning of traction rectifiers"
+        "Commissioning of traction substations"
       ]
     }
   ],
@@ -1999,7 +1204,7 @@
     "title": "Debaru reference video"
   },
   "footer": {
-    "tagline": "Industrial automation, electrical power engineering, and control engineering, from design to continuous operation.",
+    "tagline": "Industrial automation, electrical power engineering and control engineering, from design to continuous operation.",
     "rights": "All rights reserved.",
     "address": "1117 Budapest,\nBudafoki út 97.",
     "brandAlt": "Debaru",
@@ -2016,25 +1221,27 @@
       "kotottpalyas": "Rail transport",
       "tisztateri": "Cleanroom installation",
       "scada": "SCADA",
-      "knx": "KNX"
+      "knx": "KNX",
+      "felulvizsgalat": "Inspections"
     },
     "legal": {
       "privacy": "Privacy",
       "terms": "Terms",
       "imprint": "Legal Notice"
-    }
+    },
+    "taxLabel": "Tax number"
   },
   "cookie": {
     "aria": "Cookie settings",
     "title": "Manage cookies",
-    "text": "We use cookies necessary for the site to function and for spam protection (Cloudflare Turnstile). Anonymous traffic-measurement cookies are used only with your consent; for details, see the ",
+    "text": "We use cookies that are necessary for the website to work and for spam protection (Cloudflare Turnstile). Analytics cookies and external content (YouTube videos, Google Maps) are only loaded with your consent. Details in our ",
     "link": "Privacy Policy",
-    "necessary": "Only essential",
+    "necessary": "Essential only",
     "acceptAll": "Accept all"
   },
   "siteGuide": {
     "eyebrow": "Getting here",
-    "title": "Access to the site",
+    "title": "Site access",
     "lede": "Enter the premises via the Prielle Kornélia u. 12 gate, whether you're a visitor or making a delivery. Here's how to reach the Debaru building.",
     "play": "Play route",
     "replay": "Replay",
@@ -2043,14 +1250,31 @@
     "labels": {
       "street": "Prielle Kornélia u.",
       "parking": "Parking",
-      "kodolanyi": "Kodolányi University",
-      "pm": "PM-International",
-      "debaru": "Debaru"
+      "debaru": "Debaru",
+      "hall": "Hall"
     },
+    "navAria": "Point {n}: open navigation",
+    "navClose": "Close",
+    "navHint": "Click point 1 on the map to start navigation to the gate.",
+    "navTitle": {
+      "gate": "Navigate to the gate"
+    },
+    "note": "Navigation only takes you as far as the barrier at the gate. You can't navigate to an address inside the site, so from there follow steps 2 and 3.",
     "steps": [
-      "Enter at the Prielle Kornélia u. 12 barrier (top).",
-      "About 140 m south along the internal road; the two Kodolányi University buildings on your right.",
-      "Turn left at the corner, then on to the Debaru building; the entrance door is on the south side. Bell: “Debaru”."
+      "Enter at the Prielle Kornélia u. 12 barrier.",
+      "About 120 m south along the internal road, past the Kodolányi János University buildings; turn right before the large hall.",
+      "About 55 m south along the west side of the hall, then left for about 60 m through the yard between the hall and Debaru: the entrance is on the north side. Bell: ‘Debaru’."
     ]
+  },
+  "consent": {
+    "videoText": "This video is loaded from YouTube. When it loads, Google (YouTube) receives your IP address and device information.",
+    "mapText": "This map is loaded from Google Maps. When it loads, Google receives your IP address and device information.",
+    "privacyLink": "Details",
+    "loadVideo": "Load video",
+    "loadMap": "Load map",
+    "openYoutube": "Open on YouTube",
+    "openMap": "Open in Google Maps",
+    "revoke": "Withdraw consent",
+    "revoked": "Your consent has been withdrawn. Videos and the map will only load again when you click."
   }
 }

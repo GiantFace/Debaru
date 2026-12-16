@@ -1,0 +1,62 @@
+# Debaru Fejlesztési és Kivitelezési Kft. (Debaru)
+
+> Industrial automation, electrical power engineering and control engineering, from design to continuous operation. Hungarian engineering company in Budapest, founded in 2008, with a team of 15 and its own equipment-manufacturing workshop. Works in Hungary and abroad (e.g. Germany).
+
+Key facts:
+- Legal name: Debaru Fejlesztési és Kivitelezési Kft. (short: Debaru Kft.)
+- Founded: 2008; registered office: 1117 Budapest, Budafoki út 97., Hungary
+- Company registration no.: 01-09-896759; tax no.: 14277148-2-43
+- Contact: info@debaru.hu, +36 1 445 4166
+- Languages: Hungarian, English, German (the website is available in all three)
+
+## Services
+
+- [BMS](https://debaru.hu/en/services#bms): Design, programming and visualisation of complex BMS systems. PLC software for Siemens, SAIA (Qronox) and Wago controllers, electrical and 3D design, HMI programming and in-house SCADA integration, including interfacing with existing systems.
+- [Power supply](https://debaru.hu/en/services#power-supply): Design, installation and monitoring of complex power supply systems. Low- and medium-voltage transformers, distribution systems, switchgear and controlgear, uninterruptible power supplies, generator systems, and energy monitoring and consumption metering solutions, with protection and control integration and network modernisation.
+- [Equipment manufacturing](https://debaru.hu/en/services#equipment-manufacturing): Complete manufacturing, assembly and documentation of custom and series-produced electrical switchgear, control and distribution equipment, based on the electrical design documentation. Full wiring, component mounting, labelling, in-process inspection, functional testing, on-site installation and commissioning.
+- [Maintenance](https://debaru.hu/en/services#maintenance): Comprehensive preventive and corrective maintenance of BMS systems, power supply networks and electrical equipment. Inspection, diagnostics and repair of PLC, HMI and SCADA systems, switchgear and control cabinets, distribution equipment, uninterruptible power supplies and generator systems, with condition assessment, parts replacement and modernisation.
+- [Inspections and ATEX](https://debaru.hu/en/services#inspections): Electrical safety inspections, lightning protection inspections and inspections of explosion-protected (Ex) equipment at operational sites, including plants in continuous production. Design of electrical and control systems for ATEX hazardous areas, and rectification and documentation of any defects found.
+- [Rail transport](https://debaru.hu/en/services#rail-transport): Power supply and control systems for tram and railway lines: traction substations, protection and control systems, HETA overhead contact line (OCL) remote control, SIL2 safety point control, and the design, manufacturing and commissioning of point heating and area lighting control systems.
+- [Cleanroom electrical installation](https://debaru.hu/en/services#cleanroom): Design and installation of complex cleanroom systems and the associated building management solutions. Cleanroom electrical networks, controls, integration of mechanical and process systems, and continuous monitoring of pressure, temperature, humidity and HVAC parameters with PLC-, HMI- and SCADA-based BMS solutions.
+- [SCADA & process monitoring](https://debaru.hu/en/services#scada): Design, programming and commissioning of complex SCADA and process monitoring systems. Real-time visualisation, control and monitoring of industrial processes, and acquisition, logging and evaluation of measurement data, with custom user interfaces, alarm management, trends, reports, user access levels and PLC, HMI and BMS integration.
+- [KNX building automation](https://debaru.hu/en/services#knx): Design, programming and commissioning of complex KNX-based building automation systems. Lighting, shading, heating, cooling and room control solutions with presence- and weather-dependent control, ETS-based configuration, visualisation, energy monitoring, remote access and BMS/SCADA integration.
+
+## Selected references
+
+- 2010, MÁV Zrt.: Project management for the Boba–Bajánsenye overhead contact line construction (on behalf of Siemens AG).
+- 2014, Audi Hungaria Zrt.: Extraction system control for an engine test hall: software development and commissioning.
+- 2016, BKV Zrt.: BKV power supply control centre: development, installation and commissioning of the SCADA system.
+- 2017, MÁV Zrt.: Development, manufacturing and commissioning of a remote control system for point heating and area lighting, and of the HETA overhead contact line remote control system.
+- 2018–2019, BKV Zrt.: Etele tér tram terminus: design, development and commissioning of the SIL2 safety control system; traction substation (on behalf of Siemens Mobility).
+- 2018–2023, BKV Zrt.: M3 metro line refurbishment: commissioning of traction substations, protection and control systems, and remote control.
+- 2024, Hungrana Kft.: 22/0.4 kV transformer substation, transformer replacement, and the design, manufacturing and replacement of a 22-panel distribution board.
+- 2024–2026, AP-Systems GmbH: ASML Berlin (BER90 2024, BER08 2024–2026): building services automation for cleanrooms; design, manufacturing and installation of the complete BMS system.
+
+## In-house development (R&D)
+
+- Regor PLC and SCADA: Lua-based PLC and SCADA system developed in-house, since 2017.
+- 24 V surge arrester: Protection device developed and manufactured in-house, since 2016.
+- 600 V DC voltage monitor: Developed and manufactured for electric traction networks, since 2015.
+- Point heating control: Hardware and software for a railway point heating system on MÁV and GYSEV lines.
+
+## FAQ
+
+- How can I request a quote? Fill in the contact form, request a quote by email or call us. We will get back to you within 3 working days with an initial technical assessment.
+- Do you also take on work outside Budapest and abroad? Yes. We take on work anywhere in Hungary and abroad.
+- Do you offer an emergency on-call service? Under an individual agreement, we provide an on-call fault repair service with a guaranteed on-site response time for customers with a maintenance contract.
+- Which platforms do you work with? PLC software for Siemens, SAIA (Qronox) and Wago controllers, EPLAN-based electrical design and 3D design, HMI programming and in-house SCADA integration, including interfacing with existing systems.
+
+## Pages
+
+- Home: [EN](https://debaru.hu/en) · [HU](https://debaru.hu/) · [DE](https://debaru.hu/de)
+- About: [EN](https://debaru.hu/en/about) · [HU](https://debaru.hu/rolunk) · [DE](https://debaru.hu/de/ueber-uns)
+- Services: [EN](https://debaru.hu/en/services) · [HU](https://debaru.hu/szolgaltatasok) · [DE](https://debaru.hu/de/leistungen)
+- Projects: [EN](https://debaru.hu/en/projects) · [HU](https://debaru.hu/projektjeink) · [DE](https://debaru.hu/de/projekte)
+- Careers: [EN](https://debaru.hu/en/careers) · [HU](https://debaru.hu/karrier) · [DE](https://debaru.hu/de/karriere)
+- Contact: [EN](https://debaru.hu/en/contact) · [HU](https://debaru.hu/kapcsolat) · [DE](https://debaru.hu/de/kontakt)
+
+## Optional
+
+- Privacy policy: [EN](https://debaru.hu/en/privacy) · [HU](https://debaru.hu/adatvedelem) · [DE](https://debaru.hu/de/datenschutz)
+- Terms and conditions: [EN](https://debaru.hu/en/terms) · [HU](https://debaru.hu/aszf) · [DE](https://debaru.hu/de/agb)
+- Legal notice: [EN](https://debaru.hu/en/legal-notice) · [HU](https://debaru.hu/impresszum) · [DE](https://debaru.hu/de/impressum)

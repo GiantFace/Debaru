@@ -1,13 +1,15 @@
 import { useEffect } from 'react'
-import { useParams, Navigate, Link } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import { PageHead } from '../components/sections/PageHead.jsx'
 import { Reveal } from '../components/ui/Reveal.jsx'
 import { Button } from '../components/ui/Button.jsx'
 import { Arrow, Check } from '../components/ui/Icons.jsx'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { useJsonLd, breadcrumbLd } from '../hooks/useJsonLd.js'
-import { useT } from '../i18n/index.jsx'
+import { useT, useLang, useLocalePath } from '../i18n/index.jsx'
+import { jobFromSlug } from '../lib/routes.js'
 import { useContent } from '../i18n/content.js'
+import { photos } from '../data/photos.js'
 import '../styles/careers.css'
 
 // Közös checklist-elem.
@@ -17,7 +19,8 @@ const CheckItem = ({ children }) => (
   </li>
 )
 
-// JobPosting strukturált adat (Google Jobs / SEO) — az állás mezőiből építve.
+// JobPosting strukturált adat (Google Jobs / SEO), az állás mezőiből építve.
+// A validThrough csak akkor kerül bele, ha az allasok.json-ban van "hatarido".
 function useJobPostingJsonLd(job) {
   useEffect(() => {
     if (!job) return
@@ -27,7 +30,7 @@ function useJobPostingJsonLd(job) {
       title: job.title,
       description: [job.summary, ...job.overview].join(' '),
       datePosted: job.postedAt,
-      validThrough: job.validThrough,
+      ...(job.validThrough && { validThrough: `${job.validThrough}T23:59:59+01:00` }),
       employmentType: job.employmentType,
       hiringOrganization: { '@type': 'Organization', name: 'Debaru Kft.', sameAs: 'https://debaru.hu' },
       jobLocation: {
@@ -44,30 +47,58 @@ function useJobPostingJsonLd(job) {
   }, [job])
 }
 
+// Lezárult / törölt / lejárt állás címe: a régi linkről érkező ne üres oldalt kapjon,
+// hanem tájékoztatást és a nyitott pozíciókat; a keresők felé noindex.
+function ClosedJob() {
+  const t = useT()
+  const lp = useLocalePath()
+  useDocumentTitle(t('careers.detail.closedTitle'))
+  useEffect(() => {
+    const el = document.createElement('meta')
+    el.name = 'robots'; el.content = 'noindex, follow'; el.dataset.page = ''
+    document.head.appendChild(el)
+    return () => el.remove()
+  }, [])
+  return (
+    <section className="section" style={{ paddingTop: 140 }}>
+      <div className="wrap" style={{ maxWidth: 720 }}>
+        <div className="eyebrow">{t('careers.detail.closedEyebrow')}</div>
+        <h1 style={{ fontSize: 'clamp(30px,4.4vw,48px)', margin: '16px 0 18px' }}>{t('careers.detail.closedTitle')}</h1>
+        <p className="muted" style={{ fontSize: 17, marginBottom: 30 }}>{t('careers.detail.closedText')}</p>
+        <Button to={lp('careers', { hash: 'poziciok' })} arrow>{t('careers.detail.closedBtn')}</Button>
+      </div>
+    </section>
+  )
+}
+
 // Egy állás önálló, SEO-barát oldala (/karrier/:slug) — a Projekt-detail mintájára.
 export default function JobDetail() {
   const t = useT()
+  const { lang } = useLang()
+  const lp = useLocalePath()
   const { careers } = useContent()
   const { jobs, jobBySlug } = careers
-  const { slug } = useParams()
-  const job = jobBySlug[slug]
+  const { slug: urlSlug } = useParams()
+  const slug = jobFromSlug(urlSlug, lang)
+  const job = slug ? jobBySlug[slug] : null
   useDocumentTitle(job ? `${job.title} · ${t('careers.detail.docTitleSuffix')}` : undefined, job?.summary)
   useJobPostingJsonLd(job)
   useJsonLd(job && breadcrumbLd([
-    { name: 'Debaru', url: '/' },
-    { name: t('careers.detail.trailLabel'), url: '/karrier' },
-    { name: job.title, url: `/karrier/${job.slug}` },
+    { name: 'Debaru', url: lp('home') },
+    { name: t('careers.detail.trailLabel'), url: lp('careers') },
+    { name: job.title, url: lp('job', { slug: job.slug }) },
   ]))
-  if (!job) return <Navigate to="/karrier" replace />
+  if (!job) return <ClosedJob />
 
   const related = jobs.filter((x) => x.slug !== job.slug).slice(0, 5)
-  const applyTo = `/karrier/${job.slug}/jelentkezes`
+  const applyTo = lp('apply', { slug: job.slug })
 
   return (
     <>
       <PageHead
-        placeholder={job.placeholder}
-        trail={[{ label: t('careers.detail.trailLabel'), to: '/karrier' }, { label: job.title }]}
+        placeholder={job.title}
+        src={job.photo || photos.careersHero}
+        trail={[{ label: t('careers.detail.trailLabel'), to: lp('careers') }, { label: job.title }]}
         tag={job.department}
         title={job.title}
         lede={job.summary}
@@ -164,7 +195,7 @@ export default function JobDetail() {
           <Reveal className="eyebrow">{t('careers.detail.moreEyebrow')}</Reveal>
           <Reveal as="div" className="chips" style={{ marginTop: 18 }}>
             {related.map((x) => (
-              <Link key={x.slug} className="chip" to={`/karrier/${x.slug}`}>{x.title}</Link>
+              <Link key={x.slug} className="chip" to={lp('job', { slug: x.slug })}>{x.title}</Link>
             ))}
           </Reveal>
         </div>
@@ -173,7 +204,7 @@ export default function JobDetail() {
       <section className="section-sm" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <Reveal style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-            <Button variant="ghost" to="/karrier"><Arrow style={{ transform: 'rotate(180deg)' }} />{t('careers.detail.allBtn')}</Button>
+            <Button variant="ghost" to={lp('careers')}><Arrow style={{ transform: 'rotate(180deg)' }} />{t('careers.detail.allBtn')}</Button>
             <Button to={applyTo} arrow>{t('careers.detail.applyBtn')}</Button>
           </Reveal>
         </div>

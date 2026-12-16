@@ -65,20 +65,6 @@ export const stockPhotos = {
   'Fotó, SCADA vezérlőpult': P.scada2,
   'Fotó, KNX / épületautomatizálás': P.controlRoom,
 
-  // ── Kiemelt projektek (12) ────────────────────────────────────────────────
-  'Etele téri villamos-végállomás': P.tram,
-  'MÁV vasúti felsővezeték': P.catenary,
-  'BKV M4 metró, távvezérlés': P.metro,
-  'ASML, tisztatéri technológia': P.cleanroom,
-  'Hungrana, 0,4 kV elosztó': P.panel,
-  'Audi gyár, automatizálás': P.carFactory,
-  'Villamosvonal, váltóvezérlés': P.tram2,
-  'Mercedes-Benz gyár': P.carFactory2,
-  'HÉV-vonal áramellátás': P.hev,
-  'Volkswagen gyártósor': P.carFactory,
-  'Tram-train, Szeged': P.tram2,
-  'Regor PLC / SCADA platform': P.scada,
-
   // ── Főoldali bento kép ────────────────────────────────────────────────────
   'Fotó, saját berendezésgyártó műhely': P.cabinet,
 

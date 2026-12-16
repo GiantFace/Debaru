@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { useScrolled } from '../../hooks/useScrolled.js'
-import { useLang, useT, LANGS } from '../../i18n/index.jsx'
+import { useLang, useT, useLocalePath, LANGS } from '../../i18n/index.jsx'
 import { Button } from '../ui/Button.jsx'
 import { Menu, Close, Arrow, infoIcons } from '../ui/Icons.jsx'
 import { nav } from '../../data/content.js'
 
-const LOGO = '/assets/debaru_logo.png'
+// 413x104-es WebP (a legnagyobb megjelenés 26 px magas, 4x-es kijelzőig éles); a nagy PNG
+// csak a strukturált adat (index.html, JSON-LD) logója
+const LOGO = '/assets/debaru-logo-h104.webp'
 
 // Kis zászlók a nyelvekhez (inline SVG — nincs flag-könyvtár a főbundle-ben).
 const FLAGS = {
@@ -64,6 +66,7 @@ function LangMenu({ lang, onPick }) {
 export function Navbar() {
   const scrolled = useScrolled()
   const t = useT()
+  const lp = useLocalePath()
   const { lang, setLang } = useLang()
   const { pathname } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -80,17 +83,17 @@ export function Navbar() {
     <>
       <header className={`nav${scrolled ? ' scrolled' : ''}${menuOpen ? ' menu-open' : ''}`}>
         <div className="wrap">
-          <Link className="brand" to="/" aria-label={t('navAria.brand')}><img src={LOGO} alt="Debaru" /></Link>
+          <Link className="brand" to={lp('home')} aria-label={t('navAria.brand')}><img src={LOGO} alt="Debaru" width="413" height="104" /></Link>
 
           <nav className="nav-links" aria-label={t('navAria.main')}>
             {nav.map((n) => (
-              <NavLink key={n.key} to={n.to} end={n.to === '/'} className={({ isActive }) => (isActive ? 'active' : undefined)}>{t(`nav.${n.key}`)}</NavLink>
+              <NavLink key={n.key} to={lp(n.page)} end={n.page === 'home'} className={({ isActive }) => (isActive ? 'active' : undefined)}>{t(`nav.${n.key}`)}</NavLink>
             ))}
           </nav>
 
           <div className="nav-right">
             <LangMenu lang={lang} onPick={setLang} />
-            <Button to="/kapcsolat" arrow>{t('common.quote')}</Button>
+            <Button to={lp('contact')} arrow>{t('common.quote')}</Button>
           </div>
 
           <button className="menu-btn" aria-label={menuOpen ? t('navAria.menuClose') : t('navAria.menu')} aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}>
@@ -103,14 +106,14 @@ export function Navbar() {
         <div className="mobile-menu" role="dialog" aria-modal="true" aria-label={t('navAria.menu')}>
           <nav className="mm-links" aria-label={t('navAria.mobileNav')}>
             {nav.map((n) => (
-              <NavLink key={n.key} to={n.to} end={n.to === '/'} className={({ isActive }) => (isActive ? 'active' : undefined)} onClick={() => setMenuOpen(false)}>
+              <NavLink key={n.key} to={lp(n.page)} end={n.page === 'home'} className={({ isActive }) => (isActive ? 'active' : undefined)} onClick={() => setMenuOpen(false)}>
                 {t(`nav.${n.key}`)}<Arrow />
               </NavLink>
             ))}
           </nav>
 
           <div className="mm-foot">
-            <Button to="/kapcsolat" arrow onClick={() => setMenuOpen(false)}>{t('common.quote')}</Button>
+            <Button to={lp('contact')} arrow onClick={() => setMenuOpen(false)}>{t('common.quote')}</Button>
             <div className="mm-contact">
               <a href="tel:+3614454166"><infoIcons.phone />+36 1 445 4166</a>
               <a href="mailto:info@debaru.hu"><infoIcons.mail />info@debaru.hu</a>

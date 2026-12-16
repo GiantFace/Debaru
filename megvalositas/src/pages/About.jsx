@@ -5,29 +5,24 @@ import { StatBlock } from '../components/ui/StatBlock.jsx'
 import { ParallaxMedia } from '../components/ui/ParallaxMedia.jsx'
 import { Button } from '../components/ui/Button.jsx'
 import { infoIcons } from '../components/ui/Icons.jsx'
+import { photos } from '../data/photos.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
-import { useT } from '../i18n/index.jsx'
+import { useT, useLocalePath } from '../i18n/index.jsx'
 import { useContent } from '../i18n/content.js'
 
 // Rólunk oldal — a terv rolunk.html hű React változata.
 export default function About() {
   const t = useT()
+  const lp = useLocalePath()
   const { about } = useContent()
   const { head, story, stats, values, milestones, team } = about
   useDocumentTitle(head.crumb, head.lede)
   return (
     <>
-      <PageHead placeholder={head.placeholder} trail={[{ label: head.crumb }]} title={head.title} lede={head.lede} />
-
-      {/* nagy fotó */}
-      <section className="section" style={{ paddingTop: 32 }}>
-        <div className="wrap">
-          <ParallaxMedia reveal speed={0.15} style={{ height: 440 }} placeholder={head.heroPlaceholder} />
-        </div>
-      </section>
+      <PageHead placeholder={head.placeholder} src={photos.aboutHero} trail={[{ label: head.crumb }]} title={head.title} lede={head.lede} />
 
       {/* történet + számok */}
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section">
         <div className="wrap">
           <div className="split" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 64, alignItems: 'start' }}>
             <Reveal>
@@ -50,8 +45,15 @@ export default function About() {
         </div>
       </section>
 
+      {/* nagy fotó — a történet és a számdobozok alatt */}
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <ParallaxMedia reveal speed={0.15} style={{ height: 440 }} placeholder={head.heroPlaceholder} src={photos.aboutWide} />
+        </div>
+      </section>
+
       {/* full-bleed háttérvideó */}
-      <VideoBand videoId="8t5K-FrwARQ" start={3} eyebrow={t('about.video.eyebrow')} title={t('about.video.title')} />
+      <VideoBand videoId="8t5K-FrwARQ" poster="/kepek/rolunk.webp" start={3} eyebrow={t('about.video.eyebrow')} title={t('about.video.title')} />
 
       {/* értékek */}
       <section className="section">
@@ -103,7 +105,8 @@ export default function About() {
           <RevealStagger className="grid g-2" step={80}>
             {team.map((tm) => (
               <div key={tm.name} style={{ textAlign: 'center' }}>
-                <ParallaxMedia speed={0.06} style={{ height: 300, marginBottom: 16 }} placeholder={t('about.teamPlaceholder')} />
+                {/* a portré helye egyelőre nincs kint; később vissza:
+                    <ParallaxMedia speed={0.06} style={{ height: 300, marginBottom: 16 }} placeholder={t('about.teamPlaceholder')} /> */}
                 <h3 style={{ fontSize: 19 }}>{tm.name}</h3>
                 <p className="muted" style={{ fontSize: 14.5 }}>{tm.role}</p>
               </div>
@@ -117,7 +120,7 @@ export default function About() {
         <div className="wrap">
           <Reveal className="card" style={{ textAlign: 'center', padding: '72px 32px', background: 'linear-gradient(180deg,var(--card-hover),var(--card))', borderColor: 'var(--accent-line)' }}>
             <h2 style={{ fontSize: 'clamp(28px,4vw,44px)', maxWidth: '20ch', margin: '0 auto 18px' }}>{t('about.cta.title')}</h2>
-            <Button to="/kapcsolat" arrow>{t('about.cta.button')}</Button>
+            <Button to={lp('contact')} arrow>{t('about.cta.button')}</Button>
           </Reveal>
         </div>
       </section>

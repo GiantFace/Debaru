@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { isValidPhoneNumber } from 'react-phone-number-input'
+import { isValidPhoneNumber } from 'react-phone-number-input/min'
 import { PageHead } from '../components/sections/PageHead.jsx'
 import { SiteGuide } from '../components/sections/SiteGuide.jsx'
 import { Reveal } from '../components/ui/Reveal.jsx'
@@ -10,9 +10,14 @@ import { Turnstile } from '../components/ui/Turnstile.jsx'
 import { Check, Close, Upload, Warn, infoIcons } from '../components/ui/Icons.jsx'
 import { useToast } from '../hooks/useToast.jsx'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
-import { useT, useLang } from '../i18n/index.jsx'
+import { useT, useLang, useLocalePath } from '../i18n/index.jsx'
 import { useContent } from '../i18n/content.js'
-import { mapEmbed } from '../data/contact.js'
+import { mapEmbed, mapLink, GATE } from '../data/contact.js'
+import { ExternalConsent } from '../components/ui/ExternalConsent.jsx'
+import { useMediaConsent } from '../lib/consent.js'
+import { photos } from '../data/photos.js'
+import { NavLinks } from '../components/ui/NavLinks.jsx'
+import { submitForm, submitErrorText, ENDPOINTS } from '../lib/submitForm.js'
 
 // A telefon-mező lazy chunkban (a nehéz lib + zászlók külön töltődnek)
 const PhoneField = lazy(() => import('../components/ui/PhoneField.jsx'))
@@ -52,10 +57,21 @@ const LANG_COUNTRY = { HU: 'HU', EN: 'GB', DE: 'DE' }
 // Piszkozat gyorsítótár: gépelés közben ment, frissítés után visszatölt, küldés után törlődik.
 // (Fájlokat nem tárolunk — a File objektum nem szerializálható.)
 const DRAFT_KEY = 'debaru-contact-draft'
-const loadDraft = () => { try { return JSON.parse(localStorage.getItem(DRAFT_KEY)) || null } catch { return null } }
+// A piszkozat személyes adat: 7 nap után nem töltjük vissza, hanem töröljük.
+const DRAFT_TTL = 7 * 24 * 3600 * 1000
+const loadDraft = () => {
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY))
+    if (d && typeof d.t === 'number' && Date.now() - d.t < DRAFT_TTL) return d
+    localStorage.removeItem(DRAFT_KEY)
+  } catch { /* hibás / nincs */ }
+  return null
+}
 
 export default function Contact() {
   const t = useT()
+  const [mapOk] = useMediaConsent() // a Google Térkép csak hozzájárulás után töltődik be
+  const lp = useLocalePath()
   const { lang } = useLang()
   const { contact } = useContent()
   const { head, areas, timelines, cards } = contact
@@ -70,13 +86,14 @@ export default function Contact() {
   const [hp, setHp] = useState('') // honeypot — botcsapda
   const [captcha, setCaptcha] = useState('') // Turnstile token
   const [captchaKey, setCaptchaKey] = useState(0) // remount = widget újratöltés
+  const [sending, setSending] = useState(false)
   const fileRef = useRef(null)
 
   // piszkozat mentése/törlése a beírt adatok alapján (küldéskor a form üresre áll -> törlődik)
   useEffect(() => {
     const has = form.nev || form.ceg || form.email || form.teruletIdx !== '' || form.teruletEgyeb || form.hataridoIdx !== '' || form.uzenet || form.gdpr || phone
     try {
-      if (has) localStorage.setItem(DRAFT_KEY, JSON.stringify({ form, phone }))
+      if (has) localStorage.setItem(DRAFT_KEY, JSON.stringify({ form, phone, t: Date.now() }))
       else localStorage.removeItem(DRAFT_KEY)
     } catch { /* pl. privát mód vagy tele a tár */ }
   }, [form, phone])
@@ -107,8 +124,9 @@ export default function Contact() {
 
   const resetForm = () => { setForm(EMPTY); setPhone(undefined); setFiles([]); setTouched({}); setHp(''); setCaptcha(''); setCaptchaKey((k) => k + 1) }
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault()
+    if (sending) return
     // honeypot: ha kitöltötték, bot — csendben elvetjük (nem áruljuk el a csapdát)
     if (hp) { resetForm(); toast(t('contact.toasts.success')); return }
     const hasErr = Object.keys(errors).length > 0
@@ -119,10 +137,27 @@ export default function Contact() {
       if (first) first.focus()
       return
     }
-    // NOTE: a `captcha` tokent a szerveren kell ellenőrizni a Turnstile secret key-jel
-    // (challenges.cloudflare.com/turnstile/v0/siteverify) — lásd a README-jegyzetet.
-    toast(t('contact.toasts.success'))
-    resetForm()
+    // A szerver (public/api/contact.php) a Turnstile tokent a secret key-jel ellenőrzi,
+    // és a levelet az info@debaru.hu címre küldi hitelesített SMTP-n.
+    setSending(true)
+    try {
+      await submitForm(ENDPOINTS.contact, {
+        nev: form.nev, ceg: form.ceg, email: form.email, tel: phone || '',
+        terulet: form.teruletIdx === '' ? '' : areas[form.teruletIdx],
+        teruletEgyeb: form.teruletEgyeb,
+        hatarido: form.hataridoIdx === '' ? '' : timelines[form.hataridoIdx],
+        uzenet: form.uzenet, gdpr: form.gdpr ? '1' : '', lang,
+        company_url: hp, captcha,
+      }, { files })
+      toast(t('contact.toasts.success'))
+      resetForm()
+    } catch (err) {
+      toast(submitErrorText(err.code, t))
+      // a Turnstile token egyszer használatos: új kell a következő próbálkozáshoz
+      setCaptcha(''); setCaptchaKey((k) => k + 1)
+    } finally {
+      setSending(false)
+    }
   }
 
   const msgLen = form.uzenet.length
@@ -130,7 +165,7 @@ export default function Contact() {
 
   return (
     <>
-      <PageHead placeholder={head.placeholder} trail={[{ label: head.crumb }]} title={head.title} lede={head.lede} />
+      <PageHead placeholder={head.placeholder} src={photos.contactHero} trail={[{ label: head.crumb }]} title={head.title} lede={head.lede} />
 
       <section className="section" style={{ paddingTop: 24 }} id="urlap">
         <div className="wrap">
@@ -218,7 +253,7 @@ export default function Contact() {
                   <label className={`check${showErr('gdpr') ? ' error' : ''}`}>
                     <input type="checkbox" checked={form.gdpr} onChange={(e) => { setField('gdpr', e.target.checked); setTouched((t) => ({ ...t, gdpr: true })) }} />
                     <span className="box"><Check /></span>
-                    <span>{t('contact.gdpr1')}<a href="/adatvedelem" target="_blank" rel="noopener noreferrer">{t('forms.gdprLink')}</a>{t('contact.gdpr2')}</span>
+                    <span>{t('contact.gdpr1')}<a href={lp('privacy')} target="_blank" rel="noopener noreferrer">{t('forms.gdprLink')}</a>{t('contact.gdpr2')}</span>
                   </label>
                   {showErr('gdpr') && <span className="err" role="alert"><Warn />{errors.gdpr}</span>}
                 </div>
@@ -229,12 +264,13 @@ export default function Contact() {
                   {touched.captcha && !captcha && <span className="err" role="alert"><Warn />{t('forms.captcha')}</span>}
                 </div>
 
-                <Button type="submit" arrow style={{ width: '100%', justifyContent: 'center' }}>{t('contact.submit')}</Button>
+                <Button type="submit" arrow disabled={sending} aria-busy={sending} style={{ width: '100%', justifyContent: 'center' }}>{sending ? t('forms.sending') : t('contact.submit')}</Button>
               </form>
             </Reveal>
 
-            {/* elérhetőségek + bizalmi blokk */}
-            <Reveal delay={100}>
+            {/* elérhetőségek + bizalmi blokk — az űrlap jóval magasabb, ezért az
+                oszlop tapad: görgetéskor együtt mozog a nézettel (lefelé és felfelé is) */}
+            <Reveal delay={100} className="sticky-col">
               {cards.map((c) => {
                 const Icon = infoIcons[c.icon]
                 const inner = (
@@ -247,6 +283,16 @@ export default function Contact() {
                           ? c.links.map((l, j) => <span key={l.href}>{j > 0 && <br />}<a href={l.href}>{l.label}</a></span>)
                           : c.lines.map((line, j) => <span key={j}>{j > 0 && <br />}{line}</span>)}
                       </p>
+                      {/* a navigáció a behajtóhoz visz, nem a postai címre */}
+                      {c.nav && (
+                        <div className="ic-nav">
+                          <p className="ic-nav-t">
+                            <b>{t('contact.cards.gateLabel')}</b>
+                            {t('contact.cards.gateNote')}
+                          </p>
+                          <NavLinks lat={GATE.lat} lon={GATE.lon} />
+                        </div>
+                      )}
                     </div>
                   </>
                 )
@@ -267,22 +313,27 @@ export default function Contact() {
         </div>
       </section>
 
+      {/* telephelyi útmutató — interaktív SVG: sorompótól a bejárati ajtóig.
+          Előbb a bejutás, utána a tágabb környéket mutató Google Maps. */}
+      <SiteGuide />
+
       {/* térkép — beágyazott Google Maps + brand-jelvény a jobb felső sarokban */}
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <Reveal className="media" style={{ height: 420 }}>
-            <iframe
-              title={t('contact.mapTitle')}
-              src={mapEmbed(lang)} width="100%" height="100%" style={{ border: 0, display: 'block' }}
-              loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen
-            />
-            <div className="map-badge"><img src="/assets/debaru_logo.png" alt="Debaru" /></div>
+            {mapOk ? (
+              <iframe
+                title={t('contact.mapTitle')}
+                src={mapEmbed(lang)} width="100%" height="100%" style={{ border: 0, display: 'block' }}
+                loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen
+              />
+            ) : (
+              <ExternalConsent kind="map" external={mapLink(lang)} />
+            )}
+            <div className="map-badge"><img src="/assets/debaru-logo-h104.webp" alt="Debaru" width="413" height="104" /></div>
           </Reveal>
         </div>
       </section>
-
-      {/* telephelyi útmutató — interaktív SVG: sorompótól a bejárati ajtóig */}
-      <SiteGuide />
     </>
   )
 }

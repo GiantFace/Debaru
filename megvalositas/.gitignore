@@ -1,7 +1,29 @@
 node_modules
 dist
 .DS_Store
+
+# generált a build előtt (scripts/gen-flags.mjs) — a telefon-mező zászló-képei
+public/flags/
 *.local
 .env
 .env.*
 !.env.example
+
+
+#Ignore vscode AI rules
+.github/instructions/codacy.instructions.md
+
+# a megrendelő eredeti fotói (~50 MB), a public/kepek/ ebből készül: scripts/optimize-photos.mjs
+fotok-eredeti/
+
+# Cloudflare wrangler helyi állapota
+.wrangler/
+
+# valódi szerverbeállítás (titkok): csak a minta (server/*.example.php) verziózott
+server/*.php
+!server/*.example.php
+debaru-config.php
+
+# fejlesztéskor mentett levelek (dry_run), naplók
+*.eml
+*.log

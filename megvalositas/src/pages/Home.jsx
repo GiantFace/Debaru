@@ -17,7 +17,7 @@ export default function Home() {
       <Hero />
       <RefStrip />
       <Bento />
-      <VideoBand videoId="5SEyZPixMFk" eyebrow={t('home.video.eyebrow')} title={t('home.video.title')} />
+      <VideoBand videoId="5SEyZPixMFk" poster="/kepek/fooldal-muhely.webp" eyebrow={t('home.video.eyebrow')} title={t('home.video.title')} />
       <hr className="divider" />
       <Process />
       <hr className="divider" />

@@ -5,7 +5,7 @@ import { useT } from '../../i18n/index.jsx'
 // Egy logó + hoverre megjelenő teljes név (a LogoLoop renderItem-jén keresztül).
 const renderPartner = (item) => (
   <span className="rs-logo">
-    <img src={item.src} alt={item.alt} loading="lazy" decoding="async" draggable={false} />
+    <img src={item.src} alt={item.alt} width="320" height="160" loading="lazy" decoding="async" draggable={false} />
     <span className="rs-name" aria-hidden="true">{item.title}</span>
   </span>
 )

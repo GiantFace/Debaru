@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useParams, Navigate, Link } from 'react-router-dom'
-import { isValidPhoneNumber } from 'react-phone-number-input'
+import { isValidPhoneNumber } from 'react-phone-number-input/min'
 import { PageHead } from '../components/sections/PageHead.jsx'
 import { Reveal } from '../components/ui/Reveal.jsx'
 import { Button } from '../components/ui/Button.jsx'
@@ -9,8 +9,11 @@ import { Turnstile } from '../components/ui/Turnstile.jsx'
 import { Check, Close, Upload, Warn, Arrow } from '../components/ui/Icons.jsx'
 import { useToast } from '../hooks/useToast.jsx'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
-import { useT, useLang } from '../i18n/index.jsx'
+import { useT, useLang, useLocalePath } from '../i18n/index.jsx'
+import { jobFromSlug } from '../lib/routes.js'
 import { useContent } from '../i18n/content.js'
+import { submitForm, submitErrorText, ENDPOINTS } from '../lib/submitForm.js'
+import { photos } from '../data/photos.js'
 import '../styles/careers.css'
 
 // A telefon-mező lazy chunkban (a nehéz lib + zászlók külön töltődnek)
@@ -81,7 +84,16 @@ const TS_LANG = { HU: 'hu', EN: 'en', DE: 'de' } // oldal-nyelv -> Turnstile nye
 // Piszkozat gyorsítótár — POZÍCIÓNKÉNT külön kulcson (a slug alapján). A fájlokat
 // nem tudjuk tárolni (a File nem szerializálható), csak a szöveges mezőket.
 const draftKey = (slug) => `debaru-apply-draft-${slug}`
-const loadDraft = (slug) => { try { return JSON.parse(localStorage.getItem(draftKey(slug))) || null } catch { return null } }
+// A piszkozat személyes adat: 7 nap után nem töltjük vissza, hanem töröljük.
+const DRAFT_TTL = 7 * 24 * 3600 * 1000
+const loadDraft = (slug) => {
+  try {
+    const d = JSON.parse(localStorage.getItem(draftKey(slug)))
+    if (d && typeof d.t === 'number' && Date.now() - d.t < DRAFT_TTL) return d
+    localStorage.removeItem(draftKey(slug))
+  } catch { /* hibás / nincs */ }
+  return null
+}
 
 // Dedikált állásjelentkezési űrlap (/karrier/:slug/jelentkezes).
 // A slug azonosítja a pozíciót (fejléc + rejtett mező). Csatolmány: önéletrajz +
@@ -89,10 +101,12 @@ const loadDraft = (slug) => { try { return JSON.parse(localStorage.getItem(draft
 export default function JobApply() {
   const t = useT()
   const { lang } = useLang()
+  const lp = useLocalePath()
   const { careers } = useContent()
   const { jobBySlug } = careers
-  const { slug } = useParams()
-  const job = jobBySlug[slug]
+  const { slug: urlSlug } = useParams()
+  const slug = jobFromSlug(urlSlug, lang)
+  const job = slug ? jobBySlug[slug] : null
   useDocumentTitle(job ? `${t('careers.apply.docTitlePrefix')} · ${job.title}` : undefined, job?.summary)
   const toast = useToast()
 
@@ -104,20 +118,29 @@ export default function JobApply() {
   const [hp, setHp] = useState('') // honeypot — botcsapda
   const [captcha, setCaptcha] = useState('') // Turnstile token
   const [captchaKey, setCaptchaKey] = useState(0)
+  const [sending, setSending] = useState(false)
 
   // piszkozat mentése/törlése (pozíciónkénti kulcson) — csak szöveges mezők
   useEffect(() => {
     const has = form.nev || form.email || form.linkedin || form.gdpr || phone
     try {
-      if (has) localStorage.setItem(draftKey(slug), JSON.stringify({ form, phone }))
+      if (has) localStorage.setItem(draftKey(slug), JSON.stringify({ form, phone, t: Date.now() }))
       else localStorage.removeItem(draftKey(slug))
     } catch { /* pl. privát mód vagy tele a tár */ }
   }, [form, phone, slug])
 
+  // Az űrlapoldal ne kerüljön a keresőkbe (a hirdetés oldala igen); a linkeket követheti.
+  useEffect(() => {
+    const el = document.createElement('meta')
+    el.name = 'robots'; el.content = 'noindex, follow'; el.dataset.page = ''
+    document.head.appendChild(el)
+    return () => el.remove()
+  }, [])
+
   // Nyelvváltáskor a Turnstile új nyelven renderel újra -> a korábbi token érvénytelen.
   useEffect(() => { setCaptcha('') }, [lang])
 
-  if (!job) return <Navigate to="/karrier" replace />
+  if (!job) return <Navigate to={lp('careers')} replace />
 
   const errors = validate(form, phone, cv, cover, t)
   const showErr = (k) => (touched[k] && errors[k]) || undefined
@@ -137,8 +160,9 @@ export default function JobApply() {
 
   const resetForm = () => { setForm(EMPTY); setPhone(undefined); setCv([]); setCover([]); setTouched({}); setHp(''); setCaptcha(''); setCaptchaKey((k) => k + 1) }
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault()
+    if (sending) return
     if (hp) { resetForm(); toast(t('careers.apply.toasts.success')); return }
     const hasErr = Object.keys(errors).length > 0
     if (hasErr || !captcha) {
@@ -148,18 +172,33 @@ export default function JobApply() {
       if (first) first.focus?.()
       return
     }
-    // NOTE (backend later): beküldéskor a `pozicio` (slug + cím), a mezők, a csatolt
-    // önéletrajz + motivációs levél és a `captcha` token mennek a szerverre; a Turnstile
-    // tokent a szerveren kell ellenőrizni (siteverify a secret key-jel).
-    toast(t('careers.apply.toasts.success'))
-    resetForm()
+    // A szerver (public/api/apply.php) a Turnstile tokent a secret key-jel ellenőrzi,
+    // és a pályázatot (önéletrajz + motivációs levél csatolva) levélben továbbítja.
+    setSending(true)
+    try {
+      await submitForm(ENDPOINTS.apply, {
+        allas: job.slug, // a szerver ez alapján az allasok.json-ból ellenőrzi és nevezi meg a pozíciót
+        pozicio: `${job.title} (${job.slug})`,
+        nev: form.nev, email: form.email, tel: phone || '', linkedin: form.linkedin,
+        gdpr: form.gdpr ? '1' : '', lang, company_url: hp, captcha,
+      }, { cv, cover })
+      toast(t('careers.apply.toasts.success'))
+      resetForm()
+    } catch (err) {
+      toast(submitErrorText(err.code, t))
+      // a Turnstile token egyszer használatos: új kell a következő próbálkozáshoz
+      setCaptcha(''); setCaptchaKey((k) => k + 1)
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
     <>
       <PageHead
-        placeholder={job.placeholder}
-        trail={[{ label: t('careers.apply.trailLabel'), to: '/karrier' }, { label: job.title, to: `/karrier/${job.slug}` }, { label: t('careers.apply.trailApply') }]}
+        placeholder={job.title}
+        src={job.photo || photos.careersHero}
+        trail={[{ label: t('careers.apply.trailLabel'), to: lp('careers') }, { label: job.title, to: lp('job', { slug: job.slug }) }, { label: t('careers.apply.trailApply') }]}
         tag={job.department}
         title={t('careers.apply.title')}
         lede={t('careers.apply.lede', { title: job.title })}
@@ -213,12 +252,12 @@ export default function JobApply() {
                 <div className="apply-files">
                   <FileDrop
                     label={<>{t('careers.apply.cvLabel')}<span className="opt">{t('careers.apply.fileOpt')}</span></>}
-                    hint={t('careers.apply.fileHint')} accept=".pdf,.doc,.docx"
+                    hint={t('careers.apply.fileHint')} accept=".pdf,.docx"
                     files={cv} onAdd={addTo(setCv, 'cv')} onRemove={removeFrom(setCv)} error={showErr('cv')}
                   />
                   <FileDrop
                     label={<>{t('careers.apply.coverLabel')}<span className="opt">{t('careers.apply.fileOpt')}</span></>}
-                    hint={t('careers.apply.fileHint')} accept=".pdf,.doc,.docx"
+                    hint={t('careers.apply.fileHint')} accept=".pdf,.docx"
                     files={cover} onAdd={addTo(setCover, 'cover')} onRemove={removeFrom(setCover)} error={showErr('cover')}
                   />
                 </div>
@@ -228,7 +267,7 @@ export default function JobApply() {
                   <label className={`check${showErr('gdpr') ? ' error' : ''}`}>
                     <input type="checkbox" checked={form.gdpr} onChange={(e) => { setField('gdpr', e.target.checked); setTouched((t) => ({ ...t, gdpr: true })) }} />
                     <span className="box"><Check /></span>
-                    <span>{t('careers.apply.gdpr1')}<a href="/adatvedelem" target="_blank" rel="noopener noreferrer">{t('forms.gdprLink')}</a>{t('careers.apply.gdpr2')}</span>
+                    <span>{t('careers.apply.gdpr1')}<a href={lp('privacy')} target="_blank" rel="noopener noreferrer">{t('forms.gdprLink')}</a>{t('careers.apply.gdpr2')}</span>
                   </label>
                   {showErr('gdpr') && <span className="err" role="alert"><Warn />{errors.gdpr}</span>}
                 </div>
@@ -239,7 +278,7 @@ export default function JobApply() {
                   {touched.captcha && !captcha && <span className="err" role="alert"><Warn />{t('forms.captcha')}</span>}
                 </div>
 
-                <Button type="submit" arrow style={{ width: '100%', justifyContent: 'center' }}>{t('careers.apply.submit')}</Button>
+                <Button type="submit" arrow disabled={sending} aria-busy={sending} style={{ width: '100%', justifyContent: 'center' }}>{sending ? t('forms.sending') : t('careers.apply.submit')}</Button>
               </form>
             </Reveal>
 
@@ -257,7 +296,7 @@ export default function JobApply() {
                   ))}
                 </div>
                 <hr className="divider" style={{ margin: '22px 0' }} />
-                <Link to={`/karrier/${job.slug}`} className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center' }}>
+                <Link to={lp('job', { slug: job.slug })} className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center' }}>
                   <Arrow style={{ transform: 'rotate(180deg)' }} />{t('careers.apply.backBtn')}
                 </Link>
               </div>

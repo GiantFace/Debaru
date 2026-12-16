@@ -3,24 +3,44 @@
 // később jobs, projektek stb.), így a szöveg csak a szótárban van, a szerkezet
 // (id/slug/ikon/szám) a data/ modulokban.
 import { useMemo } from 'react'
-import { useDict, makeT } from './index.jsx'
+import { useDict, useLang, makeT } from './index.jsx'
 import { services as serviceStruct } from '../data/services.js'
 import { aboutStats, values as aboutValues, milestones as aboutMilestones, team as aboutTeam } from '../data/about.js'
-import { projectFilters as projectFilterStruct, featuredProjects as featuredStruct, referenceList as referenceStruct } from '../data/projects.js'
-import { cultureStats, benefits as careerBenefits, hiringSteps, departments as careerDepartments, jobs as jobStruct } from '../data/careers.js'
+import { highlightList as highlightStruct } from '../data/projects.js'
+import { cultureStats, benefits as careerBenefits, hiringSteps } from '../data/careers.js'
+import { activeJobs, departments as jobDepartments, deptLabel } from '../lib/jobs.js'
 import { contactCards as contactCardStruct } from '../data/contact.js'
 import { bkvVideos as videoStruct } from '../data/videos.js'
 
 // Szerkezet + index szerinti szöveg összefésülése (about.<key>[i]).
 const mergeByIndex = (t, struct, key) => struct.map((s, i) => ({ ...s, ...t(`${key}.${i}`) }))
 
-export function buildContent(dict) {
+// Állás az adott nyelven, a komponensek által várt alakban. Az adatok a tárhelyen lévő
+// allasok.json-ból jönnek (src/lib/jobs.js); a terület neve és az adatlap feliratai a szótárból.
+function jobView(j, lang, t) {
+  const x = j.text[lang]
+  // a terület neve az állásfájl "teruletek" listájából (adminban szerkeszthető)
+  const department = deptLabel(j.dept, lang) || t(`careers.departments.${j.dept}`)
+  const L = (k) => t(`careers.detail.facts.${k}`)
+  const facts = [
+    { label: L('dept'), value: department },
+    { label: L('location'), value: x.location },
+    { label: L('type'), value: x.type },
+    { label: L('arrangement'), value: x.arrangement },
+    x.language && { label: L('language'), value: x.language },
+    x.experience && { label: L('experience'), value: x.experience },
+  ].filter(Boolean)
+  return {
+    slug: j.id, dept: j.dept, foreign: j.foreign, photo: j.photo, employmentType: j.employmentType,
+    postedAt: j.postedAt, validThrough: j.validThrough, ...x, department, facts,
+  }
+}
+
+export function buildContent(dict, lang = 'HU') {
   const t = makeT(dict)
 
-  // Kiemelt projektek: szerkezet (id/év/cégnév) + szöveg (projects.featured.<id>)
-  const featured = featuredStruct.map((p) => ({ ...p, ...t(`projects.featured.${p.id}`) }))
-  // Állások: szerkezet (slug/dept/JSON-LD) + szöveg (careers.jobs.<slug>)
-  const jobs = jobStruct.map((j) => ({ ...j, ...t(`careers.jobs.${j.slug}`) }))
+  // Állások: az allasok.json aktív állásai az aktuális nyelven
+  const jobs = activeJobs(lang).map((j) => jobView(j, lang, t))
 
   return {
     // Szolgáltatások: slug + sorszám (szerkezet) + szöveg (services.items.<slug>)
@@ -37,15 +57,11 @@ export function buildContent(dict) {
       team: mergeByIndex(t, aboutTeam, 'about.team'),
     },
 
-    // Projektek: fej + szűrők + kiemeltek + teljes lista (proj/fel index szerint)
+    // Projektek: fej + a brosúra kiemelt referenciái (index szerint)
     projects: {
       head: t('projects.head'),
-      filters: projectFilterStruct.map((f) => ({ key: f.key, label: t(`projects.filters.${f.key}`) })),
+      highlights: mergeByIndex(t, highlightStruct, 'projects.highlights'),
       catLabel: t('projects.catLabel'),
-      accentLabel: t('projects.accentLabel'),
-      featured,
-      featuredById: Object.fromEntries(featured.map((p) => [p.id, p])),
-      reference: referenceStruct.map((r, i) => ({ ...r, ...t(`projects.reference.${i}`) })),
     },
 
     // Karrier: fej/intro + index szerint fésült listák + állások (slug szerint)
@@ -56,7 +72,9 @@ export function buildContent(dict) {
       benefits: mergeByIndex(t, careerBenefits, 'careers.benefits'),
       values: t('careers.values'),
       hiringSteps: mergeByIndex(t, hiringSteps, 'careers.hiringSteps'),
-      departments: careerDepartments.map((d) => ({ key: d.key, label: t(`careers.departments.${d.key}`) })),
+      // szűrők: "Mind" + az állásfájl területei közül azok, amelyekben van nyitott állás
+      departments: [{ key: 'all', label: t('careers.departments.all') },
+        ...jobDepartments().filter((d) => jobs.some((j) => j.dept === d.kulcs)).map((d) => ({ key: d.kulcs, label: deptLabel(d.kulcs, lang) }))],
       jobs,
       jobBySlug: Object.fromEntries(jobs.map((j) => [j.slug, j])),
     },
@@ -79,5 +97,6 @@ export function buildContent(dict) {
 
 export function useContent() {
   const dict = useDict()
-  return useMemo(() => buildContent(dict), [dict])
+  const { lang } = useLang()
+  return useMemo(() => buildContent(dict, lang), [dict, lang])
 }

@@ -5,7 +5,8 @@ import { ParallaxImage } from '../ui/ParallaxImage.jsx'
 import { Button } from '../ui/Button.jsx'
 import { Arrow, serviceIcons } from '../ui/Icons.jsx'
 import { bentoStats } from '../../data/content.js'
-import { useT } from '../../i18n/index.jsx'
+import { photos } from '../../data/photos.js'
+import { useT, useLocalePath } from '../../i18n/index.jsx'
 import { useContent } from '../../i18n/content.js'
 
 // Statisztika-csempe animált számlálóval.
@@ -21,6 +22,7 @@ function Stat({ to, decimals, suffix, label }) {
 // Bento rács: bevezető + szolgáltatások + számok, egy vizuális blokkban.
 export function Bento() {
   const t = useT()
+  const lp = useLocalePath()
   const { services } = useContent()
   const { years, projects } = bentoStats
   return (
@@ -36,7 +38,7 @@ export function Bento() {
               {t('bento.text')}
             </p>
             <div className="mt" style={{ paddingTop: '20px' }}>
-              <Button to="/szolgaltatasok" arrow style={{ background: '#fff', color: '#2c6f56', borderColor: '#fff' }}>
+              <Button to={lp('services')} arrow style={{ background: '#fff', color: '#2c6f56', borderColor: '#fff' }}>
                 {t('bento.allServices')}
               </Button>
             </div>
@@ -46,7 +48,7 @@ export function Bento() {
           <Stat to={projects.to} suffix={projects.suffix} label={t('bento.stats.projects')} />
 
           <div className="b b-img b-2w">
-            <ParallaxImage className="pm-layer" speed={0.12} placeholder={t('bento.workshop.placeholder')} />
+            <ParallaxImage className="pm-layer" speed={0.12} placeholder={t('bento.workshop.placeholder')} src={photos.workshop} />
             <div className="b-scrim" />
             <div className="b-cap">
               <h3 style={{ fontSize: '19px', margin: '0 0 4px' }}>{t('bento.workshop.title')}</h3>
@@ -54,10 +56,10 @@ export function Bento() {
             </div>
           </div>
 
-          {services.map((s) => {
+          {services.filter((s) => s.bento !== false).map((s) => {
             const Icon = serviceIcons[s.slug]
             return (
-              <Link className="b" key={s.slug} to={`/szolgaltatasok#${s.slug}`}>
+              <Link className="b" key={s.slug} to={lp('services', { hash: s.slug })}>
                 <div className="b-ico"><Icon /></div>
                 <h3>{s.title}</h3>
                 <p>{s.short}</p>

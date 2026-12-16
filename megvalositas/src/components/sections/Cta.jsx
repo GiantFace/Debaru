@@ -1,11 +1,12 @@
 import { Reveal } from '../ui/Reveal.jsx'
 import { Parallax } from '../ui/Parallax.jsx'
 import { Button } from '../ui/Button.jsx'
-import { useT } from '../../i18n/index.jsx'
+import { useT, useLocalePath } from '../../i18n/index.jsx'
 
 // Záró CTA — kiemelt kártya, finom parallax elúszással.
 export function Cta() {
   const t = useT()
+  const lp = useLocalePath()
   return (
     <section className="section-sm" id="cta">
       <Parallax className="wrap" speed={0.09}>
@@ -19,7 +20,7 @@ export function Cta() {
           <p className="lede" style={{ margin: '0 auto 32px', textAlign: 'center' }}>
             {t('cta.text')}
           </p>
-          <Button to="/kapcsolat" arrow>{t('cta.button')}</Button>
+          <Button to={lp('contact')} arrow>{t('cta.button')}</Button>
         </Reveal>
       </Parallax>
     </section>

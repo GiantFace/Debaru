@@ -5,19 +5,25 @@
   "description": "Debaru Kft. — ipari automatizálás, villamos rendszerek (React)",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/check-jobs.mjs --offline",
     "dev": "vite",
-    "build": "vite build",
+    "prebuild": "node scripts/check-jobs.mjs && node scripts/gen-flags.mjs && node scripts/gen-sitemap.mjs && node scripts/gen-llms.mjs",
+    "allasok:ellenorzes": "node scripts/check-jobs.mjs --offline",
+    "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "build:spa": "vite build"
   },
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-phone-number-input": "^3.4.17",
-    "react-router-dom": "^6.30.4"
+    "react-router-dom": "^6.30.6"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.56.1",
+    "sharp": "^0.34.5",
     "vite": "^5.4.11",
     "wrangler": "^4.112.0"
   }

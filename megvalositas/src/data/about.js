@@ -1,11 +1,13 @@
+import { YEARS_ACTIVE, TEAM_SIZE } from './content.js'
+
 // Rólunk oldal — SZERKEZET. A szövegek az i18n szótárban élnek (about.*).
 // A tulajdonnevek (vezetők neve) itt maradnak.
 
 // Statisztikák: szám + suffix (szerkezet); a 4. szöveges (text). Felirat: about.stats[i].
 export const aboutStats = [
-  { to: 17, suffix: '+' },
+  { to: YEARS_ACTIVE },
   { to: 100, suffix: '+' },
-  { to: 15, suffix: '+' },
+  { to: TEAM_SIZE },
   { text: true },
 ]
 
@@ -24,8 +26,10 @@ export const milestones = [
   { year: '2014' },
   { year: '2016' },
   { year: '2017' },
+  { year: '2018–2019' },
+  { year: '2018–2023' },
   { year: '2024' },
-  { year: '2025' },
+  { year: '2024–2026' },
 ]
 
 // Vezetőség: a név tulajdonnév (szerkezet); a pozíció: about.team[i].role.

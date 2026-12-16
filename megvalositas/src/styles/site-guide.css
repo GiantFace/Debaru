@@ -7,8 +7,9 @@
 .site-guide .sg-head { max-width: 62ch; margin-bottom: 26px; }
 .site-guide .sg-head h2 { margin: 12px 0 10px; }
 
+/* a lépések bal oldalon, a térkép jobb oldalon (a térkép a szélesebb hasáb) */
 .sg-grid {
-  display: grid; grid-template-columns: 1.55fr 1fr; gap: 32px; align-items: stretch;
+  display: grid; grid-template-columns: 1fr 1.55fr; gap: 32px; align-items: start;
 }
 
 /* --- térkép --- */
@@ -16,7 +17,8 @@
   background: var(--card); border: 1px solid var(--border); border-radius: 18px;
   padding: 14px; box-shadow: var(--shadow); overflow: hidden;
 }
-.sg-map svg { width: 100%; height: auto; display: block; font-family: var(--body); }
+/* csak a helyszínrajz SVG-je feszül ki; a buborék ikonjai nem (közvetlen gyerek) */
+.sg-map-inner > svg { width: 100%; height: auto; display: block; font-family: var(--body); }
 
 /* OSM valós térkép rétegek */
 .sg-bg { fill: var(--bg-2); }
@@ -25,8 +27,11 @@
 
 .sg-site { fill: var(--bg-2); stroke: var(--border-2); stroke-width: 2; }
 .sg-street { fill: #e4ded3; }
-.sg-street-label {
-  fill: var(--faint); font-size: 20px; font-weight: 600; letter-spacing: .04em;
+/* utcanév a vonal mentén (textPath); halo, hogy az épületek fölött is olvasható legyen */
+.sg-road-label {
+  fill: var(--faint); font-size: 16px; font-weight: 600; letter-spacing: .03em;
+  paint-order: stroke; stroke: var(--bg-2); stroke-width: 5px; stroke-linejoin: round;
+  pointer-events: none;
 }
 .sg-parking { fill: var(--card-2); stroke: var(--border-2); stroke-width: 1.5; }
 .sg-slot { stroke: var(--border-2); stroke-width: 1.5; }
@@ -37,6 +42,8 @@
   fill: var(--faint); font-size: 17px; font-weight: 600; letter-spacing: .02em;
 }
 .sg-bld-label { fill: var(--muted); }
+/* keskeny épületen tördelt, kisebb felirat, hogy ne érjen rá a nyomvonalra */
+.sg-bld-label.multi { font-size: 14px; }
 .sg-seg-label { fill: var(--accent-2); font-size: 14px; font-weight: 700; paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
 .sg-door { stroke: var(--accent); stroke-width: 6; stroke-linecap: round; }
 
@@ -61,7 +68,49 @@
 .sg-marker.entrance circle { fill: var(--accent); }
 .sg-marker.entrance text { fill: #fff; }
 
-/* --- lépéslista --- */
+/* navigálható jelölő: nagyobb, láthatatlan kattintófelület + fókusz-gyűrű */
+.sg-marker-hit { fill: transparent; stroke: none; }
+.sg-marker.has-nav { outline: none; }
+.sg-marker.has-nav:focus-visible .sg-marker-hit { fill: var(--accent-soft); stroke: var(--accent-2); stroke-width: 2; }
+.sg-marker.has-nav:hover circle:not(.sg-marker-hit) { fill: var(--accent); }
+.sg-marker.has-nav:hover text { fill: #fff; }
+
+/* navigációs buborék a jelölő alatt (Google Maps / Waze) */
+.sg-map-inner { position: relative; }
+.sg-nav {
+  position: absolute; z-index: 3; transform: translate(-50%, 16px);
+  min-width: 178px; padding: 12px 12px 10px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 7px;
+}
+.sg-nav.up { transform: translate(-50%, calc(-100% - 16px)); }
+.sg-nav-t { margin: 0 22px 2px 0; font-size: 12px; font-weight: 600; color: var(--faint); line-height: 1.35; }
+/* a buborékban egymás alatt (a .nav-link alapstílus a components.css-ben) */
+.sg-nav .geo-nav.col { flex-direction: column; gap: 7px; }
+.sg-nav .geo-link { justify-content: flex-start; }
+.sg-nav-x {
+  position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; line-height: 1;
+  display: grid; place-items: center; border: 0; border-radius: 7px; cursor: pointer;
+  background: transparent; color: var(--faint); font-size: 17px;
+}
+.sg-nav-x:hover { background: var(--card-hover); color: var(--fg); }
+
+/* lábléc: ismétlés gomb + kattintási tipp */
+.sg-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.sg-hint { margin: 22px 0 0; font-size: 13px; color: var(--faint); }
+
+/* figyelemfelhívás: a telephelyen belülre nem lehet navigálni */
+.sg-note {
+  display: flex; gap: 11px; align-items: flex-start; margin: 12px 0 0;
+  padding: 13px 15px; border-radius: 14px;
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  font-size: 13.5px; line-height: 1.5; color: var(--accent-2);
+}
+.sg-note svg { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+
+/* --- lépéslista (bal oszlop) --- */
+/* a térkép jóval magasabb ennél az oszlopnál → görgetéskor tapad */
+.sg-side { position: sticky; top: calc(var(--nav-h) + 24px); }
 .sg-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .sg-steps li {
   display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
@@ -90,6 +139,7 @@
 
 @media (max-width: 860px) {
   .sg-grid { grid-template-columns: 1fr; gap: 20px; }
+  .sg-side { position: static; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sg-route { animation: none; stroke-dashoffset: 0; }

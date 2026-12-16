@@ -8,8 +8,10 @@ import { StatBlock } from '../components/ui/StatBlock.jsx'
 import { Button } from '../components/ui/Button.jsx'
 import { Arrow } from '../components/ui/Icons.jsx'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
-import { useT } from '../i18n/index.jsx'
+import { useT, useLang, useLocalePath } from '../i18n/index.jsx'
+import { anchor } from '../lib/routes.js'
 import { useContent } from '../i18n/content.js'
+import { photos } from '../data/photos.js'
 import { applyEmail } from '../data/careers.js'
 import '../styles/careers.css'
 
@@ -45,11 +47,16 @@ const deptIcon = {
   kivitelezes: <svg viewBox="0 0 24 24" {...S}><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>,
   // Gyakornoki → villanykörte (ötlet + villamos)
   gyakornok: <svg viewBox="0 0 24 24" {...S}><path d="M9.5 18h5M10.5 21h3" /><path d="M12 3a6 6 0 0 0-3.8 10.6c.5.5.8 1.1.9 1.8l.1.6h5.6l.1-.6c.1-.7.4-1.3.9-1.8A6 6 0 0 0 12 3z" /></svg>,
+  // az adminban felvett új területek → csillagkulcs (szerszám)
+  other: <svg viewBox="0 0 24 24" {...S}><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.3-1.3a4 4 0 0 0-5-5L14 2z" /><path d="M3 21l6-6" /></svg>,
 }
 
-// Karrier oldal — adatvezérelt (data/careers.js). Nyitott pozíciók szűrhető listával.
+// Karrier oldal, adatvezérelt (data/careers.js). Nyitott pozíciók szűrhető listával;
+// az állások a központi allasok.json-ból jönnek (src/lib/jobs.js).
 export default function Careers() {
   const t = useT()
+  const lp = useLocalePath()
+  const { lang } = useLang()
   const { careers } = useContent()
   const { head, intro, cultureStats, benefits, values, hiringSteps, departments, jobs } = careers
   useDocumentTitle(head.crumb, head.lede)
@@ -60,6 +67,7 @@ export default function Careers() {
     <>
       <PageHead
         placeholder={head.placeholder}
+        src={photos.careersHero}
         trail={[{ label: head.crumb }]}
         title={head.title}
         lede={head.lede}
@@ -78,9 +86,9 @@ export default function Careers() {
             </Reveal>
             <ParallaxFade speed={0.14} className="card" style={{ padding: '34px 30px' }}>
               <div className="grid g-2" style={{ gap: 26 }}>
-                {cultureStats.map((s) => (
-                  <StatBlock key={s.label} to={s.to} suffix={s.suffix} label={s.label} numSize={36} lblSize={13} />
-                ))}
+                {cultureStats.map((s) => s.text
+                  ? <div className="stat" key={s.label}><div className="num" style={{ fontSize: 22 }}>{s.text}</div><div className="lbl" style={{ fontSize: 13 }}>{s.label}</div></div>
+                  : <StatBlock key={s.label} to={s.to} suffix={s.suffix} label={s.label} numSize={36} lblSize={13} />)}
               </div>
             </ParallaxFade>
           </div>
@@ -108,7 +116,7 @@ export default function Careers() {
 
       {/* teljes szélességű parallax kép-sáv */}
       <section className="career-band">
-        <ParallaxImage className="cb-media" speed={0.24} placeholder={t('careers.cultureHeroPlaceholder')} />
+        <ParallaxImage className="cb-media" speed={0.24} placeholder={t('careers.cultureHeroPlaceholder')} src={photos.careersTeam} />
         <div className="cb-scrim" />
         <div className="cb-inner wrap">
           <Reveal className="eyebrow">{t('careers.bandEyebrow')}</Reveal>
@@ -117,7 +125,7 @@ export default function Careers() {
       </section>
 
       {/* nyitott pozíciók */}
-      <section className="section" id="poziciok">
+      <section className="section" id={anchor('poziciok', lang)}>
         <div className="wrap">
           <Reveal className="eyebrow">{t('careers.openEyebrow')}</Reveal>
           <Reveal as="h2" style={{ fontSize: 'clamp(26px,4vw,40px)', margin: '16px 0 26px', maxWidth: '18ch' }}>{t('careers.openHeading')}</Reveal>
@@ -128,8 +136,8 @@ export default function Careers() {
           </Reveal>
           <div className="job-list">
             {shown.map((j) => (
-              <Link className="job-card" to={`/karrier/${j.slug}`} key={j.slug}>
-                <span className="jc-ic">{deptIcon[j.dept]}</span>
+              <Link className="job-card" to={lp('job', { slug: j.slug })} key={j.slug}>
+                <span className="jc-ic">{deptIcon[j.dept] || deptIcon.other}</span>
                 <div className="jc-main">
                   <div className="jc-top">
                     <h3>{j.title}</h3>

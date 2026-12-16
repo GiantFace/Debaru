@@ -5,6 +5,9 @@ import { Navbar } from './Navbar.jsx'
 import { Footer } from './Footer.jsx'
 import { ScrollToTop } from './ScrollToTop.jsx'
 import { CustomScrollbar } from './CustomScrollbar.jsx'
+import { ErrorBoundary } from '../ui/ErrorBoundary.jsx'
+import { usePageTransitions } from '../../hooks/usePageTransitions.js'
+import { useAlternateLinks } from '../../hooks/useAlternateLinks.js'
 import { initAnalyticsIfConsented, trackPageview } from '../../lib/analytics.js'
 import { useT } from '../../i18n/index.jsx'
 
@@ -16,6 +19,8 @@ const CookieBanner = lazy(() => import('../ui/CookieBanner.jsx'))
 export function Layout() {
   const t = useT()
   const { pathname } = useLocation()
+  usePageTransitions()
+  useAlternateLinks()
 
   // analitika: ha korábban hozzájárult, indítsuk; majd útvonalváltásra lapletöltés
   useEffect(() => { initAnalyticsIfConsented() }, [])
@@ -42,9 +47,11 @@ export function Layout() {
       <div className="page-shell">
         <Background />
         <main id="main" tabIndex={-1}>
-          <Suspense fallback={<div style={{ minHeight: '70vh' }} />}>
-            <Outlet />
-          </Suspense>
+          <ErrorBoundary resetKey={pathname}>
+            <Suspense fallback={<div style={{ minHeight: '70vh' }} />}>
+              <Outlet />
+            </Suspense>
+          </ErrorBoundary>
         </main>
       </div>
       <Footer />

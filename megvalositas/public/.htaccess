@@ -1,0 +1,120 @@
+# debaru.hu: előrenderelt React oldal kiszolgálása cPanel / Apache alatt + biztonsági fejlécek.
+# A Vite build (dist/) tartalmával együtt a public_html gyökerébe kerül.
+# Minden oldal kész HTML-ként van a dist/-ben (scripts/prerender.mjs):
+#   /rolunk -> rolunk.html, /en/about -> en/about.html, /de -> de.html
+# Ismeretlen cím: valódi 404-es státusz a 404.html vázzal (a React a 404-oldalt rendereli).
+
+Options -Indexes -MultiViews
+ServerSignature Off
+# /en és /de mappa is, fájl (en.html) is: ne fűzzön perjelet, a lenti szabályok intézik
+DirectorySlash Off
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # mindig HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # www -> www nélküli kanonikus cím
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+  # rejtett fájlok (.git, .env, .user.ini stb.) ne legyenek elérhetők
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+  # PHP csak a saját végpontokon fut: a három API-fájl és az admin belépési pontja. Bármely más
+  # .php (pl. egy ott felejtett vagy feltört tárhelyen becsempészett fájl) 403.
+  RewriteCond %{REQUEST_URI} !^/(api/(contact|apply|allasok)\.php|admin/(index\.php)?)$
+  RewriteRule \.(php\d?|phtml|pht|phar|phps|inc)$ - [F,L,NC]
+
+  # régi címek (a kliens kérésére nincs külön szolgáltatás- és projekt-aloldal)
+  RewriteRule ^szolgaltatasok/.+$ /szolgaltatasok [R=301,L]
+  RewriteRule ^projektjeink/.+$ /projektjeink [R=301,L]
+  RewriteRule ^projekt/?$ /projektjeink [R=301,L]
+
+  # admin felület: mindig perjellel (a mappa index.php-ja szolgálja ki), lásd ADMIN.md
+  RewriteRule ^admin$ /admin/ [R=301,L]
+
+  # záró perjel le (egy kanonikus cím): /rolunk/ -> /rolunk
+  RewriteCond %{REQUEST_URI} !^/api/
+  RewriteCond %{REQUEST_URI} !^/admin/
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # a .html végű cím a kiterjesztés nélkülire: /rolunk.html -> /rolunk
+  RewriteCond %{THE_REQUEST} \s/([^?\s]+)\.html[\s?]
+  RewriteCond %1 !^(index|404)$
+  RewriteRule ^ /%1 [R=301,L]
+
+  # kiterjesztés nélküli cím -> az előrenderelt .html
+  RewriteCond %{REQUEST_URI} !^/(api|admin)/
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+)$ /$1.html [L]
+
+  # állásoldal, ami még nincs előrenderelve (a tárhelyen, a debaru-allasok.json-ban felvett
+  # új állás): az üres állás-váz 200-zal, a React az api/allasok.php-ból rendereli. Ismeretlen
+  # vagy lezárt állásnál a React „nem elérhető” oldalt mutat, noindex-szel.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(karrier|en/careers|de/karriere)/[a-z0-9-]+(/(jelentkezes|apply|bewerbung))?$ /_allas.html [L]
+
+</IfModule>
+
+# a Cloudflare-előnézet beállításai (_headers, _redirects) itt nem kellenek
+<FilesMatch "^_(headers|redirects)$">
+  Require all denied
+</FilesMatch>
+
+# az állásfájl a webgyökéren KÍVÜL van (<home>/debaru-allasok.json); ha egy példánya vagy
+# mentése mégis a public_html-be kerülne, akkor se legyen letölthető
+<FilesMatch "(?i)allas.*\.json$">
+  Require all denied
+</FilesMatch>
+
+# PHP: alapból tilos (a fenti RewriteRule mellett második védővonal, ha a mod_rewrite nem fut),
+# csak az ismert végpontnevek engedettek; a mappák saját .htaccess-e tovább szűkít.
+<FilesMatch "(?i)\.(php\d?|phtml|pht|phar|phps|inc)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(contact|apply|allasok|index)\.php$">
+  Require all granted
+</FilesMatch>
+
+# érzékeny kiterjesztések tiltása (mentések, archívumok, szerkesztői ideiglenes fájlok,
+# forrástérképek, beállítások, kulcsok)
+<FilesMatch "(?i)(\.(bak|backup|old|orig|save|swp|swo|tmp|temp|dist|sql|sqlite|db|log|ini|conf|cfg|sh|md|map|env|yml|yaml|toml|lock|pem|key|crt|zip|tar|gz|tgz|bz2|xz|7z|rar)|~|example\.php)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # CSP: Turnstile, YouTube-lightbox (nocookie), Google Maps beágyazás, GA (csak hozzájárulással)
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://challenges.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+
+  # hash-elt build-fájlok: egy évre, változtathatatlanul; a HTML-oldalak mindig frissek
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <ElseIf "%{REQUEST_URI} =~ m#^/(kepek|partners|flags)/# || %{REQUEST_URI} =~ m#\.(webp|png|jpe?g|svg|ico)$#">
+    # nem hash-elt képek (fotók, logók, zászlók, ikonok): egy hétig a böngészőből, utána
+    # újraellenőrzés (ETag); csere esetén legfeljebb egy hétig látszhat a régi
+    Header set Cache-Control "public, max-age=604800"
+  </ElseIf>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  # a .js-t az Apache újabb mime-táblája text/javascript-ként küldi: enélkül tömörítetlen maradna
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/manifest+json image/svg+xml text/plain text/xml application/xml
+</IfModule>
+
+# a régi WordPress-címekhez ide jöhetnek a 301-es átirányítások, pl.:
+# Redirect 301 /regi-oldal/ https://debaru.hu/uj-oldal

@@ -72,6 +72,10 @@ export const serviceIcons = {
   karbantartas: () => (
     <svg {...svc}><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6 6a1.5 1.5 0 0 0 2 2l6-6a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2z" /></svg>
   ),
+  // Felülvizsgálat — mérőműszer pipával
+  felulvizsgalat: () => (
+    <svg {...svc}><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 7h8M8 11h5" /><path d="M9 16l2 2 4-4" /></svg>
+  ),
   // Kötöttpályás közlekedés — villamos
   'kotottpalyas-kozlekedes': () => (
     <svg {...svc}><rect x="5" y="3" width="14" height="14" rx="3" /><path d="M5 10h14M9 17l-2 4M15 17l2 4M9 7h6" /><circle cx="8.5" cy="13.5" r="1" /><circle cx="15.5" cy="13.5" r="1" /></svg>

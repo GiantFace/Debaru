@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Reveal } from '../ui/Reveal.jsx'
 import { Arrow, Play, Pause } from '../ui/Icons.jsx'
 import { useT } from '../../i18n/index.jsx'
+import { ExternalConsent } from '../ui/ExternalConsent.jsx'
+import { useMediaConsent } from '../../lib/consent.js'
 
 // Háttérvideó paraméterek: némán, automatikusan, loopolva, vezérlők nélkül.
 // enablejsapi=1 → a saját szüneteltető gombunk postMessage-dzsel vezérli a lejátszást.
@@ -11,19 +13,22 @@ const BG = 'autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&playsinline=1&di
 // YouTube-iframe (~900KB) CSAK akkor töltődik, amikor a sáv a nézetbe ér — így
 // nem terheli a kezdeti oldalbetöltést. A néma videó "csökkentett mozgás" esetén is
 // elindul, de kézzel szüneteltethető (WCAG 2.2.2 — a mozgás megállítható).
-export function VideoBand({ videoId, start = 0, eyebrow, title, watchLabel }) {
+// Adatvédelem: a YouTube csak hozzájárulás után töltődik be; addig a saját poszterkép látszik
+// (poster), és egy kis kártya kínálja a betöltést.
+export function VideoBand({ videoId, start = 0, eyebrow, title, watchLabel, poster }) {
   const t = useT()
   const watchText = watchLabel || t('videoband.watch')
   const watch = `https://www.youtube.com/watch?v=${videoId}`
   const src = `https://www.youtube-nocookie.com/embed/${videoId}?${BG}&loop=1&playlist=${videoId}${start ? `&start=${start}` : ''}`
-  const thumb = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`
+  const [ok] = useMediaConsent()
+  const thumb = poster || '/kepek/fooldal-muhely.webp'
   const ref = useRef(null)
   const iframeRef = useRef(null)
   const [load, setLoad] = useState(false)
   const [playing, setPlaying] = useState(true)
 
   useEffect(() => {
-    if (load) return
+    if (load || !ok) return
     const el = ref.current
     if (!el) return
     const io = new IntersectionObserver(
@@ -32,7 +37,7 @@ export function VideoBand({ videoId, start = 0, eyebrow, title, watchLabel }) {
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [load])
+  }, [load, ok])
 
   // Szüneteltetés/folytatás a YouTube iframe-nek postMessage-dzsel (enablejsapi=1).
   const toggle = () => {
@@ -46,7 +51,7 @@ export function VideoBand({ videoId, start = 0, eyebrow, title, watchLabel }) {
   return (
     <section className="video-band" ref={ref}>
       <div className="vb-poster-bg" style={{ backgroundImage: `url(${thumb})` }} aria-hidden="true" />
-      {load && (
+      {load && ok && (
         <iframe
           ref={iframeRef}
           className="vb-iframe"
@@ -56,7 +61,8 @@ export function VideoBand({ videoId, start = 0, eyebrow, title, watchLabel }) {
         />
       )}
       <div className="vb-scrim" />
-      {load && (
+      {!ok && <ExternalConsent kind="video" compact className="vb-consent ext-consent--dark" />}
+      {load && ok && (
         <button type="button" className="vb-toggle" onClick={toggle} aria-label={playing ? t('videoband.pause') : t('videoband.play')}>
           {playing ? <Pause /> : <Play />}
         </button>

@@ -4,19 +4,29 @@ import { Arrow, Play } from '../ui/Icons.jsx'
 import { VideoLightbox } from '../ui/VideoLightbox.jsx'
 import { useParallax } from '../../hooks/useParallax.js'
 import { useT } from '../../i18n/index.jsx'
+import { useMediaConsent } from '../../lib/consent.js'
+
+// Hozzájárulás előtt saját borítókép (a YouTube-előnézet is a Google-tól jönne).
+const LOCAL_POSTERS = ['/kepek/szolg-kozlekedes.webp', '/kepek/projektjeink-hero.webp', '/kepek/szolg-energiaellatas.webp']
 
 // Videó-borítókép erős, görgetés-vezérelt belső parallaxszal (a kép a keretén
 // belül mozog, mélységérzet). Külön komponens, mert a hookot nem lehet map-ben hívni.
-function VideoThumb({ v, onPlay }) {
+function VideoThumb({ v, i, onPlay }) {
   const t = useT()
   const par = useParallax(0.11)
+  const [ok] = useMediaConsent()
+  const local = v.poster || LOCAL_POSTERS[i % LOCAL_POSTERS.length]
   return (
     <div className="vc-thumb">
       <div className="vc-thumb-par" ref={par}>
-        <img
-          src={`https://img.youtube.com/vi/${v.id}/maxresdefault.jpg`} alt={v.title} loading="lazy"
-          onError={(e) => { e.currentTarget.src = `https://img.youtube.com/vi/${v.id}/hqdefault.jpg` }}
-        />
+        {ok ? (
+          <img
+            key="yt" src={`https://img.youtube.com/vi/${v.id}/maxresdefault.jpg`} alt={v.title} loading="lazy"
+            onError={(e) => { e.currentTarget.src = `https://img.youtube.com/vi/${v.id}/hqdefault.jpg` }}
+          />
+        ) : (
+          <img key="local" src={local} alt={v.title} loading="lazy" />
+        )}
       </div>
       <span className="vc-scrim" />
       {v.tag && <span className="vc-tag">{v.tag}</span>}
@@ -34,9 +44,9 @@ export function VideoGallery({ videos, projectLink = false }) {
   return (
     <>
       <div className="vgrid">
-        {videos.map((v) => (
+        {videos.map((v, i) => (
           <div className="vcard" key={v.id}>
-            <VideoThumb v={v} onPlay={() => setActive(v.id)} />
+            <VideoThumb v={v} i={i} onPlay={() => setActive(v.id)} />
             <div className="vc-info">
               <h3>{v.title}</h3>
               {v.specs && <ul className="vc-specs">{v.specs.map((s) => <li key={s}>{s}</li>)}</ul>}

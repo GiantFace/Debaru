@@ -1,34 +1,293 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Debaru Kft. — oldaltérkép. Új szolgáltatás/projekt aloldalnál ide is fel kell venni. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://debaru.hu/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://debaru.hu/rolunk</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-
-  <url><loc>https://debaru.hu/szolgaltatasok</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-
-  <url><loc>https://debaru.hu/projektjeink</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://debaru.hu/projektjeink/bkv-etele-ter</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://debaru.hu/projektjeink/1-es-villamos</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://debaru.hu/projektjeink/elelmiszeripari-csomagolosor</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://debaru.hu/projektjeink/logisztikai-park-betaplalas</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://debaru.hu/projektjeink/vezerloszekreny-sorozat</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://debaru.hu/projektjeink/regionalis-vizmu-scada</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://debaru.hu/projektjeink/elektromosbusz-depo-toltes</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://debaru.hu/projektjeink/ipari-napelempark</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://debaru.hu/projektjeink/hegeszto-robotcella</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://debaru.hu/projektjeink/adatkozpont-fo-eloszto</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-
-  <url><loc>https://debaru.hu/karrier</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://debaru.hu/karrier/villamos-tervezomernok</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://debaru.hu/karrier/plc-scada-mernok</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://debaru.hu/karrier/kapcsoloszekreny-szerelo</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://debaru.hu/karrier/villamos-projektvezeto</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://debaru.hu/karrier/helyszini-villanyszerelo</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://debaru.hu/karrier/kulfoldi-villamos-szerelo</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://debaru.hu/karrier/mernok-gyakornok</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-
-  <url><loc>https://debaru.hu/kapcsolat</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://debaru.hu/adatvedelem</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://debaru.hu/aszf</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://debaru.hu/impresszum</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+<!-- GENERÁLT: a scripts/gen-sitemap.mjs állítja elő build előtt. Kézzel ne szerkeszd;
+     az oldallista és a nyelvi címek a src/lib/routes.js-ből jönnek. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://debaru.hu/</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/"/>
+  </url>
+  <url><loc>https://debaru.hu/rolunk</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/rolunk"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/ueber-uns"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/rolunk"/>
+  </url>
+  <url><loc>https://debaru.hu/szolgaltatasok</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/szolgaltatasok"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/services"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/leistungen"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/szolgaltatasok"/>
+  </url>
+  <url><loc>https://debaru.hu/projektjeink</loc><lastmod>2026-11-14</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/projektjeink"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/projekte"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/projektjeink"/>
+  </url>
+  <url><loc>https://debaru.hu/karrier</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier"/>
+  </url>
+  <url><loc>https://debaru.hu/kapcsolat</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/kapcsolat"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/kapcsolat"/>
+  </url>
+  <url><loc>https://debaru.hu/adatvedelem</loc><lastmod>2026-12-16</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/adatvedelem"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/adatvedelem"/>
+  </url>
+  <url><loc>https://debaru.hu/aszf</loc><lastmod>2026-12-16</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/aszf"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/agb"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/aszf"/>
+  </url>
+  <url><loc>https://debaru.hu/impresszum</loc><lastmod>2026-12-16</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/impresszum"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/impressum"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/impresszum"/>
+  </url>
+  <url><loc>https://debaru.hu/karrier/villamos-tervezomernok</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/villamos-tervezomernok"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/electrical-design-engineer"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/elektrokonstrukteur"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/villamos-tervezomernok"/>
+  </url>
+  <url><loc>https://debaru.hu/karrier/plc-scada-mernok</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/plc-scada-mernok"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/plc-scada-automation-engineer"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/automatisierungsingenieur-sps-scada"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/plc-scada-mernok"/>
+  </url>
+  <url><loc>https://debaru.hu/karrier/kapcsoloszekreny-szerelo</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/kapcsoloszekreny-szerelo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/control-cabinet-assembler"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/schaltschrankmonteur"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/kapcsoloszekreny-szerelo"/>
+  </url>
+  <url><loc>https://debaru.hu/karrier/villamos-projektvezeto</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/villamos-projektvezeto"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/electrical-installation-project-manager"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/projektleiter-elektromontage"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/villamos-projektvezeto"/>
+  </url>
+  <url><loc>https://debaru.hu/karrier/helyszini-villanyszerelo</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/helyszini-villanyszerelo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/site-electrician"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/elektromonteur-baustelle"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/helyszini-villanyszerelo"/>
+  </url>
+  <url><loc>https://debaru.hu/karrier/kulfoldi-villamos-szerelo</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/kulfoldi-villamos-szerelo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/electrical-fitter-international-projects"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/elektromonteur-auslandsprojekte"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/kulfoldi-villamos-szerelo"/>
+  </url>
+  <url><loc>https://debaru.hu/karrier/mernok-gyakornok</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/mernok-gyakornok"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/engineering-intern"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/ingenieurpraktikant"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/mernok-gyakornok"/>
+  </url>
+  <url><loc>https://debaru.hu/en</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/"/>
+  </url>
+  <url><loc>https://debaru.hu/en/about</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/rolunk"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/ueber-uns"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/rolunk"/>
+  </url>
+  <url><loc>https://debaru.hu/en/services</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/szolgaltatasok"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/services"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/leistungen"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/szolgaltatasok"/>
+  </url>
+  <url><loc>https://debaru.hu/en/projects</loc><lastmod>2026-11-14</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/projektjeink"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/projekte"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/projektjeink"/>
+  </url>
+  <url><loc>https://debaru.hu/en/careers</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier"/>
+  </url>
+  <url><loc>https://debaru.hu/en/contact</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/kapcsolat"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/kapcsolat"/>
+  </url>
+  <url><loc>https://debaru.hu/en/privacy</loc><lastmod>2026-12-16</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/adatvedelem"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/adatvedelem"/>
+  </url>
+  <url><loc>https://debaru.hu/en/terms</loc><lastmod>2026-12-16</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/aszf"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/agb"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/aszf"/>
+  </url>
+  <url><loc>https://debaru.hu/en/legal-notice</loc><lastmod>2026-12-16</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/impresszum"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/impressum"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/impresszum"/>
+  </url>
+  <url><loc>https://debaru.hu/en/careers/electrical-design-engineer</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/villamos-tervezomernok"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/electrical-design-engineer"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/elektrokonstrukteur"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/villamos-tervezomernok"/>
+  </url>
+  <url><loc>https://debaru.hu/en/careers/plc-scada-automation-engineer</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/plc-scada-mernok"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/plc-scada-automation-engineer"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/automatisierungsingenieur-sps-scada"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/plc-scada-mernok"/>
+  </url>
+  <url><loc>https://debaru.hu/en/careers/control-cabinet-assembler</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/kapcsoloszekreny-szerelo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/control-cabinet-assembler"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/schaltschrankmonteur"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/kapcsoloszekreny-szerelo"/>
+  </url>
+  <url><loc>https://debaru.hu/en/careers/electrical-installation-project-manager</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/villamos-projektvezeto"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/electrical-installation-project-manager"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/projektleiter-elektromontage"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/villamos-projektvezeto"/>
+  </url>
+  <url><loc>https://debaru.hu/en/careers/site-electrician</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/helyszini-villanyszerelo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/site-electrician"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/elektromonteur-baustelle"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/helyszini-villanyszerelo"/>
+  </url>
+  <url><loc>https://debaru.hu/en/careers/electrical-fitter-international-projects</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/kulfoldi-villamos-szerelo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/electrical-fitter-international-projects"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/elektromonteur-auslandsprojekte"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/kulfoldi-villamos-szerelo"/>
+  </url>
+  <url><loc>https://debaru.hu/en/careers/engineering-intern</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/mernok-gyakornok"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/engineering-intern"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/ingenieurpraktikant"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/mernok-gyakornok"/>
+  </url>
+  <url><loc>https://debaru.hu/de</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/"/>
+  </url>
+  <url><loc>https://debaru.hu/de/ueber-uns</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/rolunk"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/ueber-uns"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/rolunk"/>
+  </url>
+  <url><loc>https://debaru.hu/de/leistungen</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/szolgaltatasok"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/services"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/leistungen"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/szolgaltatasok"/>
+  </url>
+  <url><loc>https://debaru.hu/de/projekte</loc><lastmod>2026-11-14</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/projektjeink"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/projekte"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/projektjeink"/>
+  </url>
+  <url><loc>https://debaru.hu/de/karriere</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier"/>
+  </url>
+  <url><loc>https://debaru.hu/de/kontakt</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/kapcsolat"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/kapcsolat"/>
+  </url>
+  <url><loc>https://debaru.hu/de/datenschutz</loc><lastmod>2026-12-16</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/adatvedelem"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/adatvedelem"/>
+  </url>
+  <url><loc>https://debaru.hu/de/agb</loc><lastmod>2026-12-16</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/aszf"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/agb"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/aszf"/>
+  </url>
+  <url><loc>https://debaru.hu/de/impressum</loc><lastmod>2026-12-16</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/impresszum"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/impressum"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/impresszum"/>
+  </url>
+  <url><loc>https://debaru.hu/de/karriere/elektrokonstrukteur</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/villamos-tervezomernok"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/electrical-design-engineer"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/elektrokonstrukteur"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/villamos-tervezomernok"/>
+  </url>
+  <url><loc>https://debaru.hu/de/karriere/automatisierungsingenieur-sps-scada</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/plc-scada-mernok"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/plc-scada-automation-engineer"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/automatisierungsingenieur-sps-scada"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/plc-scada-mernok"/>
+  </url>
+  <url><loc>https://debaru.hu/de/karriere/schaltschrankmonteur</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/kapcsoloszekreny-szerelo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/control-cabinet-assembler"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/schaltschrankmonteur"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/kapcsoloszekreny-szerelo"/>
+  </url>
+  <url><loc>https://debaru.hu/de/karriere/projektleiter-elektromontage</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/villamos-projektvezeto"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/electrical-installation-project-manager"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/projektleiter-elektromontage"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/villamos-projektvezeto"/>
+  </url>
+  <url><loc>https://debaru.hu/de/karriere/elektromonteur-baustelle</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/helyszini-villanyszerelo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/site-electrician"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/elektromonteur-baustelle"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/helyszini-villanyszerelo"/>
+  </url>
+  <url><loc>https://debaru.hu/de/karriere/elektromonteur-auslandsprojekte</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/kulfoldi-villamos-szerelo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/electrical-fitter-international-projects"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/elektromonteur-auslandsprojekte"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/kulfoldi-villamos-szerelo"/>
+  </url>
+  <url><loc>https://debaru.hu/de/karriere/ingenieurpraktikant</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://debaru.hu/karrier/mernok-gyakornok"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://debaru.hu/en/careers/engineering-intern"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://debaru.hu/de/karriere/ingenieurpraktikant"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://debaru.hu/karrier/mernok-gyakornok"/>
+  </url>
 </urlset>

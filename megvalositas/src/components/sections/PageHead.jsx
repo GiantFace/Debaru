@@ -1,19 +1,23 @@
 import { Link } from 'react-router-dom'
 import { Reveal } from '../ui/Reveal.jsx'
 import { ParallaxImage } from '../ui/ParallaxImage.jsx'
+import { useLocalePath } from '../../i18n/index.jsx'
+import { phoneHeads } from '../../data/photos.js'
 
 // Full-bleed oldalfejléc (phead-full): parallax fotó + morzsamenü + cím + lede.
-// `trail` a "Debaru" utáni morzsaszakaszok; `title` sortördelhető tömb is lehet.
-export function PageHead({ placeholder, trail = [], tag, title, lede, children }) {
+// `trail` a "Debaru" utáni morzsaszakaszok; `title` sortördelhető tömb is lehet;
+// `src` a fejléc fotója (nélküle a placeholder látszik).
+export function PageHead({ placeholder, src, trail = [], tag, title, lede, children }) {
+  const lp = useLocalePath()
   const lines = Array.isArray(title) ? title : [title]
   return (
     <section className="phead-full">
-      <ParallaxImage className="pf-media" speed={0.16} placeholder={placeholder} />
+      <ParallaxImage className="pf-media" speed={0.16} placeholder={placeholder} src={src} phoneSrc={phoneHeads[src]} priority />
       <div className="hf-scrim" />
       <div className="hf-accent" />
       <div className="wrap">
         <Reveal className="crumb">
-          <Link to="/">Debaru</Link>
+          <Link to={lp('home')}>Debaru</Link>
           {trail.map((s, i) => (
             <span key={i}> / {s.to ? <Link to={s.to}>{s.label}</Link> : s.label}</span>
           ))}
