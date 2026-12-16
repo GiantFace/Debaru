@@ -3,7 +3,9 @@ import react from '@vitejs/plugin-react'
 
 // Éles build csak éles Turnstile site key-jel: kulcs nélkül a kód a Cloudflare teszt-kulcsára
 // esne vissza, amit az éles szerver (helyesen) elutasít, így minden űrlapküldés elbukna.
-// Kivétel (pl. a Cloudflare-előnézet): ALLOW_TEST_TURNSTILE=1 npm run build
+// Kivétel előnézethez: ALLOW_TEST_TURNSTILE=1 npm run build. A Cloudflare Workers Builds (a
+// workers.dev előnézet, ahol PHP nincs, így űrlapot sem fogad) magától ide esik: ott a
+// WORKERS_CI=1 változó mindig be van állítva. Az éles (cPanel) build ettől nem lazul.
 function requireTurnstileKey(mode) {
   return {
     name: 'debaru-require-turnstile-key',
@@ -12,8 +14,12 @@ function requireTurnstileKey(mode) {
       const env = loadEnv(mode, process.cwd(), '')
       const key = env.VITE_TURNSTILE_SITE_KEY || ''
       const isTest = key === '' || /^[123]x0+AA$/.test(key)
-      if (isTest && process.env.ALLOW_TEST_TURNSTILE !== '1') {
+      const preview = process.env.ALLOW_TEST_TURNSTILE === '1' || process.env.WORKERS_CI === '1'
+      if (isTest && !preview) {
         this.error('Hiányzik az éles VITE_TURNSTILE_SITE_KEY (vagy teszt-kulcs). Add meg: VITE_TURNSTILE_SITE_KEY=<site key> npm run build (előnézethez: ALLOW_TEST_TURNSTILE=1).')
+      }
+      if (isTest) {
+        this.warn('Előnézeti build Turnstile teszt-kulccsal: élesre (cPanel) így NEM tölthető fel.')
       }
     },
   }
