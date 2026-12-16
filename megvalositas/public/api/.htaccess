@@ -1,0 +1,11 @@
+# Az /api csak a két űrlap-végpontot és az álláslistát szolgálja ki; minden más PHP/fájl tiltva.
+Options -Indexes
+<FilesMatch ".*">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(contact|apply|allasok)\.php$">
+  Require all granted
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set Cache-Control "no-store"
+</IfModule>

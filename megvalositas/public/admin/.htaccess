@@ -1,0 +1,22 @@
+# Debaru admin. Kívülről csak az index.php és az admin.css érhető el; a lib/ tiltott.
+# AJÁNLOTT KÜLSŐ ZÁR: cPanel > Könyvtár adatvédelme (Directory Privacy) erre a mappára
+# (lásd ADMIN.md). Az így beírt sorok ebbe a fájlba kerülnek, ne töröld őket.
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch ".">
+  Require all denied
+</FilesMatch>
+# ("admin": maga a mappa, hogy a perjel nélküli /admin cím átirányítható legyen)
+<FilesMatch "^(index\.php|admin\.css|admin\.js|admin)$">
+  Require all granted
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  # a webhely általános fejlécei helyett az admin szigorúbb fejlécei (JavaScript nem fut)
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "same-origin"
+  Header always set X-Robots-Tag "noindex, nofollow"
+  Header always set Cache-Control "no-store, max-age=0"
+</IfModule>
