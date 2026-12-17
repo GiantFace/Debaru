@@ -166,7 +166,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display:
 .footer a { display: block; color: rgba(255, 255, 255, .82); font-size: 14.5px; padding: 5px 0; transition: color .15s var(--ease); }
 .footer a:hover { color: #fff; }
 .footer .muted { color: rgba(255, 255, 255, .72); }
-.footer .foot-brand img { height: 24px; margin-bottom: 16px; filter: brightness(0) invert(1); }
+.footer .foot-brand img { display: block; height: 24px; width: auto; margin-bottom: 16px; filter: brightness(0) invert(1); }
 .footer .foot-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .16); color: rgba(255, 255, 255, .68); font-size: 13px; flex-wrap: wrap; gap: 12px; }
 .footer .foot-legal a:hover { color: #fff; }
 
