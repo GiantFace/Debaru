@@ -453,6 +453,8 @@
     "captcha": "Bitte die Sicherheitsprüfung abschließen.",
     "sending": "Wird gesendet…",
     "sendError": "Die Nachricht konnte gerade nicht gesendet werden. Bitte erneut versuchen oder an info@debaru.hu schreiben.",
+    "profanity": "Bitte die Nachricht ohne vulgäre Ausdrücke formulieren.",
+    "profanityField": "Bitte keine vulgären Ausdrücke verwenden.",
     "rateLimited": "Zu viele Versuche. Bitte einige Minuten warten und dann erneut versuchen.",
     "captchaFailed": "Die Überprüfung ist fehlgeschlagen, bitte erneut versuchen.",
     "fileType": "Dieser Dateityp ist nicht erlaubt oder die Datei ist beschädigt.",

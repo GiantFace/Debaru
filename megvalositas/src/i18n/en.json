@@ -453,6 +453,8 @@
     "captcha": "Please confirm that you are not a robot.",
     "sending": "Sending…",
     "sendError": "We could not send your message right now. Please try again or write to info@debaru.hu.",
+    "profanity": "Please rephrase your message without offensive language.",
+    "profanityField": "Please do not use offensive language.",
     "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
     "captchaFailed": "Verification failed. Please try again.",
     "fileType": "This file type is not allowed, or the file is corrupted.",

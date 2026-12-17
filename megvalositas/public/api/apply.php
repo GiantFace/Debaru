@@ -60,6 +60,8 @@ if ($jobsAll !== null) {
     $pozicio = $found;
 }
 
+reject_profanity(['nev' => $nev, 'email' => str_replace('@', ' ', $email), 'linkedin' => $linkedin]);
+
 verify_turnstile($cfg, (string) ($_POST['captcha'] ?? ''));
 rate_limit($cfg, 'apply', true); // csak sikeres captcha után számít bele a keretbe
 $underDaily = rate_global_soft($cfg, 'apply'); // a napi szokásos keret felett nincs visszaigazoló levél

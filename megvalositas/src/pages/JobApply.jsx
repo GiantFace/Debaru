@@ -12,7 +12,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { useT, useLang, useLocalePath } from '../i18n/index.jsx'
 import { jobFromSlug } from '../lib/routes.js'
 import { useContent } from '../i18n/content.js'
-import { submitForm, submitErrorText, ENDPOINTS } from '../lib/submitForm.js'
+import { submitForm, submitErrorText, serverFieldErrors, ENDPOINTS } from '../lib/submitForm.js'
 import { photos } from '../data/photos.js'
 import '../styles/careers.css'
 
@@ -119,6 +119,7 @@ export default function JobApply() {
   const [captcha, setCaptcha] = useState('') // Turnstile token
   const [captchaKey, setCaptchaKey] = useState(0)
   const [sending, setSending] = useState(false)
+  const [serverErr, setServerErr] = useState({}) // a szerver által visszautasított mezők (trágár szöveg)
 
   // piszkozat mentése/törlése (pozíciónkénti kulcson) — csak szöveges mezők
   useEffect(() => {
@@ -142,9 +143,12 @@ export default function JobApply() {
 
   if (!job) return <Navigate to={lp('careers')} replace />
 
-  const errors = validate(form, phone, cv, cover, t)
+  const errors = { ...serverErr, ...validate(form, phone, cv, cover, t) }
   const showErr = (k) => (touched[k] && errors[k]) || undefined
-  const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
+  const update = (k) => (e) => {
+    setForm((f) => ({ ...f, [k]: e.target.value }))
+    if (serverErr[k]) setServerErr((s) => { const n = { ...s }; delete n[k]; return n }) // átírta: a szerver újra ellenőrzi
+  }
   const setField = (k, v) => setForm((f) => ({ ...f, [k]: v }))
   const markTouched = (k) => () => setTouched((t) => ({ ...t, [k]: true }))
 
@@ -158,7 +162,7 @@ export default function JobApply() {
   }
   const removeFrom = (setter) => (i) => setter((prev) => prev.filter((_, idx) => idx !== i))
 
-  const resetForm = () => { setForm(EMPTY); setPhone(undefined); setCv([]); setCover([]); setTouched({}); setHp(''); setCaptcha(''); setCaptchaKey((k) => k + 1) }
+  const resetForm = () => { setForm(EMPTY); setPhone(undefined); setCv([]); setCover([]); setTouched({}); setServerErr({}); setHp(''); setCaptcha(''); setCaptchaKey((k) => k + 1) }
 
   const onSubmit = async (e) => {
     e.preventDefault()
@@ -166,7 +170,7 @@ export default function JobApply() {
     if (hp) { resetForm(); toast(t('careers.apply.toasts.success')); return }
     const hasErr = Object.keys(errors).length > 0
     if (hasErr || !captcha) {
-      setTouched({ nev: true, email: true, tel: true, linkedin: true, cv: true, cover: true, gdpr: true, captcha: true })
+      setTouched((tt) => ({ ...tt, nev: true, email: true, tel: true, linkedin: true, cv: true, cover: true, gdpr: true, captcha: true }))
       toast(hasErr ? t('forms.fixErrors') : t('forms.captcha'))
       const first = document.querySelector('.field.error input, .field.error textarea, .field.error .PhoneInputInput, .field.error .dropzone, .check.error input')
       if (first) first.focus?.()
@@ -186,6 +190,11 @@ export default function JobApply() {
       resetForm()
     } catch (err) {
       toast(submitErrorText(err.code, t))
+      const fieldErr = serverFieldErrors(err, t)
+      if (Object.keys(fieldErr).length) {
+        setServerErr(fieldErr)
+        setTouched((tt) => ({ ...tt, ...Object.fromEntries(Object.keys(fieldErr).map((k) => [k, true])) }))
+      }
       // a Turnstile token egyszer használatos: új kell a következő próbálkozáshoz
       setCaptcha(''); setCaptchaKey((k) => k + 1)
     } finally {

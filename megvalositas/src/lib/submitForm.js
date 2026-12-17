@@ -16,7 +16,10 @@ export async function submitForm(endpoint, fields, files = {}) {
     const res = await fetch(endpoint, { method: 'POST', body: fd, signal: ctrl.signal, credentials: 'same-origin' })
     const data = await res.json().catch(() => null)
     if (res.ok && data?.ok) return
-    throw Object.assign(new Error('submit'), { code: data?.error || (res.status === 429 ? 'rate' : 'server') })
+    throw Object.assign(new Error('submit'), {
+      code: data?.error || (res.status === 429 ? 'rate' : 'server'),
+      fields: Array.isArray(data?.fields) ? data.fields : [], // pl. trágár szöveg: a hibás mezők
+    })
   } catch (e) {
     throw e.code ? e : Object.assign(new Error('network'), { code: 'network' })
   } finally {
@@ -28,6 +31,7 @@ export async function submitForm(endpoint, fields, files = {}) {
 export function submitErrorText(code, t) {
   switch (code) {
     case 'rate': return t('forms.rateLimited')
+    case 'profanity': return t('forms.profanity')
     case 'captcha': return t('forms.captchaFailed')
     case 'file_size':
     case 'too_large': return t('forms.fileTooBig')
@@ -35,4 +39,10 @@ export function submitErrorText(code, t) {
     case 'file': return t('forms.fileType')
     default: return t('forms.sendError')
   }
+}
+
+// A szerver által visszautasított mezők (pl. trágár szöveg) -> { mező: üzenet }, a mezők alá.
+export function serverFieldErrors(err, t) {
+  if (err?.code !== 'profanity') return {}
+  return Object.fromEntries((err.fields || []).map((k) => [k, t('forms.profanityField')]))
 }

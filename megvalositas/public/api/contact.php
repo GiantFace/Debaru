@@ -33,6 +33,11 @@ if (mb_strlen($nev) < 2 || !valid_email($email) || !valid_phone($tel) || $uzenet
     fail(400, 'invalid');
 }
 
+reject_profanity([
+    'nev' => $nev, 'ceg' => $ceg, 'email' => str_replace('@', ' ', $email),
+    'teruletEgyeb' => $teruletEgyeb, 'hatarido' => $hatarido, 'uzenet' => $uzenet,
+]);
+
 verify_turnstile($cfg, (string) ($_POST['captcha'] ?? ''));
 rate_limit($cfg, 'contact', true); // csak sikeres captcha után számít bele a keretbe
 rate_global_soft($cfg, 'contact');  // a napi szokásos keret felett riasztás a hibanaplóba

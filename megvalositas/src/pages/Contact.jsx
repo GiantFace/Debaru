@@ -17,7 +17,7 @@ import { ExternalConsent } from '../components/ui/ExternalConsent.jsx'
 import { useMediaConsent } from '../lib/consent.js'
 import { photos } from '../data/photos.js'
 import { NavLinks } from '../components/ui/NavLinks.jsx'
-import { submitForm, submitErrorText, ENDPOINTS } from '../lib/submitForm.js'
+import { submitForm, submitErrorText, serverFieldErrors, ENDPOINTS } from '../lib/submitForm.js'
 
 // A telefon-mező lazy chunkban (a nehéz lib + zászlók külön töltődnek)
 const PhoneField = lazy(() => import('../components/ui/PhoneField.jsx'))
@@ -87,6 +87,7 @@ export default function Contact() {
   const [captcha, setCaptcha] = useState('') // Turnstile token
   const [captchaKey, setCaptchaKey] = useState(0) // remount = widget újratöltés
   const [sending, setSending] = useState(false)
+  const [serverErr, setServerErr] = useState({}) // a szerver által visszautasított mezők (trágár szöveg)
   const fileRef = useRef(null)
 
   // piszkozat mentése/törlése a beírt adatok alapján (küldéskor a form üresre áll -> törlődik)
@@ -101,10 +102,13 @@ export default function Contact() {
   // Nyelvváltáskor a Turnstile új nyelven renderel újra -> a korábbi token érvénytelen.
   useEffect(() => { setCaptcha('') }, [lang])
 
-  const errors = validate(form, phone, t)
+  const errors = { ...serverErr, ...validate(form, phone, t) }
   const showErr = (k) => (touched[k] && errors[k]) || undefined
 
-  const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
+  const update = (k) => (e) => {
+    setForm((f) => ({ ...f, [k]: e.target.value }))
+    if (serverErr[k]) setServerErr((s) => { const n = { ...s }; delete n[k]; return n }) // átírta: a szerver újra ellenőrzi
+  }
   const setField = (k, v) => setForm((f) => ({ ...f, [k]: v }))
   const markTouched = (k) => () => setTouched((t) => ({ ...t, [k]: true }))
 
@@ -122,7 +126,7 @@ export default function Contact() {
     return { ...f, teruletIdx: idx, teruletEgyeb: idx === OTHER_IDX ? f.teruletEgyeb : '' }
   })
 
-  const resetForm = () => { setForm(EMPTY); setPhone(undefined); setFiles([]); setTouched({}); setHp(''); setCaptcha(''); setCaptchaKey((k) => k + 1) }
+  const resetForm = () => { setForm(EMPTY); setPhone(undefined); setFiles([]); setTouched({}); setServerErr({}); setHp(''); setCaptcha(''); setCaptchaKey((k) => k + 1) }
 
   const onSubmit = async (e) => {
     e.preventDefault()
@@ -131,7 +135,7 @@ export default function Contact() {
     if (hp) { resetForm(); toast(t('contact.toasts.success')); return }
     const hasErr = Object.keys(errors).length > 0
     if (hasErr || !captcha) {
-      setTouched({ nev: true, email: true, tel: true, uzenet: true, gdpr: true, captcha: true })
+      setTouched((tt) => ({ ...tt, nev: true, email: true, tel: true, uzenet: true, gdpr: true, captcha: true }))
       toast(hasErr ? t('forms.fixErrors') : t('forms.captcha'))
       const first = document.querySelector('.field.error input, .field.error textarea, .field.error .PhoneInputInput, .check.error input')
       if (first) first.focus()
@@ -153,6 +157,11 @@ export default function Contact() {
       resetForm()
     } catch (err) {
       toast(submitErrorText(err.code, t))
+      const fieldErr = serverFieldErrors(err, t)
+      if (Object.keys(fieldErr).length) {
+        setServerErr(fieldErr)
+        setTouched((tt) => ({ ...tt, ...Object.fromEntries(Object.keys(fieldErr).map((k) => [k, true])) }))
+      }
       // a Turnstile token egyszer használatos: új kell a következő próbálkozáshoz
       setCaptcha(''); setCaptchaKey((k) => k + 1)
     } finally {
@@ -184,8 +193,8 @@ export default function Contact() {
                   <Field id="nev" label={t('forms.nameLabel')} error={showErr('nev')} filled={!!form.nev}>
                     <input id="nev" value={form.nev} onChange={update('nev')} onBlur={markTouched('nev')} placeholder={t('forms.namePlaceholder')} autoComplete="name" aria-invalid={!!showErr('nev')} />
                   </Field>
-                  <Field id="ceg" label={t('contact.cegLabel')} filled={!!form.ceg}>
-                    <input id="ceg" value={form.ceg} onChange={update('ceg')} placeholder={t('contact.cegPlaceholder')} autoComplete="organization" />
+                  <Field id="ceg" label={t('contact.cegLabel')} error={showErr('ceg')} filled={!!form.ceg}>
+                    <input id="ceg" value={form.ceg} onChange={update('ceg')} placeholder={t('contact.cegPlaceholder')} autoComplete="organization" aria-invalid={!!showErr('ceg')} />
                   </Field>
                 </div>
 
@@ -209,10 +218,10 @@ export default function Contact() {
                 {/* "Egyéb" választásakor opcionális, rövid pontosító mező */}
                 {form.teruletIdx === OTHER_IDX && (
                   <Field
-                    id="teruletEgyeb" label={t('contact.otherLabel')} filled={!!form.teruletEgyeb}
+                    id="teruletEgyeb" label={t('contact.otherLabel')} error={showErr('teruletEgyeb')} filled={!!form.teruletEgyeb}
                     footer={<span className={`char-count${form.teruletEgyeb.length > OTHER_MAX - 20 ? ' warn' : ''}`}>{form.teruletEgyeb.length} / {OTHER_MAX}</span>}
                   >
-                    <input id="teruletEgyeb" value={form.teruletEgyeb} onChange={update('teruletEgyeb')} maxLength={OTHER_MAX} placeholder={t('contact.otherPlaceholder')} />
+                    <input id="teruletEgyeb" value={form.teruletEgyeb} onChange={update('teruletEgyeb')} maxLength={OTHER_MAX} placeholder={t('contact.otherPlaceholder')} aria-invalid={!!showErr('teruletEgyeb')} />
                   </Field>
                 )}
 

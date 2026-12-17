@@ -37,6 +37,17 @@ function fail(int $status, string $code): never
     json_out($status, ['ok' => false, 'error' => $code]);
 }
 
+// Trágár szöveg az űrlapon: 400 + a hibás mezők neve (a weboldal ezeket jelöli meg).
+// A Turnstile-ellenőrzés ELŐTT hívandó, hogy a captcha-token ne vesszen el.
+function reject_profanity(array $fields): void
+{
+    require_once __DIR__ . '/profanity.php';
+    $bad = profanity_fields($fields);
+    if ($bad) {
+        json_out(400, ['ok' => false, 'error' => 'profanity', 'fields' => $bad]);
+    }
+}
+
 function load_config(): array
 {
     // a webgyökéren (public_html) kívül: <home>/debaru-config.php

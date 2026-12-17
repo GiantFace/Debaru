@@ -453,6 +453,8 @@
     "captcha": "Kérjük, igazolja, hogy nem robot.",
     "sending": "Küldés…",
     "sendError": "Az üzenetet most nem sikerült elküldeni. Kérjük, próbálja újra, vagy írjon az info@debaru.hu címre.",
+    "profanity": "Kérjük, trágár kifejezések nélkül fogalmazza meg az üzenetét.",
+    "profanityField": "Kérjük, ne használjon trágár kifejezést.",
     "rateLimited": "Túl sok próbálkozás. Kérjük, várjon néhány percet, majd próbálja újra.",
     "captchaFailed": "Az ellenőrzés nem sikerült, kérjük, próbálja újra.",
     "fileType": "Ez a fájltípus nem engedélyezett, vagy a fájl sérült.",
