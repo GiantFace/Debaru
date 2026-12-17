@@ -1,5 +1,5 @@
 <?php
-// HTML-levelek közös kerete és az állásjelentkezés levele (karrier@).
+// HTML-levelek közös kerete, az állásjelentkezés (karrier@) és a kapcsolat-űrlap (info@) levele.
 // Levelezőkliens-biztos HTML: táblázatos elrendezés, inline stílusok, külső kép nélkül
 // (a logó beágyazva, cid:debaru-logo). Minden változó érték htmlspecialchars-szal megy ki.
 declare(strict_types=1);
@@ -91,6 +91,61 @@ function apply_mail(array $a): array
         . "\nHa erre a levélre válaszolsz, a válasz közvetlenül a jelentkezőnek megy.\n";
 
     return ['html' => mail_layout($a['nev'] . ' jelentkezett: ' . $a['title'], $inner, $footer), 'text' => $text];
+}
+
+/**
+ * A kapcsolat-űrlap levele az info@ címre (ugyanaz a keret, mint a karrier@ levélé).
+ * $a: nev, ceg, email, tel, terulet, terulet_egyeb, hatarido, uzenet, lang (HU/EN/DE), files: [[name, size]]
+ * Visszaad: ['html' => ..., 'text' => ...]
+ */
+function contact_mail(array $a): array
+{
+    $langs = ['HU' => 'magyar', 'EN' => 'angol', 'DE' => 'német'];
+    $when = hu_datetime();
+    $none = '<span style="color:' . MAIL_MUTED . ';">nincs megadva</span>';
+    $link = fn (string $href, string $label) => '<a href="' . mail_e($href) . '" style="color:' . MAIL_INK . ';text-decoration:underline;text-decoration-color:#c4c8c3;text-underline-offset:2px;">' . mail_e($label) . '</a>';
+    $size = fn (int $b) => $b >= 1048576 ? number_format($b / 1048576, 1, ',', '') . ' MB' : max(1, (int) round($b / 1024)) . ' kB';
+
+    $area = $a['terulet'] !== '' ? $a['terulet'] . ($a['terulet_egyeb'] !== '' ? ' (' . $a['terulet_egyeb'] . ')' : '') : '';
+    $docs = $a['files']
+        ? implode('<br>', array_map(fn ($f) => mail_e($f['name']) . ' <span style="color:' . MAIL_MUTED . ';">' . mail_e($size((int) ($f['size'] ?? 0))) . '</span>', $a['files']))
+        : $none;
+    $rows = mail_row('E-mail', $link(mailto_href($a['email']), $a['email']))
+        . mail_row('Telefon', $a['tel'] !== '' ? $link('tel:' . preg_replace('/[^0-9+]/', '', $a['tel']), $a['tel']) : $none)
+        . mail_row('Cég', $a['ceg'] !== '' ? mail_e($a['ceg']) : $none)
+        . mail_row('Terület', $area !== '' ? mail_e($area) : $none)
+        . mail_row('Határidő', $a['hatarido'] !== '' ? mail_e($a['hatarido']) : $none)
+        . mail_row('Űrlap nyelve', mail_e($langs[$a['lang']] ?? $a['lang']))
+        . mail_row('Mellékletek', $docs)
+        . mail_row('Beküldve', mail_e($when))
+        . mail_row('Adatkezelés', 'Elfogadta az adatkezelési tájékoztatót', true);
+
+    $inner = '<div style="font-size:13px;line-height:18px;color:' . MAIL_MUTED . ';">Új üzenet a kapcsolat oldalról</div>'
+        . '<h1 style="margin:6px 0 4px;font-size:26px;line-height:32px;font-weight:700;letter-spacing:-0.3px;color:' . MAIL_INK . ';">' . mail_e($a['nev']) . '</h1>'
+        . ($a['ceg'] !== '' ? '<div style="margin:0 0 4px;font-size:15px;line-height:22px;color:' . MAIL_INK . ';">' . mail_e($a['ceg']) . '</div>' : '')
+        . '<div style="margin:18px 0 24px;padding:14px 16px;border-left:3px solid ' . MAIL_GREEN . ';background:#f5f7f5;font-size:15px;line-height:23px;color:' . MAIL_INK . ';">'
+        . nl2br(mail_e($a['uzenet']), false) . '</div>'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid ' . MAIL_LINE . ';">' . $rows . '</table>';
+
+    $footer = 'Ez a levél a debaru.hu kapcsolat oldalának űrlapjáról érkezett. Ha erre a levélre válaszolsz, a válasz közvetlenül '
+        . mail_e($a['nev']) . ' címére megy (' . mail_e($a['email']) . ').';
+
+    $text = "Új üzenet a kapcsolat oldalról\n\n"
+        . $a['nev'] . ($a['ceg'] !== '' ? "\n" . $a['ceg'] : '') . "\n\n"
+        . "Üzenet:\n" . $a['uzenet'] . "\n\n"
+        . 'E-mail:        ' . $a['email'] . "\n"
+        . 'Telefon:       ' . ($a['tel'] ?: 'nincs megadva') . "\n"
+        . 'Cég:           ' . ($a['ceg'] ?: 'nincs megadva') . "\n"
+        . 'Terület:       ' . ($area ?: 'nincs megadva') . "\n"
+        . 'Határidő:      ' . ($a['hatarido'] ?: 'nincs megadva') . "\n"
+        . 'Űrlap nyelve:  ' . ($langs[$a['lang']] ?? $a['lang']) . "\n"
+        . 'Mellékletek:   ' . ($a['files'] ? implode(', ', array_map(fn ($f) => $f['name'] . ' (' . $size((int) ($f['size'] ?? 0)) . ')', $a['files'])) : 'nincs') . "\n"
+        . 'Beküldve:      ' . $when . "\n"
+        . "Adatkezelés:   elfogadta az adatkezelési tájékoztatót\n"
+        . "\nHa erre a levélre válaszolsz, a válasz közvetlenül a feladónak megy.\n";
+
+    $pre = mb_substr(preg_replace('/\s+/u', ' ', $a['uzenet']) ?? '', 0, 110);
+    return ['html' => mail_layout($a['nev'] . ': ' . $pre, $inner, $footer), 'text' => $text];
 }
 
 // A jelentkezőnek küldött visszaigazolás szövegei. A hangnem a weboldalé: magyarul magázó,

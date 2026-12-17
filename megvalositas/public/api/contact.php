@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/lib/common.php';
+require_once __DIR__ . '/lib/mail_html.php';
 
 const MSG_MAX = 5000;
 const MAX_FILES = 6;
@@ -45,20 +46,8 @@ rate_global_soft($cfg, 'contact');  // a napi szokásos keret felett riasztás a
 $total = 0;
 $files = collect_uploads('files', upload_types(['pdf', 'png', 'jpg', 'jpeg', 'dwg', 'zip']), MAX_FILES, MAX_FILE, $total, MAX_TOTAL);
 
-$body = "Új ajánlatkérés / üzenet a debaru.hu kapcsolat űrlapról\n"
-    . "============================================================\n\n"
-    . "Név:       $nev\n"
-    . 'Cég:       ' . ($ceg ?: '-') . "\n"
-    . "E-mail:    $email\n"
-    . 'Telefon:   ' . ($tel ?: '-') . "\n"
-    . 'Terület:   ' . ($terulet ?: '-') . ($teruletEgyeb ? " ($teruletEgyeb)" : '') . "\n"
-    . 'Határidő:  ' . ($hatarido ?: '-') . "\n"
-    . "Nyelv:     $lang\n"
-    . 'Mellékletek: ' . count($files) . " db\n\n"
-    . "Üzenet:\n------------------------------------------------------------\n"
-    . $uzenet . "\n"
-    . "------------------------------------------------------------\n"
-    . 'Elfogadta az adatkezelési tájékoztatót: igen. Beküldve: ' . date('Y-m-d H:i') . "\n";
+$m = contact_mail(['nev' => $nev, 'ceg' => $ceg, 'email' => $email, 'tel' => $tel, 'terulet' => $terulet,
+    'terulet_egyeb' => $teruletEgyeb, 'hatarido' => $hatarido, 'uzenet' => $uzenet, 'lang' => $lang, 'files' => $files]);
 
 $sent = send_mail(
     $cfg,
@@ -66,8 +55,9 @@ $sent = send_mail(
     $email,
     $nev,
     'Weboldal üzenet: ' . $nev . ($ceg ? " ($ceg)" : ''),
-    $body,
-    $files
+    $m['text'],
+    $files,
+    $m['html']
 );
 
 $sent ? json_out(200, ['ok' => true]) : fail(502, 'send');

@@ -368,7 +368,7 @@ a.b:hover .arr { opacity: 1; transform: none; color: #fff; }
 .field .PhoneInput:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 .field .PhoneInputCountry { margin: 0 10px 0 0; pointer-events: none; }         /* a zászló a számból jön, nem választható */
 .field .PhoneInputCountrySelect, .field .PhoneInputCountrySelectArrow { display: none; }
-.field .PhoneInputCountryIcon { width: 27px; height: 20px; box-shadow: none; }
+.field .PhoneInputCountryIcon { width: 30px; height: 20px; box-shadow: none; } /* a zászlók 3:2 arányúak */
 .field .PhoneInputCountryIcon--border { box-shadow: none; background: transparent; }
 .field .PhoneInputInput { border: 0; background: transparent; padding: 13px 0; font: 400 15px/1.5 var(--body); color: var(--fg); width: 100%; }
 .field .PhoneInputInput:focus { outline: none; box-shadow: none; }
@@ -426,6 +426,11 @@ a.b:hover .arr { opacity: 1; transform: none; color: #fff; }
 
 /* Turnstile widget — hely lefoglalása töltés közben (ne ugráljon a layout) */
 .turnstile { min-height: 65px; }
+/* űrlapkártya (kapcsolat, jelentkezés): mobilon kisebb belső margó, hogy a 300 px-es Turnstile
+   360 px-es kijelzőn is elférjen */
+.form-card { padding: 36px; }
+@media (max-width: 760px) { .form-card { padding: 22px; } }
+@media (max-width: 370px) { .form-card { padding: 16px; } .wrap:has(> .split .form-card) { padding: 0 14px; } }
 
 /* ---------- jogi oldalak (Adatvédelem · ÁSZF · Impresszum) ---------- */
 .legal-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 56px; align-items: start; }

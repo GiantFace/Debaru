@@ -55,6 +55,8 @@ function profanity_words(string $text): array
     if (class_exists('Normalizer')) {
         $text = \Normalizer::normalize($text, \Normalizer::FORM_KC) ?: $text;
     }
+    // intl nélkül is: teljes szélességű ASCII-jelek (ｆａｓｚ) -> normál betűk
+    $text = preg_replace_callback('/[\x{FF01}-\x{FF5E}]/u', fn ($m) => chr(mb_ord($m[0], 'UTF-8') - 0xFEE0), $text) ?? $text;
     $s = mb_strtolower($text, 'UTF-8');
     $s = preg_replace('/[\p{Cf}\p{Mn}]+/u', '', $s) ?? '';
     $s = strtr($s, PROFANITY_HOMOGLYPHS);

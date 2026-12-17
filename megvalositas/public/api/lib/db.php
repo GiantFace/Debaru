@@ -24,6 +24,10 @@ function db(?array $cfg = null): PDO
     if (!db_configured($cfg)) {
         throw new RuntimeException('Az adatbázis nincs beállítva (config: db_name, db_user, db_pass).');
     }
+    if (!extension_loaded('pdo_mysql')) {
+        // érthető hiba a naplóba (különben „Undefined constant PDO::MYSQL_...” lenne)
+        throw new RuntimeException('A pdo_mysql PHP-kiterjesztés nincs bekapcsolva (cPanel > Select PHP Version > Extensions: pdo_mysql).');
+    }
     $dsn = 'mysql:host=' . ($cfg['db_host'] ?? 'localhost') . ';port=' . (int) ($cfg['db_port'] ?? 3306)
         . ';dbname=' . $cfg['db_name'] . ';charset=utf8mb4';
     $pdo = new PDO($dsn, (string) ($cfg['db_user'] ?? ''), (string) ($cfg['db_pass'] ?? ''), [

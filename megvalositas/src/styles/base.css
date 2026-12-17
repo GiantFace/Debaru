@@ -109,5 +109,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .g-2, .g-4 { grid-template-columns: 1fr; }
   .g-3 { grid-template-columns: 1fr; }
   .split { grid-template-columns: 1fr !important; }
+  .split > * { min-width: 0; } /* a rács-elem ne nőjön a tartalma (pl. 300 px-es captcha) fölé */
 }
 @media (max-width: 960px) { .g-3 { grid-template-columns: repeat(2, 1fr); } }

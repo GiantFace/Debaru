@@ -217,7 +217,7 @@ export default function JobApply() {
         <div className="wrap">
           <div className="split" style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: 56, alignItems: 'start' }}>
             {/* űrlap */}
-            <Reveal className="card" style={{ padding: 36 }}>
+            <Reveal className="card form-card">
               {/* melyik pozícióra jelentkezik — jól láthatóan azonosítva */}
               <div className="apply-for">
                 <span className="af-label">{t('careers.apply.forLabel')}</span>
